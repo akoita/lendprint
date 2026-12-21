@@ -14,7 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from riskdesk import __version__
+from riskdesk import __version__, watch
 from riskdesk.adapters.chainlink import ChainlinkFeed, JsonRpc, RpcError
 from riskdesk.adapters.clock import SystemClock
 from riskdesk.adapters.evm import EvmReader
@@ -198,6 +198,34 @@ def cmd_market(args: argparse.Namespace, settings: Settings) -> int:
 
 def cmd_vault(args: argparse.Namespace, settings: Settings) -> int:
     return _read_one(args, settings, "vault")
+
+
+def cmd_watch(args: argparse.Namespace, settings: Settings) -> int:
+    """Keep each report as a snapshot and alert on what changed; exit 1 when an alert went out."""
+    now = datetime.fromisoformat(args.at) if args.at else datetime.now(UTC)
+    notifiers: list[Notifier] = []
+    if settings.outbox_path:
+        notifiers.append(OutboxNotifier(settings.outbox_path))
+    if settings.webhook_url:
+        notifiers.append(WebhookNotifier(settings.webhook_url))
+    try:
+        result = watch.run(
+            [Path(path) for path in args.reports],
+            watch.SnapshotStore(args.snapshots),
+            notifiers,
+            now,
+            floor=args.min_severity,
+            move_fraction=args.move,
+        )
+    except Exception as exc:  # a run that stops must say so: silence would read as "no change"
+        print(f"error: the change watch did not finish: {exc}", file=sys.stderr)
+        for notifier in notifiers:
+            notifier.send([watch.failure(str(exc), now)])
+        return 3
+    print(json.dumps(result.to_json(), indent=2))
+    for alert in result.alerts:
+        print(f"{alert.severity}: {alert.rule}: {alert.message}", file=sys.stderr)
+    return 1 if result.alerts else 0
 
 
 def cmd_verify(args: argparse.Namespace, settings: Settings) -> int:
@@ -1278,6 +1306,31 @@ def build_parser() -> argparse.ArgumentParser:
     stress.add_argument("--replay", help="answer from this recording: no network")
     stress.add_argument("--anvil", help="path of the anvil binary (default: on PATH)")
     stress.set_defaults(func=cmd_stress)
+
+    watched = sub.add_parser(
+        "watch",
+        help="keep reports as snapshots and alert on what changed since the one before (offline)",
+        description="Each report is kept, unchanged, under SNAPSHOTS/<chain>/<market>/<block>.json "
+        "and compared with the snapshot before it. Alerts go to RISKDESK_OUTBOX and "
+        "RISKDESK_WEBHOOK_URL. Exit 0: nothing new; 1: an alert was sent; 3: the run failed, "
+        "and that is sent too.",
+    )
+    watched.add_argument("reports", nargs="+", help="market reports, drafts or approved")
+    watched.add_argument("--snapshots", required=True, help="the directory that keeps snapshots")
+    watched.add_argument(
+        "--min-severity",
+        choices=SEVERITIES,
+        default="medium",
+        help="alerts under this severity are recorded, not sent (default: medium)",
+    )
+    watched.add_argument(
+        "--move",
+        type=float,
+        default=watch.MOVE_FRACTION,
+        help="report supply or borrow that moved by more than this fraction (default: 0.25)",
+    )
+    watched.add_argument("--at", help="ISO time to record (default: now, UTC)")
+    watched.set_defaults(func=cmd_watch)
 
     verify = sub.add_parser(
         "verify",
