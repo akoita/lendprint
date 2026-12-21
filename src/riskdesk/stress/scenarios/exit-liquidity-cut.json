@@ -1,0 +1,6 @@
+{
+  "name": "exit-liquidity-cut",
+  "description": "The collateral's oracle price falls 20% and the pools a liquidator sells through keep a tenth of their active liquidity.",
+  "price_change_bps": -2000,
+  "exit_liquidity_bps": 1000
+}

@@ -1,0 +1,327 @@
+{
+ "after": {
+  "borrow_assets": "2910366942678",
+  "supply_assets": "4188825731080"
+ },
+ "before": {
+  "borrow_assets": "2928089348067",
+  "borrow_shares": "2850845826563055750",
+  "borrowers_ever": 42,
+  "open_positions": 24,
+  "supply_assets": "4188824781813",
+  "supply_shares": "4090992344452070547"
+ },
+ "chain_id": 1,
+ "collateral_token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+ "fork_block": 26495642,
+ "left_unhealthy": [
+  {
+   "borrower": "0xf1c649b8efc6f0389d79e317bb5380eae0463dbb",
+   "collateral": "261127261",
+   "collateral_value": "125869802709",
+   "debt": "111700506743",
+   "reason": "selling the 276447218 seized returns 24622576948, less than the 127657716549 repaid",
+   "shortfall": "0"
+  },
+  {
+   "borrower": "0xa5d3bc5ac4a5850d1673814489b3bce8c584bf48",
+   "collateral": "88006792",
+   "collateral_value": "42421451914",
+   "debt": "37340730604",
+   "reason": "selling the 80862652 seized returns 8475094428, less than the 37340732052 repaid",
+   "shortfall": "0"
+  },
+  {
+   "borrower": "0xb2ac00fc63e98b69ea8154fe025661222a68f659",
+   "collateral": "27372884",
+   "collateral_value": "13194407567",
+   "debt": "12363016921",
+   "reason": "selling the 30597190 seized returns 8475094428, less than the 14129161769 repaid",
+   "shortfall": "0"
+  }
+ ],
+ "liquidation_incentive_factor": "1043841336116910229",
+ "liquidations": [
+  {
+   "bad_debt_assets": "0",
+   "borrower": "0xf1c649b8efc6f0389d79e317bb5380eae0463dbb",
+   "collateral": "295683153",
+   "collateral_value": "142526597913",
+   "debt": "127657680089",
+   "part": "1/8",
+   "profit": "224985134",
+   "repaid_assets": "15957209807",
+   "repaid_shares": "15536251315649785",
+   "route": [
+    {
+     "fee": 3000,
+     "pool": "0x15aa01580ae866f9ff4dbe45e06e307941d90c7b",
+     "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+     "fee": 500,
+     "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+     "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    }
+   ],
+   "sale_proceeds": "16182194941",
+   "seized_assets": "34555892"
+  },
+  {
+   "bad_debt_assets": "0",
+   "borrower": "0xb2ac00fc63e98b69ea8154fe025661222a68f659",
+   "collateral": "31197532",
+   "collateral_value": "15037982563",
+   "debt": "14129161221",
+   "part": "1/8",
+   "profit": "33447207",
+   "repaid_assets": "1766144849",
+   "repaid_shares": "1719553072713712",
+   "route": [
+    {
+     "fee": 3000,
+     "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+     "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    }
+   ],
+   "sale_proceeds": "1799592056",
+   "seized_assets": "3824648"
+  }
+ ],
+ "liquidity_cut": [],
+ "lltv": "860000000000000000",
+ "loan_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+ "market_id": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+ "oracle": "0x9f983115741d0f7f2eae07831415057ad3de34d2",
+ "oracle_price_after": "482024750031280000000000000000000000000",
+ "oracle_price_before": "602530937539100000000000000000000000000",
+ "pool_prices": [
+  {
+   "moved": false,
+   "pool": "0xde250af8706ed45bfea849adc853d17e84dddb1f",
+   "sqrt_price_after": "2459616664568058872062220631",
+   "sqrt_price_before": "2459616664568058872062220631"
+  },
+  {
+   "moved": true,
+   "pool": "0x54e58c986818903d2d86dafe03f5f5e6c2ca6710",
+   "sqrt_price_after": "3606139618198854467754551776",
+   "sqrt_price_before": "3225429325453274262812649355"
+  },
+  {
+   "moved": true,
+   "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+   "sqrt_price_after": "3606991160479635540313058951",
+   "sqrt_price_before": "3226190968022639468546341038"
+  },
+  {
+   "moved": false,
+   "pool": "0x83b89eb587b7a6742022009aac28ba701c15ec5e",
+   "sqrt_price_after": "2595820733385094732492869555",
+   "sqrt_price_before": "2595820733385094732492869555"
+  },
+  {
+   "moved": false,
+   "pool": "0x66bb2ecf89c92a11044a46411d0c9e0bc9e31340",
+   "sqrt_price_after": "133908523191234558000741",
+   "sqrt_price_before": "133908523191234558000741"
+  },
+  {
+   "moved": false,
+   "pool": "0x66dd1acc5da42502ddd469277aed509d1de22b69",
+   "sqrt_price_after": "4295128740",
+   "sqrt_price_before": "4295128740"
+  },
+  {
+   "moved": true,
+   "pool": "0x15aa01580ae866f9ff4dbe45e06e307941d90c7b",
+   "sqrt_price_after": "148374081659696525039623",
+   "sqrt_price_before": "132709812927712899143955"
+  },
+  {
+   "moved": false,
+   "pool": "0xce1790bb9f2327525d5e99b2c2b92eb5a486c6f8",
+   "sqrt_price_after": "138013138542954309105306",
+   "sqrt_price_before": "138013138542954309105306"
+  },
+  {
+   "moved": false,
+   "pool": "0xbeb86d88110845400748b43386410f66402fd5aa",
+   "sqrt_price_after": "2395368469318718493080218096706",
+   "sqrt_price_before": "2395368469318718493080218096706"
+  },
+  {
+   "moved": false,
+   "pool": "0x8e39fb52033b97d303387ba01ec4c3c0afc7bda4",
+   "sqrt_price_after": "2470946178866426541234747347125",
+   "sqrt_price_before": "2470946178866426541234747347125"
+  },
+  {
+   "moved": false,
+   "pool": "0x3696ed1d5a75694dd9779976bc9e7c22e555f934",
+   "sqrt_price_after": "2295731256592905770551297430382",
+   "sqrt_price_before": "2295731256592905770551297430382"
+  },
+  {
+   "moved": true,
+   "pool": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+   "sqrt_price_after": "88658589568783910747231862074",
+   "sqrt_price_before": "79298653137370705006857394674"
+  },
+  {
+   "moved": true,
+   "pool": "0x0da6253560822973185297d5f32ff8fa38243afe",
+   "sqrt_price_after": "88676917579997305990000056110",
+   "sqrt_price_before": "79315046208938590604205918287"
+  },
+  {
+   "moved": false,
+   "pool": "0x3b04ac887795b2251e591d7636640d928a74408c",
+   "sqrt_price_after": "79228162514264337593543950336",
+   "sqrt_price_before": "79228162514264337593543950336"
+  },
+  {
+   "moved": false,
+   "pool": "0x2853486bb3b9763eb8a109fab33f5e08232ea7d5",
+   "sqrt_price_after": "79228162514264337593543950336",
+   "sqrt_price_before": "79228162514264337593543950336"
+  }
+ ],
+ "pools": [
+  {
+   "fee": 500,
+   "pool": "0x54e58c986818903d2d86dafe03f5f5e6c2ca6710",
+   "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 3000,
+   "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+   "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 3000,
+   "pool": "0x15aa01580ae866f9ff4dbe45e06e307941d90c7b",
+   "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+  },
+  {
+   "fee": 100,
+   "pool": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+   "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 500,
+   "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+   "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 3000,
+   "pool": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+   "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 10000,
+   "pool": "0x7bea39867e4169dbe237d55c8242a8f2fcdcc387",
+   "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 100,
+   "pool": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+   "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 500,
+   "pool": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+   "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 3000,
+   "pool": "0xee4cf3b78a74affa38c6a926282bcd8b5952818d",
+   "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 10000,
+   "pool": "0xbb256c2f1b677e27118b0345fd2b3894d2e6d487",
+   "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 100,
+   "pool": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+   "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+  },
+  {
+   "fee": 500,
+   "pool": "0x0da6253560822973185297d5f32ff8fa38243afe",
+   "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+  },
+  {
+   "fee": 100,
+   "pool": "0x026babd2ae9379525030fc2574e39bc156c10583",
+   "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 500,
+   "pool": "0x9a772018fbd77fcd2d25657e5c547baff3fd7d16",
+   "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 3000,
+   "pool": "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35",
+   "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  {
+   "fee": 10000,
+   "pool": "0xcbfb0745b8489973bf7b334d54fdbd573df7ef3c",
+   "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  }
+ ],
+ "result_version": "1.0.0",
+ "scenario": {
+  "description": "The collateral's oracle price falls 20% in one step.",
+  "exit_liquidity_bps": 10000,
+  "feed_frozen_hours": 0,
+  "name": "price-down-20",
+  "price_change_bps": -2000,
+  "sha256": "07e0bc151ec407e1601a06dbbc51d9665b8977f1b8e7a105b3cd6ac5220c7ec1"
+ },
+ "totals": {
+  "bad_debt_realised": "0",
+  "bad_debt_total": "0",
+  "bad_debt_total_bps_of_supply": "0.00",
+  "collateral_liquidated": "38380540",
+  "debt_repaid": "17723354656",
+  "liquidations": 2,
+  "liquidator_profit": "258432341",
+  "positions_closed": 0,
+  "positions_healthy": 21,
+  "positions_left_unhealthy": 3,
+  "shortfall_unrealised": "0"
+ },
+ "vaults": [
+  {
+   "loss": "0",
+   "loss_bps_of_supplied": "0.00",
+   "share_of_bad_debt_realised": "0",
+   "share_of_shortfall_unrealised": "0",
+   "supplied_after": "1213228109818",
+   "supplied_before": "1213227834877",
+   "vault": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+  }
+ ]
+}

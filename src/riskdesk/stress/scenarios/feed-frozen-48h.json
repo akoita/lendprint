@@ -1,0 +1,6 @@
+{
+  "name": "feed-frozen-48h",
+  "description": "The oracle keeps its price for 48 hours while the collateral falls 20%, then takes the new price.",
+  "price_change_bps": -2000,
+  "feed_frozen_hours": 48
+}

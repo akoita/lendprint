@@ -1,0 +1,7 @@
+{
+  "name": "btc-december-2026",
+  "description": "The fall of the cbBTC/USD oracle price of Morpho market 0xbc99de6a on Ethereum between block 26495642 (25 November 2026) and its lowest sampled point, block 26564142 (5 December 2026): 31.36%. Sampled every 100 blocks around the low.",
+  "price_change_bps": -3136,
+  "feed_frozen_hours": 0,
+  "exit_liquidity_bps": 10000
+}

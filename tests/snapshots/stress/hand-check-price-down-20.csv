@@ -1,0 +1,14 @@
+input,value
+oracle price after the shock (scaled by 1e36),482024750031280000000000000000000000000
+LLTV,0.86
+"liquidation incentive = MIN(1.15, 1/(1-0.3*(1-LLTV)))","=MIN(1.15,1/(1-0.3*(1-B3)))"
+supply before (USDC base units),4188824781813
+
+position,debt,collateral,value = collateral*price/1e36,borrow limit = value*LLTV,unhealthy = debt > limit,runner: collateral_value,runner says
+0xf1c649b8efc6f0389d79e317bb5380eae0463dbb,127657680089,295683153,=C8*$B$2/1E36,=D8*$B$3,=B8>E8,142526597913,unhealthy
+0xb2ac00fc63e98b69ea8154fe025661222a68f659,14129161221,31197532,=C9*$B$2/1E36,=D9*$B$3,=B9>E9,15037982563,unhealthy
+0xa5d3bc5ac4a5850d1673814489b3bce8c584bf48,37340730604,88006792,=C10*$B$2/1E36,=D10*$B$3,=B10>E10,42421451914,unhealthy
+
+liquidation,seized,runner: repaid,repaid = seized*price/1e36/incentive,difference,runner: sale proceeds,profit = proceeds - repaid,runner: profit
+0xf1c649b8efc6f0389d79e317bb5380eae0463dbb,34555892,15957209807,=B13*$B$2/1E36/$B$4,=C13-D13,16182194941,=F13-C13,224985134
+0xb2ac00fc63e98b69ea8154fe025661222a68f659,3824648,1766144849,=B14*$B$2/1E36/$B$4,=C14-D14,1799592056,=F14-C14,33447207

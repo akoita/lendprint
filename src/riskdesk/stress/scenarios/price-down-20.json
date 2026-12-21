@@ -1,0 +1,5 @@
+{
+  "name": "price-down-20",
+  "description": "The collateral's oracle price falls 20% in one step.",
+  "price_change_bps": -2000
+}
