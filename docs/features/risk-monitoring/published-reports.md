@@ -8,9 +8,10 @@ reports are stored under `reports/` and published at
 ([MCP server](mcp-server.md)).
 
 ```bash
-# 1. Read the chain once (see the rule pages), all into one directory.
-# 2. Build a draft report from that directory. Offline.
-uv run riskdesk report documents/1 <market id> --out reports/1/<market id>/<block>.json
+# 1 and 2. Read every document of the market at one block and build the draft.
+export RISKDESK_RPC_URL_1="<archive node URL>"
+uv run riskdesk collect <market id> --chain-id 1 --out documents/1 \
+  --report "reports/1/<market id>/{block}.json"
 # 3. A person reads it and approves it.
 uv run riskdesk approve reports/1/<market id>/<block>.json --reviewer "<name>"
 # 4. Build the site from every approved report.
@@ -19,15 +20,25 @@ make site            # writes site/; open site/index.html
 
 | Command | Exit status |
 |---|---|
+| `collect` | 0 read (and the draft written with `--report`); 2 no RPC URL; 3 a read failed and nothing was written |
 | `report` | 0 written; 3 no market document, or a document that does not parse |
 | `approve` | 0 approved; 3 a file that is not a report, or an empty reviewer |
 | `site` | 0 written, drafts named on standard error; 3 a file under `reports/` is not a report |
+
+`collect` reads the market, each feed's 14 days of updates, the collateral token's
+control, backing and one-day supply documents, and a sale quote, all at one block. It
+needs an archive node and makes about 850 requests for one market (853 for cbBTC / USDC,
+measured). Set `RISKDESK_RPC_PACE=0.4` on a metered node. A read that fails stops the run
+and writes no file: a draft never comes from a partial reading. To build a draft from
+documents already on disk, including stress results, use
+`uv run riskdesk report documents/1 <market id> --out <file>`, which is offline.
 
 ## How it flows
 
 ```mermaid
 flowchart LR
-    docs[Documents read from the chain] -->|riskdesk report| draft[Draft report]
+    chain[Chain state at one block] -->|riskdesk collect| docs[Documents]
+    docs -->|riskdesk report| draft[Draft report]
     draft -->|a person reads it| approve[riskdesk approve:<br/>reviewer, time, content hash]
     approve --> approved[Approved report in reports/]
     approved -->|make site| site[HTML pages and JSON tree]

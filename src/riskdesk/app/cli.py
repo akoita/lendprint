@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from riskdesk import __version__, watch
 from riskdesk.adapters.chainlink import ChainlinkFeed, JsonRpc, RpcError
 from riskdesk.adapters.clock import SystemClock
-from riskdesk.adapters.evm import EvmReader
+from riskdesk.adapters.evm import EvmReader, Rpc
 from riskdesk.adapters.feed_history import DAY, read_feed_history
 from riskdesk.adapters.jsonrpc import RecordingRpc, ReplayRpc
 from riskdesk.adapters.market_quote import read_market_quote
@@ -34,6 +34,7 @@ from riskdesk.analyst.eval import load_cases, misses, run_eval
 from riskdesk.analyst.port import ModelError, ModelProvider
 from riskdesk.analyst.recorded import RecordingProvider, ReplayProvider
 from riskdesk.analyst.runtime import Runtime, ToolRefused, TripwireHit
+from riskdesk.app.collect import collect
 from riskdesk.app.services import check_feed, morpho_at, open_chain
 from riskdesk.app.settings import Settings
 from riskdesk.backtest import dumps as dump_scoreboard
@@ -756,6 +757,42 @@ def cmd_report(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_collect(args: argparse.Namespace, settings: Settings) -> int:
+    """Read every document of one market at one block; with --report, write the draft too."""
+    rpc = _chain_rpc(args, settings)
+    if rpc is None:
+        return 2
+    return collect_market(rpc, args)
+
+
+def collect_market(rpc: Rpc, args: argparse.Namespace) -> int:
+    try:
+        done = collect(rpc, args.chain_id, args.market_id, Path(args.out), args.block)
+    except (RpcError, LookupError, ValueError) as exc:
+        print(
+            f"error: cannot read market {args.market_id}: {exc}\nnothing was written",
+            file=sys.stderr,
+        )
+        return 3
+    print(
+        f"market {done.market_id} at block {done.block}: {len(done.files)} documents, "
+        f"{done.requests} RPC requests, in {done.directory}",
+        file=sys.stderr,
+    )
+    if not args.report:
+        return 0
+    report = build_report(done.directory, done.market_id, _instant(args.generated_at))
+    target = Path(args.report.replace("{block}", str(done.block)))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(dumps(report))
+    print(
+        f"draft report {target}: severity {report.severity}, {len(report.findings)} findings, "
+        f"{len(report.unevaluated)} rules unevaluated",
+        file=sys.stderr,
+    )
+    return 0
+
+
 def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
     """Record a person's approval of each report as it stands, in the file itself."""
     for path in args.reports:
@@ -1212,6 +1249,25 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--out", help="write the report here (default: standard output)")
     report.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
     report.set_defaults(func=cmd_report)
+
+    gather = sub.add_parser(
+        "collect",
+        help="read every document of one market at one block; optionally write the draft report",
+        description="Reads the market, each feed's update history, the collateral token's "
+        "control, backing and supply documents and a sale quote, all at one block. "
+        "A read that fails stops the run: no document and no report is written.",
+        epilog="exit status: 0 read, 2 no RPC URL, 3 a read failed and nothing was written",
+    )
+    gather.add_argument("market_id", help="Morpho Blue market id (bytes32)")
+    gather.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
+    gather.add_argument("--out", required=True, help="directory to write the documents into")
+    gather.add_argument("--rpc", help="JSON-RPC URL (default: RISKDESK_RPC_URL_<chain id>)")
+    gather.add_argument("--block", type=int, help="block to read at (default: latest)")
+    gather.add_argument(
+        "--report", help="also write the draft report here; {block} is replaced by the block read"
+    )
+    gather.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
+    gather.set_defaults(func=cmd_collect)
 
     approve = sub.add_parser(
         "approve",
