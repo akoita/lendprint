@@ -1,0 +1,440 @@
+name: CI
+
+# CI for Lendprint: pull requests and manual dispatch.
+#
+# COST: the repository is private, so every job bills Actions minutes, and each job is
+# rounded UP to a whole minute. The layout keeps the job count low on purpose:
+# - No push trigger. Every change reaches main through a pull request whose run is the
+#   required check, so a second run on the merge commit tested the same code twice.
+#   The weekly contracts run and `workflow_dispatch` cover main itself.
+# - Jobs that share a trigger and a setup run as one job (lint, types, Bandit, tests and
+#   guards in Risk Desk; Forge and Slither in Smart Contracts; docs policy in Repo Standards).
+#
+# NOTE: GitHub Actions is the active CI (USE_GITHUB_ACTIONS_CI=true since
+# 2026-06-10). The legacy Cloud Build pipeline was retired and archived in
+# akoita/fusion-prime-iac legacy/cloudbuild (see ADR-001 there). All cloud
+# infrastructure lives in akoita/fusion-prime-iac.
+
+on:
+  pull_request:
+    branches: [main]
+  # A manual run executes every suite, whatever changed.
+  workflow_dispatch:
+
+# Cancel in-progress runs for same PR/branch
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: every job only reads the repository (security-supply-chain SC-CI-01).
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  # Pinned, not `stable`: Foundry 1.10.1 fails this repo's build in its post-build
+  # lint step. Must match `foundry` in .tool-versions (check_toolchain_pins.py).
+  FOUNDRY_VERSION: 'v1.5.1'
+  # Must match `uv` in .tool-versions (check_toolchain_pins.py).
+  UV_VERSION: '0.11.32'
+
+jobs:
+  # ============================================================================
+  # REPO STANDARDS + CHANGE DETECTION (every run, one job: secrets, docs policy,
+  # toolchain pins, agent-toolkit baseline; then which suites the change needs)
+  # ============================================================================
+  changes:
+    name: Repo Standards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: vars.USE_GITHUB_ACTIONS_CI == 'true' || github.event_name == 'workflow_dispatch'
+    # paths-filter lists a pull request's files through the API
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GITLEAKS_VERSION: '8.30.1'
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+      # akoita/agent-toolkit v0.7.18. Bump the tag and SHA together, then
+      # re-run the audit: a new release may add practices.
+      AGENT_TOOLKIT_REF: 10e2c6547df946ca43d58394e35f37d7c7754f76
+    outputs:
+      contracts: ${{ github.event_name == 'workflow_dispatch' && 'true' || steps.filter.outputs.contracts }}
+      riskdesk: ${{ github.event_name == 'workflow_dispatch' && 'true' || steps.filter.outputs.riskdesk }}
+      stack: ${{ github.event_name == 'workflow_dispatch' && 'true' || steps.filter.outputs.stack }}
+    steps:
+      # On pull requests paths-filter lists the files through the API: no checkout needed.
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        id: filter
+        # A manual dispatch runs every suite, so it needs no filter.
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            contracts:
+              - 'contracts/**'
+              # Root uv project: this job's tools are locked there
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.github/workflows/ci.yml'
+            riskdesk:
+              - 'src/riskdesk/**'
+              - 'tests/**'
+              - 'pytest.ini'
+              - 'mypy.ini'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.github/workflows/ci.yml'
+            # The image, not the package code: Risk Desk tests cover the code.
+            stack:
+              - 'docker-compose.yml'
+              - 'src/riskdesk/Dockerfile'
+              - '.dockerignore'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.github/workflows/ci.yml'
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Pre-commit runs gitleaks too, but --no-verify bypasses that. Allowlist
+      # and policy: .gitleaks.toml.
+      - name: Secret scan (gitleaks)
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir . --redact --no-banner
+
+      # Pre-commit runs this too, but --no-verify bypasses that. CI is the gate
+      # that actually holds (Hard Rule 4: green CI must mean tested). Stdlib only.
+      - name: Docs policy (docs/05_Processes/DOCUMENTATION_STANDARDS.md)
+        run: python3 scripts/checks/check_docs_policy.py
+
+      - name: Toolchain pins agree
+        run: python3 scripts/checks/check_toolchain_pins.py
+
+      - name: No backup or disabled files
+        run: python3 scripts/checks/check_no_backup_files.py
+
+      # No signing key, read-only network clients, pinned actions, images, packages and
+      # agent plugins. Stdlib only. docs/02_Architecture/security/THREAT_MODEL.md
+      - name: Guardrails hold
+        run: python3 scripts/checks/check_guardrails.py
+
+      - name: Checkout agent-toolkit (pinned)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: akoita/agent-toolkit
+          ref: ${{ env.AGENT_TOOLKIT_REF }}
+          path: .toolkit
+          persist-credentials: false
+
+      # Wider than the Docs Policy job: every Markdown file outside the
+      # archives, plus the feature catalog's statuses and page links.
+      - name: Docs check (links, feature catalog)
+        run: |
+          python3 .toolkit/skills/document-software/scripts/docs_check.py . \
+            --exclude 'docs/99_Archive/**' --exclude '**/archive/**' \
+            --exclude 'contracts/lib/**' --exclude '.toolkit/**'
+
+      - name: Writing policy is current
+        run: python3 .toolkit/skills/document-software/scripts/install_policy.py . --check
+
+      # Fails when an applicable practice is missing or partial. Decisions to
+      # decline a practice are recorded, with reasons, in .agent-toolkit/baseline.json.
+      - name: Baseline audit
+        run: python3 .toolkit/skills/project-baseline/scripts/audit.py . --check
+
+  # ============================================================================
+  # SMART CONTRACTS
+  # ============================================================================
+  contracts:
+    name: Smart Contracts
+    needs: changes
+    if: needs.changes.outputs.contracts == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: contracts/cross-chain
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      # From the release tarball, pinned by SHA-256 (foundryup's attestation download
+      # kept failing on runners).
+      - name: Install Foundry
+        run: "$GITHUB_WORKSPACE/scripts/ci/install_foundry.sh"
+
+      - name: Cache Foundry
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.foundry/cache
+            contracts/cross-chain/cache
+            contracts/cross-chain/out
+          key: foundry-cross-chain-${{ hashFiles('contracts/cross-chain/**/foundry.toml', 'contracts/cross-chain/src/**/*.sol') }}
+          restore-keys: foundry-cross-chain-
+
+      - name: Install dependencies
+        run: |
+          forge install foundry-rs/forge-std --no-commit || true
+          forge install OpenZeppelin/openzeppelin-contracts-upgradeable --no-commit || true
+
+      - name: Build contracts
+        run: forge build --sizes
+
+      - name: Exported ABI matches the build
+        run: python3 ../../scripts/checks/check_abi_export.py
+
+      - name: Run tests
+        # `shell: bash` adds pipefail. Without it, `forge test | tee` exits with tee's status
+        # and a failing contract test leaves this step green (Hard rule 4).
+        shell: bash
+        run: |
+          forge test --gas-report -vvv 2>&1 | tee test-output.txt
+          echo "## Contract Tests" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          tail -50 test-output.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Known flaws of the original vault
+        # Each test passes only while its flaw still reproduces; listed here so they stay visible.
+        if: always()
+        shell: bash
+        run: |
+          echo "## Known flaws reproduced on the original vault" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          grep -E '\[(PASS|FAIL)[^]]*\] test_KnownFlaw_|KNOWN FLAW' test-output.txt >> $GITHUB_STEP_SUMMARY || echo "no known-flaw tests ran" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Cross-chain example on two chains (WF-01)
+        # Two local Anvil chains with distinct chain ids; the test forks both and delivers
+        # a CCIP message between them. Without these RPC URLs the test skips loudly.
+        shell: bash
+        run: |
+          anvil --port 8545 --chain-id 11155111 --silent >/dev/null 2>&1 &
+          anvil --port 8546 --chain-id 84532 --silent >/dev/null 2>&1 &
+          for port in 8545 8546; do
+            for i in $(seq 1 30); do
+              cast chain-id --rpc-url http://127.0.0.1:$port >/dev/null 2>&1 && break
+              [ "$i" = 30 ] && { echo "anvil on $port did not start"; exit 1; }
+              sleep 1
+            done
+          done
+          CCIP_FORK_A_RPC=http://127.0.0.1:8545 CCIP_FORK_B_RPC=http://127.0.0.1:8546 \
+            forge test --match-contract CreditMessengerForkTest -vv 2>&1 | tee wf01-output.txt
+          grep -q "SKIP" wf01-output.txt && { echo "::error::WF-01 skipped despite RPC URLs"; exit 1; }
+          grep -q "Suite result: ok" wf01-output.txt
+
+      - name: Check formatting
+        run: forge fmt --check
+
+      - name: Contract sizes
+        run: |
+          echo "## Contract Sizes" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          forge build --sizes 2>&1 | grep -E "Contract|Size" >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      # Slither runs here, not in its own job: same trigger, same checkout and Foundry.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      # Slither is locked in the root uv.lock's `slither` group.
+      - name: Install Slither
+        run: uv sync --locked --only-group slither
+
+      - name: Run Slither
+        # Blocking: fails on any finding of low severity or above, per slither.config.json.
+        # Accepted findings are listed in contracts/cross-chain/SLITHER_BASELINE.md.
+        shell: bash
+        run: |
+          set +e
+          uv run --locked --no-sync slither . --json slither-report.json 2>&1 | tee slither-output.txt
+          status=${PIPESTATUS[0]}
+          echo "## Slither Security Analysis" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          grep -E "result\(s\) found|^Detector:" slither-output.txt >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          exit $status
+
+      - name: Upload Slither report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: slither-report
+          path: contracts/cross-chain/slither-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # ============================================================================
+  # RISK DESK PACKAGE: lint, types and Bandit first (fast, fail early), then the
+  # repo guards, unit tests, and adapters against a real Anvil. One job, one setup.
+  # ============================================================================
+  riskdesk:
+    name: Risk Desk
+    needs: changes
+    if: needs.changes.outputs.riskdesk == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          # The integration tests deploy a test aggregator from contracts/, which needs forge-std.
+          submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      # anvil and forge for tests/integration (a missing binary fails the run).
+      - name: Install Foundry
+        run: "$GITHUB_WORKSPACE/scripts/ci/install_foundry.sh"
+
+      # Default groups (dev, test) plus `security` for mypy and Bandit.
+      - name: Install the package and its tools
+        run: uv sync --locked --group security
+
+      - name: Check Formatting (Black)
+        run: uv run --locked --no-sync black --check src/riskdesk/ tests/
+
+      - name: Check Import Sorting (isort)
+        run: uv run --locked --no-sync isort --check-only src/riskdesk/ tests/
+
+      - name: Lint (Ruff)
+        run: uv run --locked --no-sync ruff check src/riskdesk/ tests/ --output-format=github
+
+      - name: Type Check (mypy)
+        run: uv run --locked --no-sync mypy src/riskdesk/
+
+      - name: Security Scan (Bandit)
+        run: uv run --locked --no-sync bandit -r src/riskdesk/ -ll
+
+      - name: Repo-level test guards
+        run: |
+          scripts/test/run_pytest_with_summary.sh "Repo Test Guards" \
+            uv run --locked --no-sync python -m pytest -c pytest.ini tests/guards/ -q -o addopts=''
+
+      - name: Run tests
+        run: |
+          scripts/test/run_pytest_with_summary.sh "Risk Desk" \
+            uv run --locked --no-sync python -m pytest tests/unit tests/integration \
+              --cov=riskdesk --cov-report=term-missing
+
+  # ============================================================================
+  # LOCAL STACK: the reduced compose stack starts from a clean checkout
+  # ============================================================================
+  stack:
+    name: Local Stack
+    needs: changes
+    if: needs.changes.outputs.stack == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # --wait fails if any service exits or does not report healthy in time.
+      - name: Start the stack and wait for every service to be healthy
+        run: docker compose up -d --build --wait --wait-timeout 600
+
+      - name: Run the riskdesk CLI container against the chain
+        run: docker compose run --rm riskdesk --version
+
+      - name: Show service status
+        if: always()
+        run: |
+          docker compose ps -a --format 'table {{.Name}}\t{{.Status}}' | tee stack-status.txt
+          { echo "## Local stack"; echo '```'; cat stack-status.txt; echo '```'; } >> $GITHUB_STEP_SUMMARY
+
+      - name: Logs of unhealthy services
+        if: failure()
+        run: docker compose logs --no-color --tail 100
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
+
+  # ============================================================================
+  # STATUS CHECK (AGGREGATE)
+  # ============================================================================
+  status:
+    name: CI Status (GitHub Actions)
+    runs-on: ubuntu-latest
+    if: always() && (vars.USE_GITHUB_ACTIONS_CI == 'true' || github.event_name == 'workflow_dispatch')
+    timeout-minutes: 5
+    needs: [changes, contracts, riskdesk, stack]
+
+    steps:
+      - name: Check final status
+        run: |
+          echo "## CI Status Summary" >> $GITHUB_STEP_SUMMARY
+
+          # Helper function to check status
+          check_status() {
+            local job=$1
+            local result=$2
+
+            if [ "$result" == "success" ]; then
+              echo "✅ $job: Passed"
+            elif [ "$result" == "skipped" ]; then
+              echo "⏭️ $job: Skipped"
+            else
+              echo "❌ $job: Failed"
+              return 1
+            fi
+            return 0
+          }
+
+          FAILED=0
+
+          # Repo standards run on every change, with no path filter
+          check_status "Repo Standards" "${{ needs.changes.result }}" || FAILED=1
+
+          if [[ "${{ needs.changes.outputs.contracts }}" == "true" ]]; then
+             check_status "Smart Contracts" "${{ needs.contracts.result }}" || FAILED=1
+          else
+             echo "⏭️ Contracts: Skipped (No changes)"
+          fi
+
+          if [[ "${{ needs.changes.outputs.riskdesk }}" == "true" ]]; then
+             check_status "Risk Desk" "${{ needs.riskdesk.result }}" || FAILED=1
+          else
+             echo "⏭️ Risk Desk: Skipped (No changes)"
+          fi
+
+          if [[ "${{ needs.changes.outputs.stack }}" == "true" ]]; then
+             check_status "Local Stack" "${{ needs.stack.result }}" || FAILED=1
+          else
+             echo "⏭️ Local Stack: Skipped (No changes)"
+          fi
+
+          if [ $FAILED -eq 1 ]; then
+            echo "CI pipeline failed"
+            exit 1
+          fi
+          echo "CI pipeline passed"

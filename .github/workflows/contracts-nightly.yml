@@ -1,0 +1,83 @@
+# Deep contract run: the lending core's invariants and fuzz tests at the nightly profile
+# (1,024 invariant runs at depth 250, 10,000 fuzz runs; contracts/cross-chain/foundry.toml),
+# then its Halmos proofs and their mutants (scripts/proofs/run.py, about 12 more minutes).
+# Pull requests run the default profile (256 runs at depth 100) in ci.yml.
+#
+# Weekly, not daily: the repository is private, so each run bills about 6 minutes, and
+# contracts change a few times a month. Run it by hand (workflow_dispatch) after a
+# contract change you want deep-checked before the weekly run.
+name: Contracts deep run (weekly)
+
+on:
+  schedule:
+    # Mondays 03:17 UTC
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FOUNDRY_VERSION: 'v1.5.1'
+  PYTHON_VERSION: '3.13'
+  # Must match `uv` in .tool-versions (check_toolchain_pins.py).
+  UV_VERSION: '0.11.32'
+
+jobs:
+  deep-invariants:
+    name: Deep invariants and fuzz
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: contracts/cross-chain
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      # From the release tarball, pinned by SHA-256 (foundryup's attestation download
+      # kept failing on runners).
+      - name: Install Foundry
+        run: "$GITHUB_WORKSPACE/scripts/ci/install_foundry.sh"
+
+      - name: Run lending core at the nightly profile
+        shell: bash
+        env:
+          FOUNDRY_PROFILE: nightly
+        run: |
+          forge test --match-path 'test/lending/*' -vv 2>&1 | tee nightly-output.txt
+          echo "## Nightly invariants" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          grep -E "^\[(PASS|FAIL)|Ran [0-9]+ test suites" nightly-output.txt >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      # Same job, not a new one: same checkout and Foundry, and one billed runner.
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      # Halmos is locked in the root uv.lock's `proofs` group.
+      - name: Install Halmos
+        working-directory: .
+        run: uv sync --locked --only-group proofs
+
+      # Fails when a proof stops passing, a stated property is not run, or a mutant survives.
+      - name: Prove the lending market specification and kill its mutants
+        working-directory: .
+        shell: bash
+        run: |
+          set +e
+          uv run --locked --no-sync python scripts/proofs/run.py --mutations 2>&1 | tee proofs-output.txt
+          status=${PIPESTATUS[0]}
+          echo "## Lending market proofs" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          grep -E "PASS|FAIL|TIMEOUT|ERROR|killed|SURVIVED|expected|FAILED" proofs-output.txt >> $GITHUB_STEP_SUMMARY || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          exit $status

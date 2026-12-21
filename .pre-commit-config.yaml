@@ -1,0 +1,91 @@
+# Pre-commit hooks for Lendprint
+# =================================
+# Standard formatting tools for each language type
+
+repos:
+  # ============================================================================
+  # PYTHON FORMATTING
+  # ============================================================================
+  - repo: https://github.com/psf/black
+    rev: 26.3.1
+    hooks:
+      - id: black
+        language_version: python3.13
+        files: \.(py)$
+
+  - repo: https://github.com/pycqa/isort
+    rev: 6.0.1
+    hooks:
+      - id: isort
+        files: \.(py)$
+
+  # ============================================================================
+  # SOLIDITY FORMATTING (Foundry)
+  # ============================================================================
+  - repo: local
+    hooks:
+      - id: foundry-fmt
+        name: Foundry format
+        entry: bash -c 'if command -v forge &> /dev/null; then cd contracts && forge fmt; else echo "Foundry not available, skipping format"; fi'
+        language: system
+        files: ^contracts/.*\.sol$
+        pass_filenames: false
+        always_run: false
+
+      # Agent docs must not reference paths that don't exist. AGENTS.md
+      # rotted silently for two months, pointing agents at removed infra.
+      - id: check-docs-policy
+        name: docs policy (links resolve, root allowlist, no status docs)
+        entry: python3 scripts/checks/check_docs_policy.py
+        language: system
+        files: ^([A-Z_]+\.md|\.agents/.*\.md|docs/.*\.md|scripts/checks/check_docs_policy\.py)$
+        pass_filenames: false
+
+  # ============================================================================
+  # SECRETS (the only thing worth blocking a commit for: a pushed secret can
+  # only be rotated, never recalled). Allowlist and policy: .gitleaks.toml.
+  # CI runs the same scan in the Repo Standards job.
+  # ============================================================================
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # ============================================================================
+  # GENERAL FILE CHECKS
+  # ============================================================================
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+# Configuration
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: []
+  submodules: false
+
+# Default configuration
+default_language_version:
+  python: python3.13
+
+# Minimum pre-commit version
+minimum_pre_commit_version: 3.0.0

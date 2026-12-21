@@ -1,0 +1,220 @@
+name: Release
+
+# Automated release workflow with changelog generation
+# Triggers on version tags (v*.*.*)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., v1.0.0)'
+        required: true
+        type: string
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  PYTHON_VERSION: '3.13'
+  FOUNDRY_VERSION: 'v1.5.1'
+
+jobs:
+  # ============================================================================
+  # PREPARE RELEASE
+  # ============================================================================
+  prepare:
+    name: Prepare Release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      changelog: ${{ steps.changelog.outputs.changelog }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Determine version
+        id: version
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="${{ github.ref_name }}"
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Release version: $VERSION"
+
+      - name: Generate changelog
+        id: changelog
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+
+          # Get previous tag
+          PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+
+          if [ -z "$PREV_TAG" ]; then
+            echo "No previous tag found, using full history"
+            COMMITS=$(git log --oneline --no-merges | head -50)
+          else
+            echo "Previous tag: $PREV_TAG"
+            COMMITS=$(git log --oneline --no-merges ${PREV_TAG}..HEAD)
+          fi
+
+          # Generate changelog
+          CHANGELOG="## What's Changed in $VERSION\n\n"
+
+          # Categorize commits
+          FEATURES=$(echo "$COMMITS" | grep -E "^[a-f0-9]+ feat" || true)
+          FIXES=$(echo "$COMMITS" | grep -E "^[a-f0-9]+ fix" || true)
+          DOCS=$(echo "$COMMITS" | grep -E "^[a-f0-9]+ docs" || true)
+          CHORES=$(echo "$COMMITS" | grep -E "^[a-f0-9]+ (chore|ci|build)" || true)
+
+          if [ -n "$FEATURES" ]; then
+            CHANGELOG+="### ✨ Features\n"
+            while IFS= read -r line; do
+              CHANGELOG+="- ${line#* }\n"
+            done <<< "$FEATURES"
+            CHANGELOG+="\n"
+          fi
+
+          if [ -n "$FIXES" ]; then
+            CHANGELOG+="### 🐛 Bug Fixes\n"
+            while IFS= read -r line; do
+              CHANGELOG+="- ${line#* }\n"
+            done <<< "$FIXES"
+            CHANGELOG+="\n"
+          fi
+
+          if [ -n "$DOCS" ]; then
+            CHANGELOG+="### 📚 Documentation\n"
+            while IFS= read -r line; do
+              CHANGELOG+="- ${line#* }\n"
+            done <<< "$DOCS"
+            CHANGELOG+="\n"
+          fi
+
+          # Save to file for artifact
+          echo -e "$CHANGELOG" > RELEASE_NOTES.md
+
+          # Output for next steps
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo -e "$CHANGELOG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Upload changelog
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-notes
+          path: RELEASE_NOTES.md
+
+  # ============================================================================
+  # BUILD CONTRACTS
+  # ============================================================================
+  build-contracts:
+    name: Build Contracts
+    runs-on: ubuntu-latest
+    needs: prepare
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+
+      # From the release tarball, pinned by SHA-256 (foundryup's attestation download
+      # kept failing on runners).
+      - name: Install Foundry
+        run: "$GITHUB_WORKSPACE/scripts/ci/install_foundry.sh"
+
+      - name: Install dependencies
+        run: |
+          cd contracts
+          forge install foundry-rs/forge-std --no-commit || true
+          forge install OpenZeppelin/openzeppelin-contracts-upgradeable --no-commit || true
+
+      - name: Build contracts
+        run: |
+          cd contracts/cross-chain
+          forge build --sizes
+
+      - name: Run tests
+        run: |
+          cd contracts/cross-chain
+          forge test
+
+      - name: Generate ABIs
+        run: |
+          mkdir -p release/abis
+          # Copy key ABIs
+          for contract in LendingMarket KinkRateModel ChainlinkOracle ExchangeRateOracle; do
+            find contracts/out -name "${contract}.json" -exec sh -c 'cat "$1" | jq ".abi" > "release/abis/$(basename $1)"' _ {} \; || true
+          done
+
+      - name: Upload ABIs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: contract-abis
+          path: release/abis/
+
+  # ============================================================================
+  # CREATE RELEASE
+  # ============================================================================
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    needs: [prepare, build-contracts]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Download artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: artifacts
+
+      - name: Create release package
+        run: |
+          VERSION="${{ needs.prepare.outputs.version }}"
+          mkdir -p release-package
+
+          # Copy ABIs
+          if [ -d artifacts/contract-abis ]; then
+            cp -r artifacts/contract-abis release-package/abis
+          fi
+
+          # Create archive
+          cd release-package
+          zip -r ../lendprint-${VERSION}.zip .
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        with:
+          tag_name: ${{ needs.prepare.outputs.version }}
+          name: Lendprint ${{ needs.prepare.outputs.version }}
+          body: ${{ needs.prepare.outputs.changelog }}
+          draft: false
+          prerelease: ${{ github.event.inputs.prerelease || false }}
+          files: |
+            lendprint-*.zip
+            artifacts/release-notes/RELEASE_NOTES.md
+
+      - name: Summary
+        run: |
+          echo "# 🚀 Release ${{ needs.prepare.outputs.version }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Release created successfully!" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "${{ needs.prepare.outputs.changelog }}" >> $GITHUB_STEP_SUMMARY
