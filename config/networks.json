@@ -1,0 +1,93 @@
+{
+    "description": "Multi-chain network configuration for Lendprint cross-chain testing",
+    "version": "1.0.0",
+    "networks": {
+        "local": {
+            "enabled": true,
+            "chains": [
+                {
+                    "chainId": 31337,
+                    "name": "Local Chain A",
+                    "shortName": "L1",
+                    "rpcPort": 31447,
+                    "rpcUrl": "http://127.0.0.1:31447",
+                    "nativeCurrency": {
+                        "name": "Ether",
+                        "symbol": "ETH",
+                        "decimals": 18
+                    },
+                    "color": "#10B981",
+                    "icon": "🔨",
+                    "type": "ethereum-like"
+                },
+                {
+                    "chainId": 31338,
+                    "name": "Local Chain B",
+                    "shortName": "L2",
+                    "rpcPort": 31448,
+                    "rpcUrl": "http://127.0.0.1:31448",
+                    "nativeCurrency": {
+                        "name": "Ether",
+                        "symbol": "ETH",
+                        "decimals": 18
+                    },
+                    "color": "#06B6D4",
+                    "icon": "🔨",
+                    "type": "polygon-like"
+                },
+                {
+                    "chainId": 31339,
+                    "name": "Local Chain C",
+                    "shortName": "L3",
+                    "rpcPort": 31449,
+                    "rpcUrl": "http://127.0.0.1:31449",
+                    "nativeCurrency": {
+                        "name": "Ether",
+                        "symbol": "ETH",
+                        "decimals": 18
+                    },
+                    "color": "#8B5CF6",
+                    "icon": "🔨",
+                    "type": "arbitrum-like"
+                }
+            ]
+        },
+        "testnet": {
+            "enabled": true,
+            "chains": [
+                {
+                    "chainId": 11155111,
+                    "name": "Sepolia",
+                    "shortName": "SEP",
+                    "rpcUrl": "${SEPOLIA_RPC_URL}",
+                    "nativeCurrency": {
+                        "name": "Ether",
+                        "symbol": "ETH",
+                        "decimals": 18
+                    },
+                    "color": "#627EEA",
+                    "icon": "⟠",
+                    "blockExplorer": "https://sepolia.etherscan.io"
+                },
+                {
+                    "chainId": 80002,
+                    "name": "Polygon Amoy",
+                    "shortName": "AMOY",
+                    "rpcUrl": "${AMOY_RPC_URL}",
+                    "nativeCurrency": {
+                        "name": "MATIC",
+                        "symbol": "MATIC",
+                        "decimals": 18
+                    },
+                    "color": "#8247E5",
+                    "icon": "⬡",
+                    "blockExplorer": "https://amoy.polygonscan.com"
+                }
+            ]
+        }
+    },
+    "defaultDeployer": {
+        "privateKey": "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+        "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+    }
+}

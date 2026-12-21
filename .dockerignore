@@ -1,0 +1,49 @@
+# Docker build context ignore
+# The riskdesk image builds with the repository root as context (src/riskdesk/Dockerfile)
+
+# Version control
+.git/
+.github/
+
+# Node (large)
+**/node_modules/
+**/dist/
+
+# Contract build artifacts
+contracts/cross-chain/out/
+contracts/cross-chain/cache/
+**/.anvil-state*/
+**/broadcast/
+
+# Python caches
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.coverage
+**/htmlcov/
+**/.venv/
+**/venv/
+
+# IaC
+infra/terraform/.terraform/
+**/*.tfplan
+
+# IDE / OS
+.vscode/
+.idea/
+**/*.swp
+**/*.swo
+.DS_Store
+
+# Docs (not needed in containers)
+docs/
+*.md
+!README.md
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Large files
+**/*.log
