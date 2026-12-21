@@ -1,0 +1,96 @@
+# The risk desk package and the repo-wide developer tooling, in one uv project.
+# `uv sync` installs the package with its dev and test groups; CI jobs that need only
+# tools use `uv sync --locked --only-group <name>`.
+[project]
+name = "riskdesk"
+description = "Read-only risk checks for lending markets"
+readme = "src/riskdesk/README.md"
+license = "MIT"
+dynamic = ["version"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "httpx>=0.28,<1",
+    # The market configuration schema and its exported JSON Schema.
+    "pydantic>=2.11,<3",
+    # Keccak-256 for function selectors and code hashes; the stdlib has only SHA-3.
+    # The `Cryptodome` namespace build, so it cannot clash with the dead pyCrypto package.
+    "pycryptodomex>=3.23,<4",
+]
+
+[project.scripts]
+riskdesk = "riskdesk.app.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/riskdesk/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/riskdesk"]
+
+[dependency-groups]
+dev = [
+    "black>=26,<27",
+    "isort>=8,<9",
+    # Held below 0.16: 0.16 widened the default rule set and reports ~1,470 findings
+    # on this tree. Adopt 0.16+ rules deliberately, with the fixes.
+    "ruff>=0.15,<0.16",
+    "pre-commit>=3.8.0",
+]
+# The package's tests and the repo guards under tests/.
+test = [
+    "pytest>=8.4.2,<9",
+    "pytest-cov>=7.1,<8",
+    # Validates published report JSON against the published schema.
+    "jsonschema>=4.23,<5",
+    # The official MCP client, to prove the hand-written server speaks to it. Test only:
+    # the server itself needs none of it.
+    "mcp>=2.4,<3",
+]
+# Security Scan job.
+security = [
+    "bandit[toml]>=1.9.4",
+    "mypy>=1.13",
+]
+# Contract static analysis (Slither job).
+slither = [
+    "slither-analyzer>=0.11",
+]
+# Lending market proofs (scripts/proofs/run.py, weekly contract run). Pinned: a new
+# Halmos or solver can change which proofs finish.
+proofs = [
+    "halmos==0.3.3",
+]
+
+[tool.uv]
+default-groups = ["dev", "test"]
+
+[tool.black]
+line-length = 100
+target-version = ['py313']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+skip_glob = ["*/migrations/*"]
