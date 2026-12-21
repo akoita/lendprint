@@ -251,6 +251,18 @@ out. `report` and `approve` exit 3 on unreadable input; `site` exits 3 when a fi
 the reports directory is not a report. See
 [published reports](../../docs/features/risk-monitoring/published-reports.md).
 
+### Watch a market for changes
+
+```bash
+uv run riskdesk watch reports/1/<market id>/<block>.json --snapshots .riskdesk/snapshots
+```
+
+`watch` is offline: it keeps each report as a snapshot and compares it with the snapshot
+before it. It exits 1 when it sent an alert, 0 when nothing is new and 3 when the run
+failed, which it also sends. Alerts go to `RISKDESK_OUTBOX` and `RISKDESK_WEBHOOK_URL`.
+What it compares is on the
+[change watch page](../../docs/features/risk-monitoring/change-watch.md).
+
 ### Add a model's explanation to a report
 
 ```bash
