@@ -1,0 +1,280 @@
+{
+  "check_versions": {
+    "backing": "1.0.0",
+    "control": "1.0.0",
+    "exit": "1.1.0",
+    "liveness": "1.0.0",
+    "oracle": "1.3.0",
+    "supply": "1.0.0"
+  },
+  "incidents": [
+    {
+      "cause_flagged_high": false,
+      "flagged_high": false,
+      "high_rules": [],
+      "id": "deusd-2025-11"
+    },
+    {
+      "cause_flagged_high": false,
+      "flagged_high": false,
+      "high_rules": [],
+      "id": "usr-2026-03"
+    },
+    {
+      "cause_flagged_high": false,
+      "flagged_high": true,
+      "high_rules": [
+        "liveness.stale_price"
+      ],
+      "id": "rseth-2026-04"
+    },
+    {
+      "cause_flagged_high": true,
+      "flagged_high": true,
+      "high_rules": [
+        "oracle.scale_mismatch"
+      ],
+      "id": "paxg-2024-10"
+    },
+    {
+      "cause_flagged_high": true,
+      "flagged_high": true,
+      "high_rules": [
+        "liveness.outage"
+      ],
+      "id": "nvda-2026-11"
+    }
+  ],
+  "note": "The first run, 20 December 2026: every rule as written before any backtest result was seen. Frozen; never regenerated.",
+  "result": {
+    "healthy_high_percent": "36.0",
+    "healthy_markets": 50,
+    "healthy_markets_read": 50,
+    "healthy_markets_with_bad_debt_afterwards": 0,
+    "healthy_markets_with_bad_debt_and_high": 0,
+    "healthy_markets_with_high": 18,
+    "healthy_target_met": false,
+    "incident_target_met": false,
+    "incidents": 5,
+    "incidents_flagged_high": 3,
+    "incidents_flagged_high_by_a_cause_rule": 2
+  },
+  "rules": [
+    {
+      "healthy_markets": 3,
+      "incidents": 0,
+      "rule": "backing.bridge_dependency",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.circular",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.deep_chain",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.own_market",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "backing.rate_unknown",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "control.safe_module",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 4,
+      "incidents": 0,
+      "rule": "control.single_key_freeze",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 10,
+      "incidents": 0,
+      "rule": "control.single_key_role",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 5,
+      "incidents": 0,
+      "rule": "control.single_key_upgrade",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 5,
+      "incidents": 1,
+      "rule": "control.unknown_controller",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 8,
+      "incidents": 1,
+      "rule": "control.upgrade_without_delay",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.high_utilization",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.no_liquidity",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 6,
+      "incidents": 1,
+      "rule": "exit.sale_below_debt",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 2,
+      "incidents": 0,
+      "rule": "exit.thin_liquidation_incentive",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 2,
+      "incidents": 1,
+      "rule": "exit.thin_sale_liquidity",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.vault_concentration",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "liveness.jump_after_gap",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "liveness.market_hours",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 39,
+      "incidents": 5,
+      "rule": "liveness.no_staleness_guard",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 1,
+      "rule": "liveness.outage",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 7,
+      "incidents": 1,
+      "rule": "liveness.stale_price",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "liveness.update_gap",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 23,
+      "incidents": 3,
+      "rule": "oracle.exchange_rate",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "oracle.fixed_price",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "oracle.heartbeat",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 16,
+      "incidents": 0,
+      "rule": "oracle.implicit_peg",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "oracle.inverted_feed",
+      "severity": "critical"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "oracle.pool_liquidity",
+      "severity": "high"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "oracle.scale_mismatch",
+      "severity": "critical"
+    },
+    {
+      "healthy_markets": 17,
+      "incidents": 2,
+      "rule": "oracle.unknown_source",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.fast_growth",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.fast_shrink",
+      "severity": "low"
+    },
+    {
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "supply.large_deposit",
+      "severity": "info"
+    },
+    {
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.large_mint",
+      "severity": "medium"
+    },
+    {
+      "healthy_markets": 5,
+      "incidents": 1,
+      "rule": "supply.unbounded_mint_authority",
+      "severity": "low"
+    }
+  ]
+}

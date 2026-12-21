@@ -1,0 +1,70 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "controllers": [],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "owner()",
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000042c0e0ef7c2f35de073f4d6f9c0e4483429c3d31"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x42c0e0ef7c2f35de073f4d6f9c0e4483429c3d31"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000067374635553440000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "stcUSD"
+  },
+  "token": "0x88887be419578051ff9f4eb6c858a951921d8888"
+}

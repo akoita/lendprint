@@ -1,0 +1,85 @@
+{
+  "block": 24659163,
+  "block_timestamp": 1773532799,
+  "burns": {
+    "count": 1,
+    "largest": [
+      {
+        "account": "0xac85ef29192487e0a109b7f9e40c267a9ea95f2e",
+        "amount": "1302056444356791464955612",
+        "block": 24654242,
+        "transaction": "0xf201cb0d36fff854149bb636715ec8d34fa028bdd214668fcb43618c0636b174"
+      }
+    ],
+    "total": "1302056444356791464955612"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 24651999,
+  "from_timestamp": 1773446483,
+  "kind": "token_supply",
+  "mints": {
+    "count": 2,
+    "largest": [
+      {
+        "account": "0x9f805fc8679e5f81a0683c3203ad48417efdad12",
+        "amount": "6830943634831044573741",
+        "block": 24655618,
+        "transaction": "0xa4f7525cc6e5609a64e7b6aa8ce408e24a31d1e916761547a65fb1caccbb0108"
+      },
+      {
+        "account": "0x6e02e225329e32c854178d7c865cf70fe1617f02",
+        "amount": "1254426014979309342961",
+        "block": 24655618,
+        "transaction": "0xa4f7525cc6e5609a64e7b6aa8ce408e24a31d1e916761547a65fb1caccbb0108"
+      }
+    ],
+    "total": "8085369649810353916702"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000035553520000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "USR"
+  },
+  "token": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000005717327e1383ba66a59f0f"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "105286092157532135462641423"
+  }
+}

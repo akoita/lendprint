@@ -1,0 +1,300 @@
+{
+  "block": 20902784,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "getOwners()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "delay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713",
+            "args": [],
+            "call": "owner()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": "not a Safe or a timelock, and owner() did not answer",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+          "args": [],
+          "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000137dcd97872de27a4d3bf36a4643c5e18fa40713"
+        }
+      ],
+      "on": null,
+      "power": "upgrade",
+      "role": "proxy_admin"
+    },
+    {
+      "account": {
+        "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "getOwners()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "delay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+            "args": [],
+            "call": "owner()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": "not a Safe or a timelock, and owner() did not answer",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000644bd0248d5f89e4f6e845a91d15c23591e5d33"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    },
+    {
+      "account": {
+        "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "delay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xe25a329d385f77df5d4ed56265babe2b99a5436e",
+            "args": [],
+            "call": "owner()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": "not a Safe or a timelock, and owner() did not answer",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+          "args": [],
+          "call": "supplyController()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000e25a329d385f77df5d4ed56265babe2b99a5436e"
+        }
+      ],
+      "on": null,
+      "power": "mint",
+      "role": "supply_controller"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+          "args": [],
+          "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000137dcd97872de27a4d3bf36a4643c5e18fa40713"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+          "args": [],
+          "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000074271f2282ed7ee35c166122a60c9830354be42a"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x74271f2282ed7ee35c166122a60c9830354be42a"
+    },
+    "kind": "zeppelinos"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045041584700000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "PAXG"
+  },
+  "token": "0x45804880de22913dafe09f4980848ece6ecbaf78"
+}

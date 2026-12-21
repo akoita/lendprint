@@ -1,0 +1,72 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "chain_id": 1,
+  "complete": false,
+  "description": {
+    "evidence": [
+      {
+        "address": "0x4f67e4d9bd67efa28236013288737d39aef48e79",
+        "args": [],
+        "call": "description()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000022437573746f6d207072696365206665656420666f7220777374455448202f20455448000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "Custom price feed for wstETH / ETH"
+  },
+  "feed": "0x4f67e4d9bd67efa28236013288737d39aef48e79",
+  "kind": "feed_history",
+  "latest_round": {
+    "evidence": [
+      {
+        "address": "0x4f67e4d9bd67efa28236013288737d39aef48e79",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000200000000000002e0000000000000000000000000000000000000000000000000000000000756cfdd0000000000000000000000000000000000000000000000000000000069d8d5760000000000000000000000000000000000000000000000000000000069d8d58300000000000000000000000000000000000000000000000200000000000002e0"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": {
+      "answer": "123129821",
+      "answered_in_round": "36893488147419103968",
+      "round_id": "36893488147419103968",
+      "started_at": 1775818102,
+      "updated_at": 1775818115
+    }
+  },
+  "missing_rounds": 0,
+  "rounds": {
+    "evidence": [
+      {
+        "address": "0x4f67e4d9bd67efa28236013288737d39aef48e79",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000200000000000002e0000000000000000000000000000000000000000000000000000000000756cfdd0000000000000000000000000000000000000000000000000000000069d8d5760000000000000000000000000000000000000000000000000000000069d8d58300000000000000000000000000000000000000000000000200000000000002e0"
+      },
+      {
+        "address": "0x4f67e4d9bd67efa28236013288737d39aef48e79",
+        "args": [
+          "36893488147419103967"
+        ],
+        "call": "getRoundData(uint80)",
+        "error": "reverted: eth_call: execution reverted",
+        "kind": "eth_call",
+        "raw": null
+      }
+    ],
+    "reason": "the round before the latest is not readable, or does not carry an earlier timestamp: getRoundData serves no history here",
+    "status": "unknown",
+    "value": null
+  },
+  "schema_version": "1.10.0",
+  "window_seconds": 1209600
+}

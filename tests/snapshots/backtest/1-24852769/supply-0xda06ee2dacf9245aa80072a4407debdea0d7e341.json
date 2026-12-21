@@ -1,0 +1,65 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0xda06ee2dacf9245aa80072a4407debdea0d7e341",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xda06ee2dacf9245aa80072a4407debdea0d7e341",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000067361764554480000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "savETH"
+  },
+  "token": "0xda06ee2dacf9245aa80072a4407debdea0d7e341",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0xda06ee2dacf9245aa80072a4407debdea0d7e341",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000001186187ef7eeb228d18"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "5172116189710599228696"
+  }
+}

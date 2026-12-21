@@ -1,0 +1,70 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "controllers": [],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "owner()",
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x856c4efb76c1d1ae02e20ceb03a2a6a08b0b8dc3",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x856c4efb76c1d1ae02e20ceb03a2a6a08b0b8dc3",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000d86756dbb01e75a11aadacb75c8495759ed92033"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xd86756dbb01e75a11aadacb75c8495759ed92033"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x856c4efb76c1d1ae02e20ceb03a2a6a08b0b8dc3",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044f45544800000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "OETH"
+  },
+  "token": "0x856c4efb76c1d1ae02e20ceb03a2a6a08b0b8dc3"
+}

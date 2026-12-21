@@ -1,0 +1,127 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 26,
+    "largest": [
+      {
+        "account": "0x30cd428241ddef35431404532edf868369d2a5b0",
+        "amount": "1056873300",
+        "block": 24847942,
+        "transaction": "0xecb3b719f00ecfeaa1131e69cde4712d9dacc5f12838d386102aeae836e0d2ee"
+      },
+      {
+        "account": "0x11919e601762036c1b00b585dd031c834e148d6b",
+        "amount": "13612913",
+        "block": 24851212,
+        "transaction": "0x7993c123a7375df0e719ab3fd6f780a8d0fd587040e7f99aef5dcfe96a534202"
+      },
+      {
+        "account": "0x3078d73543f55c7f10a3f54bd09841db883ca235",
+        "amount": "6399849",
+        "block": 24849016,
+        "transaction": "0x308bb454890b9e3f0510de9ef3dbe599b12fd61ee8b905bcd53c7a586fa90964"
+      },
+      {
+        "account": "0x3ee06ffa86a2edcc29f6baa6c6fa51ba907bb166",
+        "amount": "4304061",
+        "block": 24846702,
+        "transaction": "0x0571a10ad4ebcfe5b7af1faa5ee6e7dbd77d46c707b67ff403f0d85e93c0a2c2"
+      },
+      {
+        "account": "0x9fb52bd731d036c1d6378c7af47eaa25c74f90b2",
+        "amount": "104626",
+        "block": 24849701,
+        "transaction": "0xdb9e30c939a17d2fb3f102773cfbeeda95e48ef6170a5ee541e69fa65dac9f94"
+      }
+    ],
+    "total": "1081316072"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x8236a87084f8b84306f72007f36f2618a5634494",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 8
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 51,
+    "largest": [
+      {
+        "account": "0x4bef092cd5391ac4c45f4e8b6d7d6ebfea93f506",
+        "amount": "199671000",
+        "block": 24850984,
+        "transaction": "0x1e4ff73c187511440f94b24cef98e8960f96323abc3485a17f68f88fa8ccfe8b"
+      },
+      {
+        "account": "0x43c3b61a8b48553857809d66a572fa67f5c29da1",
+        "amount": "99644146",
+        "block": 24851327,
+        "transaction": "0x051e43b5fb9d768ad5c6c929788395f2550d296f5d992b78bab81714a6692506"
+      },
+      {
+        "account": "0x57d542571481a1b3081e9d7a3f03fa28bda452ee",
+        "amount": "19913100",
+        "block": 24852120,
+        "transaction": "0xebdb2af061b93effdebbcb2ac623023e60161a3a4a907802193574187ed93b0a"
+      },
+      {
+        "account": "0x9b1100fc3bd437784bf8f409bdecbc8af1a787d8",
+        "amount": "15432385",
+        "block": 24850730,
+        "transaction": "0xb709b545337a8d7568271afbe59209cc890f184e1e5326043b8bf6c68e5b5eb7"
+      },
+      {
+        "account": "0xef22d4235aa03bffa3f52f27edb09d62bb204a25",
+        "amount": "14324500",
+        "block": 24852207,
+        "transaction": "0xfe4f74160653e227b36e4d9d09138a9b42880217815d3c4eb4a0cf8be42a1b0e"
+      }
+    ],
+    "total": "415678448"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x8236a87084f8b84306f72007f36f2618a5634494",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044c42544300000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "LBTC"
+  },
+  "token": "0x8236a87084f8b84306f72007f36f2618a5634494",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x8236a87084f8b84306f72007f36f2618a5634494",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000dd6eb53c12"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "951045143570"
+  }
+}

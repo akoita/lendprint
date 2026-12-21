@@ -1,0 +1,92 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "cycle": null,
+  "kind": "token_backing",
+  "layers": [
+    {
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "bridges": [],
+      "decimals": 18,
+      "evidence": [
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "decimals()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "totalSupply()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x00000000000000000000000000000000000000000001c9ffec88551113e9500d"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "SY()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "yieldToken()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "asset()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "stETH()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "eETH()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "args": [],
+          "call": "underlying()",
+          "error": "empty result: no such function, or not a contract",
+          "kind": "eth_call",
+          "raw": "0x"
+        }
+      ],
+      "expiry": null,
+      "kind": "end",
+      "morpho_markets": null,
+      "rate": null,
+      "rate_call": null,
+      "symbol": "WETH",
+      "total_assets": null,
+      "total_supply": "2162842446376545418825741",
+      "underlying": null,
+      "via": null
+    }
+  ],
+  "schema_version": "1.10.0",
+  "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "truncated": false
+}

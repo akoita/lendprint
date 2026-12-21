@@ -1,0 +1,127 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 25,
+    "largest": [
+      {
+        "account": "0x86ebdf902d800f2a82038290b6dbb2a5ee29eb8c",
+        "amount": "517505368452",
+        "block": 24846339,
+        "transaction": "0x7154ae2b97f599330301ef4aff6c0107d165c6eb9c8854cb61b59347c401598b"
+      },
+      {
+        "account": "0x86ebdf902d800f2a82038290b6dbb2a5ee29eb8c",
+        "amount": "506000000000",
+        "block": 24849022,
+        "transaction": "0x6431ebbc54c2bb896122431a4fb67b9253ca0dee51acbd541fbaed9b86678522"
+      },
+      {
+        "account": "0x86ebdf902d800f2a82038290b6dbb2a5ee29eb8c",
+        "amount": "383500000000",
+        "block": 24848545,
+        "transaction": "0x2e7ac4174b5d880e0c0e0d681345d212cd8b353fc9c8cb14e1823f31ce7fa083"
+      },
+      {
+        "account": "0x86ebdf902d800f2a82038290b6dbb2a5ee29eb8c",
+        "amount": "133625212522",
+        "block": 24847547,
+        "transaction": "0x58b83460ebdf1e5f12229be2c72307b84750665da1282f3baff9e0715a86fdc6"
+      },
+      {
+        "account": "0x86ebdf902d800f2a82038290b6dbb2a5ee29eb8c",
+        "amount": "133622192736",
+        "block": 24845635,
+        "transaction": "0xfe6cd617afcde6fdc10cc256405d08da4155cf311eace8c40ec4e530d640c714"
+      }
+    ],
+    "total": "2351525919625"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 6
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 10,
+    "largest": [
+      {
+        "account": "0xf007476bb27430795138c511f18f821e8d1e5ee2",
+        "amount": "155382506803",
+        "block": 24851487,
+        "transaction": "0x4650c8b46027c2d7c9fbdd1ec8d5ad69a0ee4487afe6a2ab2342b713ef71518f"
+      },
+      {
+        "account": "0xf007476bb27430795138c511f18f821e8d1e5ee2",
+        "amount": "139087251149",
+        "block": 24851642,
+        "transaction": "0xd33f8aa4d8874892250b6c78ccfe1ae704330ac29c29515be550144a84832a35"
+      },
+      {
+        "account": "0xf007476bb27430795138c511f18f821e8d1e5ee2",
+        "amount": "137040074041",
+        "block": 24849094,
+        "transaction": "0x48c26fb95fd9bc47cfb255b5810e1bb1fc9d60a8b872e8d8e7a12e21023405e3"
+      },
+      {
+        "account": "0xf007476bb27430795138c511f18f821e8d1e5ee2",
+        "amount": "53433557811",
+        "block": 24849556,
+        "transaction": "0x3b371449f0cc43afdfa7d978a0c756da328d5b822fe912d6c6b8e42b58082b4c"
+      },
+      {
+        "account": "0xf007476bb27430795138c511f18f821e8d1e5ee2",
+        "amount": "42311924914",
+        "block": 24852730,
+        "transaction": "0xd18913814cf414dd7d79b58fe22046de585eeae49ec6867d40cc4de52954a989"
+      }
+    ],
+    "total": "531313039676"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000097379727570555344540000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "syrupUSDT"
+  },
+  "token": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000002ffaaf74c1f74"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "844059711905652"
+  }
+}

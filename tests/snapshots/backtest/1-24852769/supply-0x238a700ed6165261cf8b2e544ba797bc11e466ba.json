@@ -1,0 +1,79 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 1,
+    "largest": [
+      {
+        "account": "0x44b0440e35c596e858cea433d0d82f5a985fd19c",
+        "amount": "270256828283399184173658",
+        "block": 24852075,
+        "transaction": "0xfe46c74ba18ad04d0f3a20d3590243ed6c34c31cfc54ee934f0daba087f15568"
+      }
+    ],
+    "total": "270256828283399184173658"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x238a700ed6165261cf8b2e544ba797bc11e466ba",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 1,
+    "largest": [
+      {
+        "account": "0xb7f15d1122c0f91ee77c1172b9efa4c061952e3c",
+        "amount": "23238680396907170306700",
+        "block": 24850456,
+        "transaction": "0xe946ccdc73de0c927a5fe92a22c00bb6e172c85e92a31a28abdd5648f7b777e6"
+      }
+    ],
+    "total": "23238680396907170306700"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x238a700ed6165261cf8b2e544ba797bc11e466ba",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000066d462d4f4e450000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "mF-ONE"
+  },
+  "token": "0x238a700ed6165261cf8b2e544ba797bc11e466ba",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x238a700ed6165261cf8b2e544ba797bc11e466ba",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000035154fdddb7ebed871d253"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "64173711415008092285424211"
+  }
+}

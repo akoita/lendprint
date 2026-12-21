@@ -1,0 +1,65 @@
+{
+  "block": 26301844,
+  "block_timestamp": 1793318399,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x3474e45c347607dec035d90742619d09daa9596a",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 26294673,
+  "from_timestamp": 1793231927,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x3474e45c347607dec035d90742619d09daa9596a",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000044e56444100000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "NVDA"
+  },
+  "token": "0x3474e45c347607dec035d90742619d09daa9596a",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x3474e45c347607dec035d90742619d09daa9596a",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000056bc75e2d63100000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "100000000000000000000"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+        "controlled_by": null,
+        "delay_seconds": 259200,
+        "evidence": [
+          {
+            "address": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000003f480"
+          }
+        ],
+        "kind": "timelock",
+        "modules": null,
+        "modules_complete": null,
+        "note": "who may propose and execute on the timelock is not read",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000009f26d4c958fd811a1f59b01b86be7dffc9d20761"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000002d10683e941275d502173053927ad6066e6afd6b"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x2d10683e941275d502173053927ad6066e6afd6b"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000057765455448000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "weETH"
+  },
+  "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee"
+}

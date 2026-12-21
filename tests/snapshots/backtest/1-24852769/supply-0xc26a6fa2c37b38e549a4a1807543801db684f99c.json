@@ -1,0 +1,65 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e41415f46616c636f6e5855534443000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "AA_FalconXUSDC"
+  },
+  "token": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000005fc4cafc88712c8b70db92"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "115777281133253841910815634"
+  }
+}

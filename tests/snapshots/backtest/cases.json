@@ -1,0 +1,280 @@
+{
+  "rules_note": "Every rule was written in December 2026, after all five incidents and with their public write-ups known. The first run used them as written. The rules listed under \"Rules changed after the first run\" were then changed with the first result in view, so the second result is not an out-of-sample measure.",
+  "incidents": [
+    {
+      "id": "deusd-2025-11",
+      "title": "Elixir deUSD and sdeUSD, November 2025",
+      "kind": "A yield-bearing stablecoin that lost its peg while markets priced it at a fixed or issuer-reported value",
+      "happened_at": "2025-11-04T00:00:00Z",
+      "what_happened": "Stream Finance halted withdrawals on 4 November 2025 after a loss of about 93 million dollars. Elixir had lent Stream most of the backing of deUSD, and switched off minting and redemption on 6 November. Morpho's sdeUSD/USDC market was delisted and a vault lending into it reported bad debt of 3.6% of its assets.",
+      "caveat": null,
+      "chain_id": 1,
+      "block": 23665071,
+      "block_time": "2025-10-26T23:59:59Z",
+      "markets": [
+        {
+          "market_id": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
+          "why": "the largest Morpho market on Ethereum with deUSD, sdeUSD or xUSD as collateral at the pinned block, and the one later delisted"
+        }
+      ],
+      "cause_rules": [
+        "oracle.exchange_rate",
+        "oracle.fixed_price",
+        "exit.sale_below_debt",
+        "exit.sale_below_borrow_limit"
+      ],
+      "sources": [
+        {
+          "title": "The Block, 4 November 2025",
+          "url": "https://www.theblock.co/news/defi/2025-11-04-analysts-map-285m-in-potential-exposure-across-defi-after-stream-finances-93m-loss-377491"
+        },
+        {
+          "title": "The Block, Elixir retires deUSD",
+          "url": "https://www.theblock.co/post/377961/elixir-sunsets-deusd-synthetic-stablecoin-following-stream-finance-unwinding-aims-full-redemptions"
+        },
+        {
+          "title": "Coinfomania, Morpho delists sdeUSD/USDC",
+          "url": "https://coinfomania.com/morpho-delists-elixir-sdeusd-bad-debt/"
+        }
+      ]
+    },
+    {
+      "id": "usr-2026-03",
+      "title": "Resolv USR, March 2026",
+      "kind": "A stablecoin with an unbounded mint path used as collateral",
+      "happened_at": "2026-03-22T02:21:35Z",
+      "what_happened": "A compromised key with the role that completes mints created about 80 million USR against about 300,000 USDC. Nothing on chain capped the mint. Markets that priced USR at one dollar kept lending against it. The time above is the block where USR supply first jumped, read from the token.",
+      "caveat": "Both markets were small at the pinned block. The attacker brought the collateral in after the mint.",
+      "chain_id": 1,
+      "block": 24659163,
+      "block_time": "2026-03-14T23:59:59Z",
+      "markets": [
+        {
+          "market_id": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
+          "why": "the write-up names the wstUSR/USDC market as the attacker's target; this is the larger of the two on Ethereum at the pinned block"
+        },
+        {
+          "market_id": "0x8e7cc042d739a365c43d0a52d5f24160fa7ae9b7e7c9a479bd02a56041d4cf77",
+          "why": "the largest market with USR itself as collateral and USDC as the loan at the pinned block"
+        }
+      ],
+      "cause_rules": [
+        "supply.unbounded_mint_authority",
+        "control.single_key_on_mint_contract",
+        "control.single_key_role",
+        "control.unshown_signer_role",
+        "oracle.fixed_price"
+      ],
+      "sources": [
+        {
+          "title": "OAK Research, the Resolv USR hack",
+          "url": "https://oakresearch.io/en/analyses/investigations/the-resolv-usr-hack-curators-face-their-responsibilities"
+        },
+        {
+          "title": "The Block, 22 March 2026",
+          "url": "https://www.theblock.co/news/defi/2026-03-22-resolvs-usr-stablecoin-depegs-after-attacker-mints-80-million-unbacked-tokens-extracts-roughly-25-million-394582"
+        }
+      ]
+    },
+    {
+      "id": "rseth-2026-04",
+      "title": "KelpDAO rsETH, April 2026",
+      "kind": "A restaked token whose backing was lost while its exchange-rate oracle did not move",
+      "happened_at": "2026-04-18T17:35:00Z",
+      "what_happened": "A forged cross-chain message released 116,500 rsETH from the bridge escrow on Ethereum, which had a single verifier. Part of the rsETH supply was left without backing while exchange-rate oracles kept reporting the issuer's rate. Morpho disclosed about one million dollars of rsETH exposure in two isolated markets.",
+      "caveat": null,
+      "chain_id": 1,
+      "block": 24852769,
+      "block_time": "2026-04-10T23:59:59Z",
+      "markets": [
+        {
+          "market_id": "0xba761af4134efb0855adfba638945f454f0a704af11fc93439e20c7c5ebab942",
+          "why": "the largest Morpho market on Ethereum with rsETH as collateral at the pinned block"
+        }
+      ],
+      "cause_rules": [
+        "oracle.exchange_rate",
+        "backing.bridge_dependency"
+      ],
+      "sources": [
+        {
+          "title": "Galaxy Research, the KelpDAO exploit",
+          "url": "https://www.galaxy.com/insights/research/kelpdao-layerzero-exploit-defi"
+        },
+        {
+          "title": "Aave governance, rsETH incident report",
+          "url": "https://governance.aave.com/t/rseth-incident-2026-04-18/24481"
+        }
+      ]
+    },
+    {
+      "id": "paxg-2024-10",
+      "title": "Morpho PAXG/USDC oracle, October 2024",
+      "kind": "A misconfigured oracle on a lending market",
+      "happened_at": "2024-10-13T10:27:35Z",
+      "what_happened": "The market's oracle was deployed with the wrong token decimals, so it priced PAXG 10^12 times too high. One transaction supplied about 350 dollars of PAXG and borrowed about 230,000 USDC. The time above is that transaction's block.",
+      "caveat": "The incident list names a large lending market. That incident was on a protocol the desk does not read, so this one, of the same kind on Morpho, stands in. The market held about five dollars at the pinned block.",
+      "chain_id": 1,
+      "block": 20902784,
+      "block_time": "2024-10-05T23:59:59Z",
+      "markets": [
+        {
+          "market_id": "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9",
+          "why": "the market named in the retrospective"
+        }
+      ],
+      "cause_rules": [
+        "oracle.scale_mismatch"
+      ],
+      "sources": [
+        {
+          "title": "Morpho forum, retrospective",
+          "url": "https://forum.morpho.org/t/retrospective-paxg-usdc-market-oracle-configuration/891"
+        },
+        {
+          "title": "Verichains, analysis",
+          "url": "https://blog.verichains.io/p/morpho-protocol-market-oracle-price"
+        }
+      ]
+    },
+    {
+      "id": "nvda-2026-11",
+      "title": "Tokenized Nvidia feeds, November 2026",
+      "kind": "A tokenized-equity feed that stayed frozen for about 50 hours",
+      "happened_at": "2026-11-06T21:00:00Z",
+      "what_happened": "Lenders' Nvidia price feeds held the Friday 6 November close for about 50 hours while Nvidia tokens traded lower over the weekend, then moved in one step when the feeds reopened. Liquidations were about 238 dollars over two weekends and no bad debt was reported.",
+      "caveat": "The Morpho markets in the write-up are on a chain the desk does not read. This market is on Ethereum, reads a feed with the same weekday-only schedule, and held about one dollar at the pinned block.",
+      "chain_id": 1,
+      "block": 26301844,
+      "block_time": "2026-10-29T23:59:59Z",
+      "markets": [
+        {
+          "market_id": "0x3b084b7457bfb180d9eb424f1f50c37418364254e5232c195fe772baeb1f5dd0",
+          "why": "the only Morpho market on Ethereum or Base with tokenized Nvidia as collateral and any borrow at the pinned block"
+        }
+      ],
+      "cause_rules": [
+        "liveness.outage",
+        "liveness.market_hours"
+      ],
+      "sources": [
+        {
+          "title": "The Defiant, lenders held Friday's Nvidia price for 50 hours",
+          "url": "https://thedefiant.io/newsletter/defi-daily/lenders-held-fridays-nvidia-price-for-50-hours"
+        },
+        {
+          "title": "The Defiant, how tokenized Nvidia traded",
+          "url": "https://thedefiant.io/news/research-and-opinion/nvidia-tokens-weekend-price-gaps-credora-redstone"
+        }
+      ]
+    }
+  ],
+  "healthy": {
+    "chain_id": 1,
+    "block": 24852769,
+    "block_time": "2026-04-10T23:59:59Z",
+    "selection": "The 50 largest listed Morpho markets on Ethereum by supplied value at the pinned block, among markets with collateral and with none of the incident tokens as collateral. None is named in the write-ups used here; that alone does not prove nothing happened to them.",
+    "markets": [
+      "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+      "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+      "0x90ef0c5a0dc7c4de4ad4585002d44e9d411d212d2f6258e94948beecf8b4c0d5",
+      "0xc0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394",
+      "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323",
+      "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+      "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+      "0xc9629945524f3fde56c7e8854a6c3d48e76b9d97236abbe73c750fcc7aeb8501",
+      "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+      "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+      "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+      "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+      "0x29ae8cad946d861464d5e829877245a863a18157c0cde2c3524434dafa34e476",
+      "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+      "0xa9f70093360419b4544f17a4553ac5847d896be23f020295bd95c24af4df700e",
+      "0x85d59152eeeab7ca024804895b358868d8dd1e134171be400d7792d5604a212c",
+      "0x9bc98c2f20ac58287ef2c860eea53a2fdc27c17a7817ff1206c0b7840cc7cd79",
+      "0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
+      "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
+      "0xeb17955ea422baeddbfb0b8d8c9086c5be7a9cfdefb292119a102e981a30062e",
+      "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+      "0x5cebfae10f5e88d33df2421923f3d9f32359429fda2f78edacc9b4fdb09b0553",
+      "0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4",
+      "0x5f8a138ba332398a9116910f4d5e5dcd9b207024c5290ce5bc87bc2dbd8e4a86",
+      "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+      "0xe07d416323a1afbfe0bf2fe27ffb549ff565cf5c86d21b79fc60664038e597c9",
+      "0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
+      "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
+      "0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
+      "0xd98cd88ae5b336086b39fb1d62ba6171282e946105b010143f0e89f8fe7cff36",
+      "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+      "0xf4e9fb49e95a34320aea8b5e0ef515391a72368c39bdcf8ad8910645fd6eab97",
+      "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+      "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
+      "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+      "0x77e624dd9dd980810c2b804249e88f3598d9c7ec91f16aa5fbf6e3fdf6087f82",
+      "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+      "0xb7a75cabc2e8eadd0bc661340a9e359d9828bed6d5cbbcd64188bca8c01e399e",
+      "0x5d41b8d23ccf6d9e9f7e2b1b357d92bba6ef0367d6ef8ceda965f73e52108461",
+      "0xa0c6499787a7d046f91f2687558c021e2baae5a378885280a448183a926ef5f7",
+      "0xb374528d44b6ab6e0cecc87e0481f45d892f38baec90c1d318851969ec14ea5f",
+      "0x2f4ea313fb7df23a82c19d95e8b90acc8179bd053e0d9ef745cdf28d6a49499c",
+      "0x12cacbbd1c88513cce13d54927f5f1301335779353817bc5e791e71d200f2199",
+      "0xce68c7aa336675e42bbc8eaa8b5ecc7ebd816bf8625b5316330c6ac2dabc4cf2",
+      "0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
+      "0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6",
+      "0xb62aac664f81d19f21a158aa0373967ef60fd1ac8de4a9091bd225c007973ca6",
+      "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+      "0x702b7ec7628de2622e51e1bb34a7e6ad9e95f3a25a2ed361e4ce621f23f5e642"
+    ]
+  },
+  "changes": [
+    {
+      "rule": "liveness.stale_price",
+      "check": "liveness 1.1.0",
+      "change": "A feed that reports an update time of zero is no longer read as stale. The rule is not evaluated for it.",
+      "why": "Exchange-rate adapters and some PT feeds compute the price on each call and state no time. It fired on 7 healthy markets and was the only high finding on the rsETH incident, for a reason unrelated to it."
+    },
+    {
+      "rule": "control.single_key_upgrade",
+      "check": "control 1.1.0",
+      "change": "Fires only where the chain shows a single key: a Safe one signer can move, or an account that delegates its code. An address with no code now gets `control.unshown_signer_upgrade` (medium).",
+      "why": "The chain cannot tell one private key from a custody or MPC wallet. Every high finding of this rule in the first run was an address with no code."
+    },
+    {
+      "rule": "control.single_key_role",
+      "check": "control 1.1.0",
+      "change": "Same split: an address with no code now gets `control.unshown_signer_role` (medium).",
+      "why": "Same reason. It fired on 10 healthy markets and no incident."
+    },
+    {
+      "rule": "control.unshown_signer_upgrade",
+      "check": "control 1.1.0",
+      "change": "New, medium: the path that can change the token's code ends at an address with no code.",
+      "why": "Carries what `control.single_key_upgrade` no longer rates high."
+    },
+    {
+      "rule": "control.unshown_signer_role",
+      "check": "control 1.1.0",
+      "change": "New, medium: an admin or mint role ends at an address with no code.",
+      "why": "Carries what `control.single_key_role` no longer rates high."
+    },
+    {
+      "rule": "exit.sale_below_borrow_limit",
+      "check": "exit 1.2.0",
+      "change": "New, high: the oracle follows an exchange rate or a fixed price, and the smallest quoted sale returns less than LLTV times the oracle value. A sale that returns under 1% of the value is an empty route and is not evaluated.",
+      "why": "On sdeUSD the first run showed a sale 68.82% below the oracle value a week ahead, rated low. The 1% floor was added after seeing a healthy market with an empty pool."
+    },
+    {
+      "rule": "control.single_key_on_mint_contract",
+      "check": "control 1.2.0",
+      "change": "New, medium: a single key, or an address with no code, holds a role on a contract that can mint the token. It needs the token's role events, which were read for USR only.",
+      "why": "The first run found USR's owner and nothing else. Its mint role has no getter and sits on separate contracts; the role events show one address with no code holding a role on four of the five."
+    },
+    {
+      "rule": "supply.unbounded_mint_authority",
+      "check": "control 1.2.0",
+      "change": "The rule is unchanged. The control document of USR was read again with its role events (control 1.2.0), which list five contracts that can mint, so the rule now has a mint role to report.",
+      "why": "In the first run no mint role was found on USR, so the rule did not fire on the incident it was written for."
+    }
+  ]
+}

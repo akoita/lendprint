@@ -1,0 +1,3957 @@
+{
+  "changes": [
+    {
+      "change": "A feed that reports an update time of zero is no longer read as stale. The rule is not evaluated for it.",
+      "check": "liveness 1.1.0",
+      "rule": "liveness.stale_price",
+      "why": "Exchange-rate adapters and some PT feeds compute the price on each call and state no time. It fired on 7 healthy markets and was the only high finding on the rsETH incident, for a reason unrelated to it."
+    },
+    {
+      "change": "Fires only where the chain shows a single key: a Safe one signer can move, or an account that delegates its code. An address with no code now gets `control.unshown_signer_upgrade` (medium).",
+      "check": "control 1.1.0",
+      "rule": "control.single_key_upgrade",
+      "why": "The chain cannot tell one private key from a custody or MPC wallet. Every high finding of this rule in the first run was an address with no code."
+    },
+    {
+      "change": "Same split: an address with no code now gets `control.unshown_signer_role` (medium).",
+      "check": "control 1.1.0",
+      "rule": "control.single_key_role",
+      "why": "Same reason. It fired on 10 healthy markets and no incident."
+    },
+    {
+      "change": "New, medium: the path that can change the token's code ends at an address with no code.",
+      "check": "control 1.1.0",
+      "rule": "control.unshown_signer_upgrade",
+      "why": "Carries what `control.single_key_upgrade` no longer rates high."
+    },
+    {
+      "change": "New, medium: an admin or mint role ends at an address with no code.",
+      "check": "control 1.1.0",
+      "rule": "control.unshown_signer_role",
+      "why": "Carries what `control.single_key_role` no longer rates high."
+    },
+    {
+      "change": "New, high: the oracle follows an exchange rate or a fixed price, and the smallest quoted sale returns less than LLTV times the oracle value. A sale that returns under 1% of the value is an empty route and is not evaluated.",
+      "check": "exit 1.2.0",
+      "rule": "exit.sale_below_borrow_limit",
+      "why": "On sdeUSD the first run showed a sale 68.82% below the oracle value a week ahead, rated low. The 1% floor was added after seeing a healthy market with an empty pool."
+    },
+    {
+      "change": "New, medium: a single key, or an address with no code, holds a role on a contract that can mint the token. It needs the token's role events, which were read for USR only.",
+      "check": "control 1.2.0",
+      "rule": "control.single_key_on_mint_contract",
+      "why": "The first run found USR's owner and nothing else. Its mint role has no getter and sits on separate contracts; the role events show one address with no code holding a role on four of the five."
+    },
+    {
+      "change": "The rule is unchanged. The control document of USR was read again with its role events (control 1.2.0), which list five contracts that can mint, so the rule now has a mint role to report.",
+      "check": "control 1.2.0",
+      "rule": "supply.unbounded_mint_authority",
+      "why": "In the first run no mint role was found on USR, so the rule did not fire on the incident it was written for."
+    }
+  ],
+  "check_versions": {
+    "backing": "1.0.0",
+    "control": "1.2.0",
+    "exit": "1.2.0",
+    "liveness": "1.1.0",
+    "oracle": "1.3.0",
+    "supply": "1.0.0"
+  },
+  "first_run": {
+    "check_versions": {
+      "backing": "1.0.0",
+      "control": "1.0.0",
+      "exit": "1.1.0",
+      "liveness": "1.0.0",
+      "oracle": "1.3.0",
+      "supply": "1.0.0"
+    },
+    "incidents": [
+      {
+        "cause_flagged_high": false,
+        "flagged_high": false,
+        "high_rules": [],
+        "id": "deusd-2025-11"
+      },
+      {
+        "cause_flagged_high": false,
+        "flagged_high": false,
+        "high_rules": [],
+        "id": "usr-2026-03"
+      },
+      {
+        "cause_flagged_high": false,
+        "flagged_high": true,
+        "high_rules": [
+          "liveness.stale_price"
+        ],
+        "id": "rseth-2026-04"
+      },
+      {
+        "cause_flagged_high": true,
+        "flagged_high": true,
+        "high_rules": [
+          "oracle.scale_mismatch"
+        ],
+        "id": "paxg-2024-10"
+      },
+      {
+        "cause_flagged_high": true,
+        "flagged_high": true,
+        "high_rules": [
+          "liveness.outage"
+        ],
+        "id": "nvda-2026-11"
+      }
+    ],
+    "note": "The first run, 20 December 2026: every rule as written before any backtest result was seen. Frozen; never regenerated.",
+    "result": {
+      "healthy_high_percent": "36.0",
+      "healthy_markets": 50,
+      "healthy_markets_read": 50,
+      "healthy_markets_with_bad_debt_afterwards": 0,
+      "healthy_markets_with_bad_debt_and_high": 0,
+      "healthy_markets_with_high": 18,
+      "healthy_target_met": false,
+      "incident_target_met": false,
+      "incidents": 5,
+      "incidents_flagged_high": 3,
+      "incidents_flagged_high_by_a_cause_rule": 2
+    }
+  },
+  "healthy": {
+    "afterwards": {
+      "days": "90.3",
+      "from_block": 24852770,
+      "to_block": 25500769,
+      "to_block_time": "2026-07-10T07:42:59+00:00"
+    },
+    "block": 24852769,
+    "block_time": "2026-04-10T23:59:59+00:00",
+    "chain_id": 1,
+    "markets": [
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 20
+        },
+        "borrowed": "264376869.58",
+        "collateral": "cbBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "cbBTC: the control path of pauser ends at 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906"
+          },
+          {
+            "explanation": "cbBTC: the control path of blacklister ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af"
+          },
+          {
+            "explanation": "cbBTC: the control path of master_minter ends at 0x1302dfb1f806398f48650c75ab0fda9a0186f47b: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1302dfb1f806398f48650c75ab0fda9a0186f47b. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x1302dfb1f806398f48650c75ab0fda9a0186f47b"
+          },
+          {
+            "explanation": "cbBTC: the control path of owner ends at 0xce56d20689d836ec7a728ceb94a15746696c16e6: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xce56d20689d836ec7a728ceb94a15746696c16e6. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xce56d20689d836ec7a728ceb94a15746696c16e6"
+          },
+          {
+            "explanation": "cbBTC is a proxy, and the path that can change its code ends at 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. If one key holds it, that key can replace the token's code, balances included (read at block 24852769).",
+            "rule": "control.unshown_signer_upgrade",
+            "severity": "medium",
+            "subject": "0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = USD"
+          },
+          {
+            "explanation": "The price chain treats one cbBTC as worth exactly one BTC: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "cbBTC = BTC"
+          },
+          {
+            "explanation": "cbBTC is a proxy and no timelock with a delay stands in the path that can change its code. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "cbBTC: master_minter (0x1302dfb1f806398f48650c75ab0fda9a0186f47b) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24852769, backing at block 24852769).",
+            "rule": "supply.unbounded_mint_authority",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+        "read": true,
+        "supplied": "310928702.17",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "207337764.71",
+        "collateral": "sUSDS",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0xa3931d71877c0e7a3148cb7eb4463524fec27fbd reports what the issuer says sUSDS is worth (ERC-4626 convertToAssets), not what it trades for. If sUSDS trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd"
+          },
+          {
+            "explanation": "The price chain treats one USDS as worth exactly one DAI: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDS = DAI"
+          },
+          {
+            "explanation": "At block 24852769, selling 189,817 sUSDS through Uniswap v3 returns 0.5345 USDT. The oracle values that collateral at 207,337 USDT, and a liquidator who seizes it repays 205,160 USDT (incentive 1.06%). The sale is 99.99% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b"
+          },
+          {
+            "explanation": "At an LLTV of 96.50% Morpho pays a liquidator 1.06% on the debt repaid. The limit is 1.50%. Selling the seized sUSDS for USDT must cost less than that, price impact and gas included, or liquidation does not pay.",
+            "rule": "exit.thin_liquidation_incentive",
+            "severity": "low",
+            "subject": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0c426d174fc88b7a25d59945ab2f7274bf7b4c79"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b",
+        "read": true,
+        "supplied": "233800539.93",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.sale_below_borrow_limit",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 23
+        },
+        "borrowed": "153495471.45",
+        "collateral": "wstETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The oracle (morpho_chainlink_v1) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x95db30fab9a3754e42423000df27732cb2396992"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'Custom price feed for wstETH / ETH'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2",
+        "read": true,
+        "supplied": "172517172.11",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "149741060.35",
+        "collateral": "sUSDe",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x9d39a5de30e57443bff2a8307a4256c8797a3497 reports what the issuer says sUSDe is worth (ERC-4626 convertToAssets), not what it trades for. If sUSDe trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x9d39a5de30e57443bff2a8307a4256c8797a3497"
+          },
+          {
+            "explanation": "At block 24852769, selling collateral worth 1.00% of the borrow (1,221,225 sUSDe) through Uniswap v3 returns 250,275 PYUSD, 83.28% below its oracle value of 1,497,410 PYUSD; the liquidator repays 1,459,226 PYUSD (incentive 2.61%). A sale worth 0.10% of the borrow still repays its debt. The limit is 1.00% of the borrow. Other venues and redemption are not read.",
+            "rule": "exit.thin_sale_liquidity",
+            "severity": "info",
+            "subject": "0x90ef0c5a0dc7c4de4ad4585002d44e9d411d212d2f6258e94948beecf8b4c0d5"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xe6212d05cb5af3c821fef1c1a233a678724f9e7e"
+          }
+        ],
+        "high_rules": [],
+        "loan": "PYUSD",
+        "market_id": "0x90ef0c5a0dc7c4de4ad4585002d44e9d411d212d2f6258e94948beecf8b4c0d5",
+        "read": true,
+        "supplied": "171378369.92",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "134979858.64",
+        "collateral": "syrupUSDC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b reports what the issuer says syrupUSDC is worth (ERC-4626 convertToAssets), not what it trades for. If syrupUSDC trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xf766f4f1bcb0cbbf4eef5e26ff7c7f66a713c1b5"
+          }
+        ],
+        "high_rules": [],
+        "loan": "RLUSD",
+        "market_id": "0xc0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394",
+        "read": true,
+        "supplied": "150002123.68",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "115074006.65",
+        "collateral": "cbBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "cbBTC: the control path of pauser ends at 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906"
+          },
+          {
+            "explanation": "cbBTC: the control path of blacklister ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af"
+          },
+          {
+            "explanation": "cbBTC: the control path of master_minter ends at 0x1302dfb1f806398f48650c75ab0fda9a0186f47b: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1302dfb1f806398f48650c75ab0fda9a0186f47b. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x1302dfb1f806398f48650c75ab0fda9a0186f47b"
+          },
+          {
+            "explanation": "cbBTC: the control path of owner ends at 0xce56d20689d836ec7a728ceb94a15746696c16e6: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xce56d20689d836ec7a728ceb94a15746696c16e6. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xce56d20689d836ec7a728ceb94a15746696c16e6"
+          },
+          {
+            "explanation": "cbBTC is a proxy, and the path that can change its code ends at 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. If one key holds it, that key can replace the token's code, balances included (read at block 24852769).",
+            "rule": "control.unshown_signer_upgrade",
+            "severity": "medium",
+            "subject": "0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0"
+          },
+          {
+            "explanation": "cbBTC is a proxy and no timelock with a delay stands in the path that can change its code. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "At block 24852769, selling 1.578 cbBTC through Uniswap v3 returns 71,316 PYUSD. The oracle values that collateral at 115,074 PYUSD, and a liquidator who seizes it repays 110,240 PYUSD (incentive 4.38%). The sale is 38.02% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323"
+          },
+          {
+            "explanation": "cbBTC: master_minter (0x1302dfb1f806398f48650c75ab0fda9a0186f47b) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24852769, backing at block 24852769).",
+            "rule": "supply.unbounded_mint_authority",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x7681692a9f228fd7dac0679238d467729af4e9ca"
+          }
+        ],
+        "high_rules": [],
+        "loan": "PYUSD",
+        "market_id": "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323",
+        "read": true,
+        "supplied": "130835068.96",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "97958163.86",
+        "collateral": "wsrUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0x938d2edb20425cf80f008e7ec314eb456940da15"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb",
+        "read": true,
+        "supplied": "111964539.39",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 36
+        },
+        "borrowed": "90796080.80",
+        "collateral": "WBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "WBTC: the control path of owner ends at 0x972eed35781f09987a5c40f761f6a24623c570de, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0xca06411bd7a7296d7dbdd0050dfc846e95febeb7, controlled by contract 0x972eed35781f09987a5c40f761f6a24623c570de. Who can act through it is not known (read at block 24852769).",
+            "rule": "control.unknown_controller",
+            "severity": "info",
+            "subject": "0x972eed35781f09987a5c40f761f6a24623c570de"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v1) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xdddd770badd886df3864029e4b377b5f6a2b6b83"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+        "read": true,
+        "supplied": "106454443.18",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "90003161.44",
+        "collateral": "syrupUSDC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b reports what the issuer says syrupUSDC is worth (ERC-4626 convertToAssets), not what it trades for. If syrupUSDC trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xc8043d248551ed19b33cbc89dccd69148c827039"
+          }
+        ],
+        "high_rules": [],
+        "loan": "PYUSD",
+        "market_id": "0xc9629945524f3fde56c7e8854a6c3d48e76b9d97236abbe73c750fcc7aeb8501",
+        "read": true,
+        "supplied": "100015048.30",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "38021.98",
+        "collateral": "wstETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x905b7dabcd3ce6b792d874e303d336424cdb1421 reports what the issuer says wstETH is worth (wstETH/stETH exchange rate), not what it trades for. If wstETH trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x905b7dabcd3ce6b792d874e303d336424cdb1421"
+          },
+          {
+            "explanation": "The price chain treats one WETH as worth exactly one stETH: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "WETH = stETH"
+          },
+          {
+            "explanation": "At an LLTV of 96.50% Morpho pays a liquidator 1.06% on the debt repaid. The limit is 1.50%. Selling the seized wstETH for WETH must cost less than that, price impact and gas included, or liquidation does not pay.",
+            "rule": "exit.thin_liquidation_incentive",
+            "severity": "low",
+            "subject": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xbd60a6770b27e084e8617335dde769241b0e71d8"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WETH",
+        "market_id": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+        "read": true,
+        "supplied": "41980.71",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "30910.91",
+        "collateral": "weETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x4270e1817576bba4b640466be79a408ef128f828 reports what the issuer says weETH is worth (weETH/ETH exchange rate), not what it trades for. If weETH trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x4270e1817576bba4b640466be79a408ef128f828"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xbdd2f2d473e8d63d1bfb0185b5bdb8046ca48a72"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WETH",
+        "market_id": "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7",
+        "read": true,
+        "supplied": "35886.75",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "control.single_key_upgrade",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 39
+        },
+        "borrowed": "51506262.11",
+        "collateral": "wstETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The oracle (morpho_chainlink_v1) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x48f7e36eb6b826b2df4b2e630b62cd25e89e40e2"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'Custom price feed for wstETH / ETH'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+        "read": true,
+        "supplied": "60352226.59",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 16
+        },
+        "borrowed": "47492236.09",
+        "collateral": "WBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "WBTC: the control path of owner ends at 0x972eed35781f09987a5c40f761f6a24623c570de, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0xca06411bd7a7296d7dbdd0050dfc846e95febeb7, controlled by contract 0x972eed35781f09987a5c40f761f6a24623c570de. Who can act through it is not known (read at block 24852769).",
+            "rule": "control.unknown_controller",
+            "severity": "info",
+            "subject": "0x972eed35781f09987a5c40f761f6a24623c570de"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v1) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x008bf4b1cda0cc9f0e882e0697f036667652e1ef"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99",
+        "read": true,
+        "supplied": "52819983.72",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "38446119.99",
+        "collateral": "sUSDD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0x8c0a80c09ae8a8cdd66f4f51598d7b494ecf8154"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0x29ae8cad946d861464d5e829877245a863a18157c0cde2c3524434dafa34e476",
+        "read": true,
+        "supplied": "49402498.27",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "44457968.39",
+        "collateral": "AA_FalconXUSDC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "AA_FalconXUSDC: the Safe 0xfb3bd022d5dacf95ee28a6b07825d4ff9c5b3814 (3 of 8), which holds minter, has 1 module(s) enabled: 0xcfbfac74c26f8647cbdb8c5caf80bb5b32e43134. A module can make the Safe act without its signers (read at block 24852769).",
+            "rule": "control.safe_module",
+            "severity": "medium",
+            "subject": "0xfb3bd022d5dacf95ee28a6b07825d4ff9c5b3814"
+          },
+          {
+            "explanation": "base_feed_1 0x50449b3d1f5931d568a1951ee506a9534e7f7dff reports what the issuer says AA_FalconXUSDC is worth (Idle Tranches exchange rate), not what it trades for. If AA_FalconXUSDC trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x50449b3d1f5931d568a1951ee506a9534e7f7dff"
+          },
+          {
+            "explanation": "AA_FalconXUSDC: minter (0x433d5b175148da32ffe1e1a37a939e1b7e79be4d) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24852769, backing at block 24852769).",
+            "rule": "supply.unbounded_mint_authority",
+            "severity": "low",
+            "subject": "0xc26a6fa2c37b38e549a4a1807543801db684f99c"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x52ea2c12734b5bb61e1edf52bb0f01d9206493fc"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52",
+        "read": true,
+        "supplied": "49376785.39",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "42246078.05",
+        "collateral": "wsrUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0xd3fd63209fa2d55b07a0f6db36c2f43900be3094 reports what the issuer says wsrUSD is worth (ERC-4626 convertToAssets), not what it trades for. If wsrUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xd3fd63209fa2d55b07a0f6db36c2f43900be3094"
+          },
+          {
+            "explanation": "The price chain treats one USDT as worth exactly one rUSD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDT = rUSD"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0xa9f70093360419b4544f17a4553ac5847d896be23f020295bd95c24af4df700e",
+        "read": true,
+        "supplied": "46880103.05",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "34998933.83",
+        "collateral": "weETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "At block 24852769, selling 14.283 weETH through Uniswap v3 returns 46.4594 PYUSD. The oracle values that collateral at 34,998 PYUSD, and a liquidator who seizes it repays 33,528 PYUSD (incentive 4.38%). The sale is 99.86% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0x85d59152eeeab7ca024804895b358868d8dd1e134171be400d7792d5604a212c"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x221898da0890fc5fb6c890fcdc051fa97946ee11"
+          }
+        ],
+        "high_rules": [],
+        "loan": "PYUSD",
+        "market_id": "0x85d59152eeeab7ca024804895b358868d8dd1e134171be400d7792d5604a212c",
+        "read": true,
+        "supplied": "38875146.91",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "control.single_key_upgrade",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "21481297.92",
+        "collateral": "PT-reUSD-25JUN2026",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x12d66602c691aa93e90415ab22fb0760695ac768"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: description() did not answer. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x9bc98c2f20ac58287ef2c860eea53a2fdc27c17a7817ff1206c0b7840cc7cd79",
+        "read": true,
+        "supplied": "23852204.75",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "21524269.98",
+        "collateral": "siUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0xdbdc1ef57537e34680b898e1febd3d68c7389bcb reports what the issuer says siUSD is worth (ERC-4626 convertToAssets), not what it trades for. If siUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xdbdc1ef57537e34680b898e1febd3d68c7389bcb"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xd2cc46b9b2d761502ef933320ecf0268ec0dfa6d"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'Chainlink-formatted InfiniFi RT Oracle'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: quote_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'Dummy feed with 12 decimals'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/1"
+          },
+          {
+            "explanation": "siUSD: one mint of 3,496,548.0976 to 0xb0f56bb0bf13ee05fef8cd2d8df5ffdfcac7a74f at block 24849169 is 5.60% of the total supply (0xf8572913313a6de445e1d5d6d0b42936709ab98971d14cd88dd68fdd0eb1e5e5). The limit is 5.00%. The token converts into iUSD, so a mint is a deposit; one account received a large share (window: 23.9 hours to block 24852769).",
+            "rule": "supply.large_deposit",
+            "severity": "info",
+            "subject": "0xdbdc1ef57537e34680b898e1febd3d68c7389bcb"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99",
+        "read": true,
+        "supplied": "23583855.64",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "20655301.11",
+        "collateral": "stUSDS",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9 reports what the issuer says stUSDS is worth (ERC-4626 convertToAssets), not what it trades for. If stUSDS trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xba3d2dc1670763c6729cc923a922c7513c0f9dd0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d",
+        "read": true,
+        "supplied": "23078548.70",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "16370726.53",
+        "collateral": "stcUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x797fa8167c35b19a30a5e7973561588bfec0a086 reports what the issuer says stcUSD is worth (Ojo Yield Risk Engine stcUSD/cUSD Exchange Rate), not what it trades for. If stcUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x797fa8167c35b19a30a5e7973561588bfec0a086"
+          },
+          {
+            "explanation": "base_feed_2 0x9a5a3c3ed0361505cc1d4e824b3854de5724434a reports what the issuer says stcUSD is worth (RedStone Price Feed for cUSD_FUNDAMENTAL), not what it trades for. If stcUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x9a5a3c3ed0361505cc1d4e824b3854de5724434a"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x8e3386b2f6084eb1b0988070c3d826995bd175c0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xeb17955ea422baeddbfb0b8d8c9086c5be7a9cfdefb292119a102e981a30062e",
+        "read": true,
+        "supplied": "18265357.74",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "15735507.88",
+        "collateral": "mF-ONE",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x4386307a07c4de7ba11b4f4ec3e1f37bbe95dc99 (mF-ONE/USD Discounted) did not update for 4.2 days, from 2026-04-03 15:13 to 2026-04-07 21:05 UTC (rounds 183 to 184, read at block 24852769). The limit is 48.0 hours.",
+            "rule": "liveness.outage",
+            "severity": "high",
+            "subject": "0x4386307a07c4de7ba11b4f4ec3e1f37bbe95dc99"
+          },
+          {
+            "explanation": "base_feed_1 0x4386307a07c4de7ba11b4f4ec3e1f37bbe95dc99 (mF-ONE/USD Discounted) went, within its last 5 rounds, 366708 seconds without an update, longer than the 90000-second limit. The market can lend on a price that old.",
+            "rule": "oracle.heartbeat",
+            "severity": "medium",
+            "subject": "0x4386307a07c4de7ba11b4f4ec3e1f37bbe95dc99"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = USD"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0cb1928eca8783f05a07d9ae2afb33f38bfbeb78"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'mF-ONE/USD Discounted'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [
+          "liveness.outage"
+        ],
+        "loan": "USDC",
+        "market_id": "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba",
+        "read": true,
+        "supplied": "17685098.98",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "15685554.39",
+        "collateral": "PT-USDG-28MAY2026",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0xea268c588072e2639448e3a9433ab92e871335e2"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x5cebfae10f5e88d33df2421923f3d9f32359429fda2f78edacc9b4fdb09b0553",
+        "read": true,
+        "supplied": "17152342.35",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "15159421.97",
+        "collateral": "weETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "At block 24852769, selling 6.186 weETH through Uniswap v3 returns 0.0071 RLUSD. The oracle values that collateral at 15,159 RLUSD, and a liquidator who seizes it repays 14,522 RLUSD (incentive 4.38%). The sale is 99.99% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x6ab351ffde101bb24a97332f4f7162c1711f110b"
+          }
+        ],
+        "high_rules": [],
+        "loan": "RLUSD",
+        "market_id": "0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4",
+        "read": true,
+        "supplied": "16833612.79",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "control.single_key_upgrade",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "5657.10",
+        "collateral": "ETH+",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0xf87d2f4d42856f0b6eae140aaf78bf0f777e9936 reports what the issuer says ETH+ is worth (ETH+/USD exchange rate adapter), not what it trades for. If ETH+ trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xf87d2f4d42856f0b6eae140aaf78bf0f777e9936"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0705cdc1e56f837d7f97bc2bae36be3670da02c0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WETH",
+        "market_id": "0x5f8a138ba332398a9116910f4d5e5dcd9b207024c5290ce5bc87bc2dbd8e4a86",
+        "read": true,
+        "supplied": "6160.37",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "9223242.26",
+        "collateral": "cbBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "cbBTC: the control path of pauser ends at 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906"
+          },
+          {
+            "explanation": "cbBTC: the control path of blacklister ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af"
+          },
+          {
+            "explanation": "cbBTC: the control path of master_minter ends at 0x1302dfb1f806398f48650c75ab0fda9a0186f47b: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1302dfb1f806398f48650c75ab0fda9a0186f47b. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x1302dfb1f806398f48650c75ab0fda9a0186f47b"
+          },
+          {
+            "explanation": "cbBTC: the control path of owner ends at 0xce56d20689d836ec7a728ceb94a15746696c16e6: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xce56d20689d836ec7a728ceb94a15746696c16e6. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xce56d20689d836ec7a728ceb94a15746696c16e6"
+          },
+          {
+            "explanation": "cbBTC is a proxy, and the path that can change its code ends at 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. If one key holds it, that key can replace the token's code, balances included (read at block 24852769).",
+            "rule": "control.unshown_signer_upgrade",
+            "severity": "medium",
+            "subject": "0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0"
+          },
+          {
+            "explanation": "The price chain treats one USDT as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDT = USD"
+          },
+          {
+            "explanation": "The price chain treats one cbBTC as worth exactly one BTC: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "cbBTC = BTC"
+          },
+          {
+            "explanation": "cbBTC is a proxy and no timelock with a delay stands in the path that can change its code. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "cbBTC: master_minter (0x1302dfb1f806398f48650c75ab0fda9a0186f47b) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24852769, backing at block 24852769).",
+            "rule": "supply.unbounded_mint_authority",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0e053750dfa4e809e5f7b119832c799c2aa138ac"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca",
+        "read": true,
+        "supplied": "11995325.38",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 2
+        },
+        "borrowed": "7971192.98",
+        "collateral": "savUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "savUSD: the control path of owner ends at 0xd4d23209aae8630bf386b7393763a5b7865e57cb: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xd4d23209aae8630bf386b7393763a5b7865e57cb. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xd4d23209aae8630bf386b7393763a5b7865e57cb"
+          },
+          {
+            "explanation": "base_feed_1 0x9fbb7d07ae32b3f75c2a5805c2153243a2532589 reports what the issuer says SAVUSD is worth (SAVUSD / AVUSD Exchange Rate), not what it trades for. If SAVUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x9fbb7d07ae32b3f75c2a5805c2153243a2532589"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one AVUSD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = AVUSD"
+          },
+          {
+            "explanation": "savUSD: 0xb8d89678e75a973e74698c976716308abb8a46a4 (savUSD) names 1 bridge(s): CCIP admin 0xd4d23209aae8630bf386b7393763a5b7865e57cb. Its supply on this chain depends on messages from another chain being honest (read at block 24852769).",
+            "rule": "backing.bridge_dependency",
+            "severity": "low",
+            "subject": "0xb8d89678e75a973e74698c976716308abb8a46a4"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x839940de5043e7c6edaf063714afe7f20de5ff12"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xe07d416323a1afbfe0bf2fe27ffb549ff565cf5c86d21b79fc60664038e597c9",
+        "read": true,
+        "supplied": "9311368.12",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "7998715.37",
+        "collateral": "sUSN",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0xe24a3dc889621612422a64e6388927901608b91d reports what the issuer says sUSN is worth (ERC-4626 convertToAssets), not what it trades for. If sUSN trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xe24a3dc889621612422a64e6388927901608b91d"
+          },
+          {
+            "explanation": "sUSN: 0xda67b4284609d2d48e5d10cfac411572727dc1ed (USN) names 1 bridge(s): LayerZero endpoint 0x1a44076050125825900e736c501f859c50fe728c. Its supply on this chain depends on messages from another chain being honest (read at block 24852769).",
+            "rule": "backing.bridge_dependency",
+            "severity": "low",
+            "subject": "0xda67b4284609d2d48e5d10cfac411572727dc1ed"
+          },
+          {
+            "explanation": "sUSN: 0xe24a3dc889621612422a64e6388927901608b91d (sUSN) names 1 bridge(s): LayerZero endpoint 0x1a44076050125825900e736c501f859c50fe728c. Its supply on this chain depends on messages from another chain being honest (read at block 24852769).",
+            "rule": "backing.bridge_dependency",
+            "severity": "low",
+            "subject": "0xe24a3dc889621612422a64e6388927901608b91d"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xc415cc3f04f9074a9562aeee02591e65d39a94aa"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'A port of a chainlink aggregator powered by Stork'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6",
+        "read": true,
+        "supplied": "8828251.41",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "7429817.19",
+        "collateral": "syrupUSDT",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d reports what the issuer says syrupUSDT is worth (ERC-4626 convertToAssets), not what it trades for. If syrupUSDT trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a",
+        "read": true,
+        "supplied": "8419564.34",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 4
+        },
+        "borrowed": "4731128.52",
+        "collateral": "WBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "WBTC: the control path of owner ends at 0x972eed35781f09987a5c40f761f6a24623c570de, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0xca06411bd7a7296d7dbdd0050dfc846e95febeb7, controlled by contract 0x972eed35781f09987a5c40f761f6a24623c570de. Who can act through it is not known (read at block 24852769).",
+            "rule": "control.unknown_controller",
+            "severity": "info",
+            "subject": "0x972eed35781f09987a5c40f761f6a24623c570de"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x9cb3f4276bcd149b3668e1a645a964bc12877b89"
+          }
+        ],
+        "high_rules": [],
+        "loan": "EURC",
+        "market_id": "0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75",
+        "read": true,
+        "supplied": "6747410.22",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "2937.24",
+        "collateral": "savETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "savETH: the control path of owner ends at 0xd4d23209aae8630bf386b7393763a5b7865e57cb: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xd4d23209aae8630bf386b7393763a5b7865e57cb. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xd4d23209aae8630bf386b7393763a5b7865e57cb"
+          },
+          {
+            "explanation": "base_vault 0xda06ee2dacf9245aa80072a4407debdea0d7e341 reports what the issuer says savETH is worth (ERC-4626 convertToAssets), not what it trades for. If savETH trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0xda06ee2dacf9245aa80072a4407debdea0d7e341"
+          },
+          {
+            "explanation": "The price chain treats one WETH as worth exactly one avETH: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "WETH = avETH"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WETH",
+        "market_id": "0xd98cd88ae5b336086b39fb1d62ba6171282e946105b010143f0e89f8fe7cff36",
+        "read": true,
+        "supplied": "3290.84",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 3
+        },
+        "borrowed": "6317176.97",
+        "collateral": "OETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The price chain treats one OETH as worth exactly one ETH: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "OETH = ETH"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xe8adff9117151fb5ad7313873780b87cc56eedb0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e",
+        "read": true,
+        "supplied": "7113936.36",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "6163411.01",
+        "collateral": "syzUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "syzUSD: the control path of owner ends at 0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae"
+          },
+          {
+            "explanation": "syzUSD is a proxy, and the path that can change its code ends at 0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: contract 0xab08de77a15ae9dc675eeeb89b3bd558069341a9, controlled by account with no code 0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae. If one key holds it, that key can replace the token's code, balances included (read at block 24852769).",
+            "rule": "control.unshown_signer_upgrade",
+            "severity": "medium",
+            "subject": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae"
+          },
+          {
+            "explanation": "base_feed_1 0x354d1e7d9cf90841dfa252547881db96af2aae3e reports what the issuer says FUNDAMENTAL is worth (RedStone Price Feed for syzUSD_FUNDAMENTAL/USD), not what it trades for. If FUNDAMENTAL trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x354d1e7d9cf90841dfa252547881db96af2aae3e"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = USD"
+          },
+          {
+            "explanation": "The price chain treats one syzUSD as worth exactly one FUNDAMENTAL: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "syzUSD = FUNDAMENTAL"
+          },
+          {
+            "explanation": "syzUSD: 0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12 (syzUSD) names 1 bridge(s): LayerZero endpoint 0x1a44076050125825900e736c501f859c50fe728c. Its supply on this chain depends on messages from another chain being honest (read at block 24852769).",
+            "rule": "backing.bridge_dependency",
+            "severity": "low",
+            "subject": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12"
+          },
+          {
+            "explanation": "syzUSD is a proxy and no timelock with a delay stands in the path that can change its code. Path: contract 0xab08de77a15ae9dc675eeeb89b3bd558069341a9, controlled by account with no code 0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0604084149dcb25a1739899624333d69db1a507e"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xf4e9fb49e95a34320aea8b5e0ef515391a72368c39bdcf8ad8910645fd6eab97",
+        "read": true,
+        "supplied": "6850415.39",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 8
+        },
+        "borrowed": "4386631.64",
+        "collateral": "XAUt",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The price chain treats one USDT as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDT = USD"
+          },
+          {
+            "explanation": "The price chain treats one XAUt as worth exactly one XAU: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "XAUt = XAU"
+          },
+          {
+            "explanation": "XAUt is a proxy and no timelock with a delay stands in the path that can change its code. Path: contract 0x856fcc085290ac1e40392442211e6a333afb873e, controlled by contract 0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0x68749665ff8d2d112fa859aa293f07a622782f38"
+          },
+          {
+            "explanation": "XAUt: the control path of proxy_admin, owner ends at 0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0x856fcc085290ac1e40392442211e6a333afb873e, controlled by contract 0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828. Who can act through it is not known (read at block 24852769).",
+            "rule": "control.unknown_controller",
+            "severity": "info",
+            "subject": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDT",
+        "market_id": "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+        "read": true,
+        "supplied": "4999930.44",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "3910629.97",
+        "collateral": "sNUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "sNUSD: the control path of owner ends at 0x51de41ec06e779715d7fb71ef83a736cfc903217: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x51de41ec06e779715d7fb71ef83a736cfc903217. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x51de41ec06e779715d7fb71ef83a736cfc903217"
+          },
+          {
+            "explanation": "base_vault 0x08efcc2f3e61185d0ea7f8830b3fec9bfa2ee313 reports what the issuer says sNUSD is worth (ERC-4626 convertToAssets), not what it trades for. If sNUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x08efcc2f3e61185d0ea7f8830b3fec9bfa2ee313"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one NUSD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = NUSD"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4",
+        "read": true,
+        "supplied": "4723555.39",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "4101283.86",
+        "collateral": "reUSD",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x72b5760cfbe437dd01409f44055fdfb8f8121b46 reports what the issuer says reUSD is worth (reUSD/USD exchange rate), not what it trades for. If reUSD trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x72b5760cfbe437dd01409f44055fdfb8f8121b46"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = USD"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xa66a4f03fd8031973f8c7718904ce32385f54e70"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed",
+        "read": true,
+        "supplied": "4513933.23",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "3668937.03",
+        "collateral": "stUSDS",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_vault 0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9 reports what the issuer says stUSDS is worth (ERC-4626 convertToAssets), not what it trades for. If stUSDS trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDS",
+        "market_id": "0x77e624dd9dd980810c2b804249e88f3598d9c7ec91f16aa5fbf6e3fdf6087f82",
+        "read": true,
+        "supplied": "4263863.68",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.single_key_upgrade",
+          "control.unshown_signer_role",
+          "control.unshown_signer_upgrade",
+          "control.upgrade_without_delay",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "3722030.30",
+        "collateral": "LBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xdcc04ffacd7b49035ccdbbba59a5f955944129db"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'Redstone Price Feed'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0",
+        "read": true,
+        "supplied": "4101988.38",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 3
+        },
+        "borrowed": "2887754.33",
+        "collateral": "WBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The price chain treats one EURCV as worth exactly one EUR: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "EURCV = EUR"
+          },
+          {
+            "explanation": "WBTC: the control path of owner ends at 0x972eed35781f09987a5c40f761f6a24623c570de, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0xca06411bd7a7296d7dbdd0050dfc846e95febeb7, controlled by contract 0x972eed35781f09987a5c40f761f6a24623c570de. Who can act through it is not known (read at block 24852769).",
+            "rule": "control.unknown_controller",
+            "severity": "info",
+            "subject": "0x972eed35781f09987a5c40f761f6a24623c570de"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x40721232bbd09e15e5fc6c4f1e20a8465be6a8e4"
+          }
+        ],
+        "high_rules": [],
+        "loan": "EURCV",
+        "market_id": "0xb7a75cabc2e8eadd0bc661340a9e359d9828bed6d5cbbcd64188bca8c01e399e",
+        "read": true,
+        "supplied": "3230715.39",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "3082324.94",
+        "collateral": "USP",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "USP: the control path of owner ends at 0x3d7dbec2f6bee780f6c5dad61a7a905239e9e61a: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x3d7dbec2f6bee780f6c5dad61a7a905239e9e61a. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x3d7dbec2f6bee780f6c5dad61a7a905239e9e61a"
+          },
+          {
+            "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "USDC = USD"
+          },
+          {
+            "explanation": "USP is a proxy and no timelock with a delay stands in the path that can change its code. Path: contract 0x45540a475a66674566fa9a3c5d4d7e6214b739de, controlled by Safe 0xc9996a03d7979003b65ae76c1154792bc24bce43 (2 of 3). A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0x098697ba3fee4ea76294c5d6a466a4e3b3e95fe6"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x5096642b7c7cd82198932f3fadd873ec2fcdeb6d"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'USP / USD'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x5d41b8d23ccf6d9e9f7e2b1b357d92bba6ef0367d6ef8ceda965f73e52108461",
+        "read": true,
+        "supplied": "3401449.75",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 3
+        },
+        "borrowed": "3149749.33",
+        "collateral": "upUSDC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "upUSDC is a proxy and no timelock with a delay stands in the path that can change its code. Path: contract 0x7820209a65a43b6ce2217692fc09fd52d3df21fd, controlled by Safe 0x17ab7568cd5386df6c8e4552438e32794d057cc1 (2 of 3). A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0x80e1048ede66ec4c364b4f22c8768fc657ff6a42"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xf2c9ee3fdc5d1e360d51b4840b4096f63913df93"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'upUSDC/USD'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xa0c6499787a7d046f91f2687558c021e2baae5a378885280a448183a926ef5f7",
+        "read": true,
+        "supplied": "3385420.40",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "1343931.52",
+        "collateral": "wstETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x905b7dabcd3ce6b792d874e303d336424cdb1421 reports what the issuer says wstETH is worth (wstETH/stETH exchange rate), not what it trades for. If wstETH trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x905b7dabcd3ce6b792d874e303d336424cdb1421"
+          },
+          {
+            "explanation": "At block 24852769, selling 0.486 wstETH through Uniswap v3 returns 1,248 USDS. The oracle values that collateral at 1,343 USDS, and a liquidator who seizes it repays 1,287 USDS (incentive 4.38%). The sale is 7.07% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0xb374528d44b6ab6e0cecc87e0481f45d892f38baec90c1d318851969ec14ea5f"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xc9a9440d1545047b2ce3624db425410cf2eae292"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDS",
+        "market_id": "0xb374528d44b6ab6e0cecc87e0481f45d892f38baec90c1d318851969ec14ea5f",
+        "read": true,
+        "supplied": "3156110.79",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "2693534.55",
+        "collateral": "cbBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "cbBTC: the control path of pauser ends at 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906"
+          },
+          {
+            "explanation": "cbBTC: the control path of blacklister ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 24852769).",
+            "rule": "control.single_key_freeze",
+            "severity": "medium",
+            "subject": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af"
+          },
+          {
+            "explanation": "cbBTC: the control path of master_minter ends at 0x1302dfb1f806398f48650c75ab0fda9a0186f47b: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x1302dfb1f806398f48650c75ab0fda9a0186f47b. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0x1302dfb1f806398f48650c75ab0fda9a0186f47b"
+          },
+          {
+            "explanation": "cbBTC: the control path of owner ends at 0xce56d20689d836ec7a728ceb94a15746696c16e6: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xce56d20689d836ec7a728ceb94a15746696c16e6. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xce56d20689d836ec7a728ceb94a15746696c16e6"
+          },
+          {
+            "explanation": "cbBTC is a proxy, and the path that can change its code ends at 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. If one key holds it, that key can replace the token's code, balances included (read at block 24852769).",
+            "rule": "control.unshown_signer_upgrade",
+            "severity": "medium",
+            "subject": "0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0"
+          },
+          {
+            "explanation": "cbBTC is a proxy and no timelock with a delay stands in the path that can change its code. Path: account with no code 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. A new implementation can go live in one transaction, with no notice to lenders (read at block 24852769).",
+            "rule": "control.upgrade_without_delay",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "At block 24852769, selling 0.0369 cbBTC through Uniswap v3 returns 1,898 USDS. The oracle values that collateral at 2,693 USDS, and a liquidator who seizes it repays 2,580 USDS (incentive 4.38%). The sale is 29.52% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+            "rule": "exit.sale_below_debt",
+            "severity": "low",
+            "subject": "0x2f4ea313fb7df23a82c19d95e8b90acc8179bd053e0d9ef745cdf28d6a49499c"
+          },
+          {
+            "explanation": "cbBTC: master_minter (0x1302dfb1f806398f48650c75ab0fda9a0186f47b) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24852769, backing at block 24852769).",
+            "rule": "supply.unbounded_mint_authority",
+            "severity": "low",
+            "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xa5aeb90f9f122989fe69ae6224ed923a0caf33b4"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDS",
+        "market_id": "0x2f4ea313fb7df23a82c19d95e8b90acc8179bd053e0d9ef745cdf28d6a49499c",
+        "read": true,
+        "supplied": "3156107.75",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "1213736.00",
+        "collateral": "WETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "At block 24852769, selling collateral worth 1.00% of the borrow (5.4061 WETH) through Uniswap v3 returns 1,898 USDS, 84.35% below its oracle value of 12,137 USDS; the liquidator repays 11,627 USDS (incentive 4.38%). A sale worth 0.10% of the borrow still repays its debt. The limit is 1.00% of the borrow. Other venues and redemption are not read.",
+            "rule": "exit.thin_sale_liquidity",
+            "severity": "info",
+            "subject": "0x12cacbbd1c88513cce13d54927f5f1301335779353817bc5e791e71d200f2199"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x76b2242ea5be1fcbbf4206ea09601ea5ab22af4d"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDS",
+        "market_id": "0x12cacbbd1c88513cce13d54927f5f1301335779353817bc5e791e71d200f2199",
+        "read": true,
+        "supplied": "3156107.58",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.market_hours"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "39.12",
+        "collateral": "SolvBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0xb8e05308cab856da6aad922860cf9ce87be2413a"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WBTC",
+        "market_id": "0xce68c7aa336675e42bbc8eaa8b5ecc7ebd816bf8625b5316330c6ac2dabc4cf2",
+        "read": true,
+        "supplied": "43.23",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "2667566.75",
+        "collateral": "mHyperBTC",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0xece51fe8f29a514441fb5d414fad449482eaa3c1"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618",
+        "read": true,
+        "supplied": "2937566.63",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 1
+        },
+        "borrowed": "2301655.07",
+        "collateral": "dCOMP",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "2 of 2",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "dCOMP: the control path of owner ends at 0xf88a173fce70f63f4b7311990fa0859187e007a6: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xf88a173fce70f63f4b7311990fa0859187e007a6. If one key holds it, that key can use that power alone (read at block 24852769).",
+            "rule": "control.unshown_signer_role",
+            "severity": "medium",
+            "subject": "0xf88a173fce70f63f4b7311990fa0859187e007a6"
+          },
+          {
+            "explanation": "dCOMP: 0x91d14789071e5e195ffc9f745348736677de3292 (dCOMP) converts into 0xc00e94cb662c3520282e6f5717214004a7f26888 through underlying(), and none of the rate calls the reader knows answered. How much of the underlying one token stands for is not known (read at block 24852769).",
+            "rule": "backing.rate_unknown",
+            "severity": "info",
+            "subject": "0x91d14789071e5e195ffc9f745348736677de3292"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x0798de3ddb22c289a653c020863aaa7ef33c05d7"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: ''. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/0"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: quote_feed_1: not a Chainlink proxy, and the description does not say how the price is made: ''. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/1"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6",
+        "read": true,
+        "supplied": "2490110.81",
+        "unevaluated": [
+          "control.single_key_on_mint_contract",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "2164216.83",
+        "collateral": "PT-sNUSD-4JUN2026",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "0 of 0",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "0x725007419b5807631ff113028cdcccdfa254a2bc"
+          }
+        ],
+        "high_rules": [],
+        "loan": "USDC",
+        "market_id": "0xb62aac664f81d19f21a158aa0373967ef60fd1ac8de4a9091bd225c007973ca6",
+        "read": true,
+        "supplied": "2404216.78",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.no_staleness_guard"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "954.90",
+        "collateral": "wstETH",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "1 of 1",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0x905b7dabcd3ce6b792d874e303d336424cdb1421 reports what the issuer says wstETH is worth (wstETH/stETH exchange rate), not what it trades for. If wstETH trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x905b7dabcd3ce6b792d874e303d336424cdb1421"
+          },
+          {
+            "explanation": "The price chain treats one WETH as worth exactly one stETH: no feed converts between them. If the two trade apart, the market does not see it.",
+            "rule": "oracle.implicit_peg",
+            "severity": "medium",
+            "subject": "WETH = stETH"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0xbd60a6770b27e084e8617335dde769241b0e71d8"
+          }
+        ],
+        "high_rules": [],
+        "loan": "WETH",
+        "market_id": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+        "read": true,
+        "supplied": "1030.89",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat"
+        ]
+      },
+      {
+        "afterwards": {
+          "bad_debt": "0.00",
+          "bad_debt_events": 0,
+          "liquidations": 0
+        },
+        "borrowed": "1942852.16",
+        "collateral": "PT-cUSD-23JUL2026",
+        "documents": {
+          "backing": true,
+          "control": true,
+          "feed_histories": "3 of 3",
+          "quote": true,
+          "supply": true
+        },
+        "findings": [
+          {
+            "explanation": "base_feed_1 0xf0aeb0e394833e5b320fec5b16cb7668616ca5c4 prices from a Pendle pool whose PT reserve is worth 870,430 USDC, less than 2 times the market's borrow of 1,942,852 USDC. Moving that pool moves the market's price.",
+            "rule": "oracle.pool_liquidity",
+            "severity": "high",
+            "subject": "0x9eaaeda23177b7168c55a3a0f937f67919733449"
+          },
+          {
+            "explanation": "base_feed_2 0x9a5a3c3ed0361505cc1d4e824b3854de5724434a reports what the issuer says PT-cUSD-23JUL2026 is worth (RedStone Price Feed for cUSD_FUNDAMENTAL), not what it trades for. If PT-cUSD-23JUL2026 trades below that value, the market does not see it.",
+            "rule": "oracle.exchange_rate",
+            "severity": "medium",
+            "subject": "0x9a5a3c3ed0361505cc1d4e824b3854de5724434a"
+          },
+          {
+            "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+            "rule": "liveness.no_staleness_guard",
+            "severity": "info",
+            "subject": "0x25b30502467639e8fa118451105269e9b9813dd2"
+          },
+          {
+            "explanation": "The risk desk cannot tell where this price comes from: quote_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'RedStone Price Feed for USDC_V2'. Review it by hand.",
+            "rule": "oracle.unknown_source",
+            "severity": "info",
+            "subject": "/oracle/feeds/2"
+          }
+        ],
+        "high_rules": [
+          "oracle.pool_liquidity"
+        ],
+        "loan": "USDC",
+        "market_id": "0x702b7ec7628de2622e51e1bb34a7e6ad9e95f3a25a2ed361e4ce621f23f5e642",
+        "read": true,
+        "supplied": "2089088.07",
+        "unevaluated": [
+          "control.single_key_freeze",
+          "control.single_key_on_mint_contract",
+          "control.single_key_role",
+          "control.unshown_signer_role",
+          "exit.sale_below_borrow_limit",
+          "exit.sale_below_debt",
+          "exit.thin_sale_liquidity",
+          "exit.vault_concentration",
+          "liveness.jump_after_gap",
+          "liveness.market_hours",
+          "liveness.outage",
+          "liveness.stale_price",
+          "liveness.update_gap",
+          "oracle.heartbeat",
+          "oracle.implicit_peg",
+          "oracle.inverted_feed"
+        ]
+      }
+    ],
+    "selection": "The 50 largest listed Morpho markets on Ethereum by supplied value at the pinned block, among markets with collateral and with none of the incident tokens as collateral. None is named in the write-ups used here; that alone does not prove nothing happened to them."
+  },
+  "incidents": [
+    {
+      "afterwards": {
+        "days": "90.7",
+        "from_block": 23665072,
+        "to_block": 24313071,
+        "to_block_time": "2026-01-25T16:37:59+00:00"
+      },
+      "block": 23665071,
+      "block_time": "2025-10-26T23:59:59+00:00",
+      "cause_flagged_high": true,
+      "cause_rules": [
+        {
+          "outcome": "fired",
+          "rule": "oracle.exchange_rate",
+          "severity": "medium"
+        },
+        {
+          "outcome": "did not fire",
+          "rule": "oracle.fixed_price",
+          "severity": "high"
+        },
+        {
+          "outcome": "fired",
+          "rule": "exit.sale_below_debt",
+          "severity": "low"
+        },
+        {
+          "outcome": "fired",
+          "rule": "exit.sale_below_borrow_limit",
+          "severity": "high"
+        }
+      ],
+      "caveat": null,
+      "chain_id": 1,
+      "days_ahead": "8.0",
+      "flagged_high": true,
+      "happened_at": "2025-11-04T00:00:00+00:00",
+      "high_rules": [
+        "exit.sale_below_borrow_limit"
+      ],
+      "id": "deusd-2025-11",
+      "kind": "A yield-bearing stablecoin that lost its peg while markets priced it at a fixed or issuer-reported value",
+      "markets": [
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 2
+          },
+          "borrowed": "10168964.56",
+          "collateral": "sdeUSD",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "1 of 1",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "At block 23665071, selling 9,519 sdeUSD (0.10% of the borrow) through Uniswap v3 returns 3,170 USDC, 68.82% below the 10,168 USDC the oracle gives it. The oracle does not follow a market price (an exchange rate: base_vault, base_feed_1), and the market lends up to 91.50% of that value: a borrower at the limit owes more than the collateral sells for. Other venues and redemption are not read.",
+              "rule": "exit.sale_below_borrow_limit",
+              "severity": "high",
+              "subject": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129"
+            },
+            {
+              "explanation": "base_vault 0x5c5b196abe0d54485975d1ec29617d42d9198326 reports what the issuer says sdeUSD is worth (ERC-4626 convertToAssets), not what it trades for. If sdeUSD trades below that value, the market does not see it.",
+              "rule": "oracle.exchange_rate",
+              "severity": "medium",
+              "subject": "0x5c5b196abe0d54485975d1ec29617d42d9198326"
+            },
+            {
+              "explanation": "base_feed_1 0xca727511c9d542aab9ef406d24e5bbbe4567c22d reports what the issuer says sdeUSD is worth (RedStone Price Feed for deUSD_FUNDAMENTAL), not what it trades for. If sdeUSD trades below that value, the market does not see it.",
+              "rule": "oracle.exchange_rate",
+              "severity": "medium",
+              "subject": "0xca727511c9d542aab9ef406d24e5bbbe4567c22d"
+            },
+            {
+              "explanation": "At block 23665071, selling 9,519 sdeUSD through Uniswap v3 returns 3,170 USDC. The oracle values that collateral at 10,168 USDC, and a liquidator who seizes it repays 9,909 USDC (incentive 2.61%). The sale is 68.82% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+              "rule": "exit.sale_below_debt",
+              "severity": "low",
+              "subject": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0x65f9f6d537c2d628d1c2663896436817440edb72"
+            }
+          ],
+          "high_rules": [
+            "exit.sale_below_borrow_limit"
+          ],
+          "loan": "USDC",
+          "market_id": "0x0f9563442d64ab3bd3bcb27058db0b0d4046a4c46f0acd811dacae9551d2b129",
+          "read": true,
+          "supplied": "12015683.58",
+          "unevaluated": [
+            "control.single_key_on_mint_contract",
+            "control.single_key_upgrade",
+            "control.unshown_signer_upgrade",
+            "control.upgrade_without_delay",
+            "exit.vault_concentration",
+            "liveness.jump_after_gap",
+            "liveness.market_hours",
+            "liveness.outage",
+            "liveness.update_gap",
+            "oracle.heartbeat",
+            "oracle.implicit_peg",
+            "oracle.inverted_feed"
+          ],
+          "why": "the largest Morpho market on Ethereum with deUSD, sdeUSD or xUSD as collateral at the pinned block, and the one later delisted"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Block, 4 November 2025",
+          "url": "https://www.theblock.co/news/defi/2025-11-04-analysts-map-285m-in-potential-exposure-across-defi-after-stream-finances-93m-loss-377491"
+        },
+        {
+          "title": "The Block, Elixir retires deUSD",
+          "url": "https://www.theblock.co/post/377961/elixir-sunsets-deusd-synthetic-stablecoin-following-stream-finance-unwinding-aims-full-redemptions"
+        },
+        {
+          "title": "Coinfomania, Morpho delists sdeUSD/USDC",
+          "url": "https://coinfomania.com/morpho-delists-elixir-sdeusd-bad-debt/"
+        }
+      ],
+      "title": "Elixir deUSD and sdeUSD, November 2025",
+      "what_happened": "Stream Finance halted withdrawals on 4 November 2025 after a loss of about 93 million dollars. Elixir had lent Stream most of the backing of deUSD, and switched off minting and redemption on 6 November. Morpho's sdeUSD/USDC market was delisted and a vault lending into it reported bad debt of 3.6% of its assets."
+    },
+    {
+      "afterwards": {
+        "days": "90.3",
+        "from_block": 24659164,
+        "to_block": 25307163,
+        "to_block_time": "2026-06-13T07:48:35+00:00"
+      },
+      "block": 24659163,
+      "block_time": "2026-03-14T23:59:59+00:00",
+      "cause_flagged_high": false,
+      "cause_rules": [
+        {
+          "outcome": "fired",
+          "rule": "supply.unbounded_mint_authority",
+          "severity": "low"
+        },
+        {
+          "outcome": "fired",
+          "rule": "control.single_key_on_mint_contract",
+          "severity": "medium"
+        },
+        {
+          "outcome": "not evaluated",
+          "rule": "control.single_key_role",
+          "severity": "high"
+        },
+        {
+          "outcome": "not evaluated",
+          "rule": "control.unshown_signer_role",
+          "severity": "medium"
+        },
+        {
+          "outcome": "did not fire",
+          "rule": "oracle.fixed_price",
+          "severity": "high"
+        }
+      ],
+      "caveat": "Both markets were small at the pinned block. The attacker brought the collateral in after the mint.",
+      "chain_id": 1,
+      "days_ahead": "7.1",
+      "flagged_high": false,
+      "happened_at": "2026-03-22T02:21:35+00:00",
+      "high_rules": [],
+      "id": "usr-2026-03",
+      "kind": "A stablecoin with an unbounded mint path used as collateral",
+      "markets": [
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 1
+          },
+          "borrowed": "4049.27",
+          "collateral": "wstUSR",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "1 of 1",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "base_vault 0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055 reports what the issuer says wstUSR is worth (ERC-4626 convertToAssets), not what it trades for. If wstUSR trades below that value, the market does not see it.",
+              "rule": "oracle.exchange_rate",
+              "severity": "medium",
+              "subject": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0xda850a72080024e17c1590fbf6ea7a826db90760"
+            },
+            {
+              "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'USR Price AggregatorV3 interface'. Review it by hand.",
+              "rule": "oracle.unknown_source",
+              "severity": "info",
+              "subject": "/oracle/feeds/0"
+            }
+          ],
+          "high_rules": [],
+          "loan": "USDC",
+          "market_id": "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc",
+          "read": true,
+          "supplied": "4415.95",
+          "unevaluated": [
+            "control.single_key_freeze",
+            "control.single_key_on_mint_contract",
+            "control.single_key_role",
+            "control.unshown_signer_role",
+            "exit.sale_below_borrow_limit",
+            "exit.sale_below_debt",
+            "exit.thin_sale_liquidity",
+            "exit.vault_concentration",
+            "liveness.jump_after_gap",
+            "liveness.market_hours",
+            "liveness.outage",
+            "liveness.update_gap",
+            "oracle.heartbeat",
+            "oracle.implicit_peg",
+            "oracle.inverted_feed"
+          ],
+          "why": "the write-up names the wstUSR/USDC market as the attacker's target; this is the larger of the two on Ethereum at the pinned block"
+        },
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 2
+          },
+          "borrowed": "9063.25",
+          "collateral": "USR",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "1 of 1",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "USR: 0x15cad41e6bdcadc7121ce65080489c92cf6de398 holds SERVICE_ROLE on 0xa27a69ae180e202fde5d38189a3f24fe24e55861, SERVICE_ROLE on 0xac85ef29192487e0a109b7f9e40c267a9ea95f2e, SERVICE_ROLE on 0x9f805fc8679e5f81a0683c3203ad48417efdad12, role 0x3b5f05eb on 0x9f805fc8679e5f81a0683c3203ad48417efdad12, SERVICE_ROLE on 0x36c9b5e8f039381d1da79b94a206af8bc076c043. Each contract named can mint USR. 0x15cad41e6bdcadc7121ce65080489c92cf6de398 is an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x15cad41e6bdcadc7121ce65080489c92cf6de398. What a role allows on such a contract is not read: if it reaches the mint, 0x15cad41e6bdcadc7121ce65080489c92cf6de398 can create supply alone (read at block 24659163).",
+              "rule": "control.single_key_on_mint_contract",
+              "severity": "medium",
+              "subject": "0x15cad41e6bdcadc7121ce65080489c92cf6de398"
+            },
+            {
+              "explanation": "USR: SERVICE_ROLE (0xa27a69ae180e202fde5d38189a3f24fe24e55861), SERVICE_ROLE (0xac85ef29192487e0a109b7f9e40c267a9ea95f2e), SERVICE_ROLE (0x60a7b7915980ed34fde6e239618fadcf67897c37), SERVICE_ROLE (0x9f805fc8679e5f81a0683c3203ad48417efdad12), SERVICE_ROLE (0x36c9b5e8f039381d1da79b94a206af8bc076c043) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 24659163, backing at block 24659163).",
+              "rule": "supply.unbounded_mint_authority",
+              "severity": "low",
+              "subject": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0x8875ceb24e656fca062759bdcf870f59a2b0187b"
+            },
+            {
+              "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'USR Price AggregatorV3 interface'. Review it by hand.",
+              "rule": "oracle.unknown_source",
+              "severity": "info",
+              "subject": "/oracle/feeds/0"
+            }
+          ],
+          "high_rules": [],
+          "loan": "USDC",
+          "market_id": "0x8e7cc042d739a365c43d0a52d5f24160fa7ae9b7e7c9a479bd02a56041d4cf77",
+          "read": true,
+          "supplied": "9973.86",
+          "unevaluated": [
+            "exit.vault_concentration",
+            "liveness.jump_after_gap",
+            "liveness.market_hours",
+            "liveness.outage",
+            "liveness.update_gap",
+            "oracle.heartbeat",
+            "oracle.implicit_peg",
+            "oracle.inverted_feed"
+          ],
+          "why": "the largest market with USR itself as collateral and USDC as the loan at the pinned block"
+        }
+      ],
+      "sources": [
+        {
+          "title": "OAK Research, the Resolv USR hack",
+          "url": "https://oakresearch.io/en/analyses/investigations/the-resolv-usr-hack-curators-face-their-responsibilities"
+        },
+        {
+          "title": "The Block, 22 March 2026",
+          "url": "https://www.theblock.co/news/defi/2026-03-22-resolvs-usr-stablecoin-depegs-after-attacker-mints-80-million-unbacked-tokens-extracts-roughly-25-million-394582"
+        }
+      ],
+      "title": "Resolv USR, March 2026",
+      "what_happened": "A compromised key with the role that completes mints created about 80 million USR against about 300,000 USDC. Nothing on chain capped the mint. Markets that priced USR at one dollar kept lending against it. The time above is the block where USR supply first jumped, read from the token."
+    },
+    {
+      "afterwards": {
+        "days": "90.3",
+        "from_block": 24852770,
+        "to_block": 25500769,
+        "to_block_time": "2026-07-10T07:42:59+00:00"
+      },
+      "block": 24852769,
+      "block_time": "2026-04-10T23:59:59+00:00",
+      "cause_flagged_high": false,
+      "cause_rules": [
+        {
+          "outcome": "fired",
+          "rule": "oracle.exchange_rate",
+          "severity": "medium"
+        },
+        {
+          "outcome": "did not fire",
+          "rule": "backing.bridge_dependency",
+          "severity": "low"
+        }
+      ],
+      "caveat": null,
+      "chain_id": 1,
+      "days_ahead": "7.7",
+      "flagged_high": false,
+      "happened_at": "2026-04-18T17:35:00+00:00",
+      "high_rules": [],
+      "id": "rseth-2026-04",
+      "kind": "A restaked token whose backing was lost while its exchange-rate oracle did not move",
+      "markets": [
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 7
+          },
+          "borrowed": "463.54",
+          "collateral": "rsETH",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "1 of 1",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "base_feed_1 0xbac9fc6917c067f763eda63f569e0c6a7dbbcd80 reports what the issuer says rsETH is worth (rsETH/ETH exchange rate), not what it trades for. If rsETH trades below that value, the market does not see it.",
+              "rule": "oracle.exchange_rate",
+              "severity": "medium",
+              "subject": "0xbac9fc6917c067f763eda63f569e0c6a7dbbcd80"
+            },
+            {
+              "explanation": "At block 24852769, selling collateral worth 1.00% of the borrow (4.3357 rsETH) through Uniswap v3 returns 3.9426 WETH, 14.94% below its oracle value of 4.6353 WETH; the liquidator repays 4.5589 WETH (incentive 1.67%). A sale worth 0.10% of the borrow still repays its debt. The limit is 1.00% of the borrow. Other venues and redemption are not read.",
+              "rule": "exit.thin_sale_liquidity",
+              "severity": "info",
+              "subject": "0xba761af4134efb0855adfba638945f454f0a704af11fc93439e20c7c5ebab942"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0x2a2658fc208ed00e11d96d3f7470618924466877"
+            }
+          ],
+          "high_rules": [],
+          "loan": "WETH",
+          "market_id": "0xba761af4134efb0855adfba638945f454f0a704af11fc93439e20c7c5ebab942",
+          "read": true,
+          "supplied": "488.32",
+          "unevaluated": [
+            "control.single_key_freeze",
+            "control.single_key_on_mint_contract",
+            "control.single_key_role",
+            "control.unshown_signer_role",
+            "exit.vault_concentration",
+            "liveness.jump_after_gap",
+            "liveness.market_hours",
+            "liveness.outage",
+            "liveness.stale_price",
+            "liveness.update_gap",
+            "oracle.heartbeat"
+          ],
+          "why": "the largest Morpho market on Ethereum with rsETH as collateral at the pinned block"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Galaxy Research, the KelpDAO exploit",
+          "url": "https://www.galaxy.com/insights/research/kelpdao-layerzero-exploit-defi"
+        },
+        {
+          "title": "Aave governance, rsETH incident report",
+          "url": "https://governance.aave.com/t/rseth-incident-2026-04-18/24481"
+        }
+      ],
+      "title": "KelpDAO rsETH, April 2026",
+      "what_happened": "A forged cross-chain message released 116,500 rsETH from the bridge escrow on Ethereum, which had a single verifier. Part of the rsETH supply was left without backing while exchange-rate oracles kept reporting the issuer's rate. Morpho disclosed about one million dollars of rsETH exposure in two isolated markets."
+    },
+    {
+      "afterwards": {
+        "days": "90.5",
+        "from_block": 20902785,
+        "to_block": 21550784,
+        "to_block_time": "2025-01-04T11:22:35+00:00"
+      },
+      "block": 20902784,
+      "block_time": "2024-10-05T23:59:59+00:00",
+      "cause_flagged_high": true,
+      "cause_rules": [
+        {
+          "outcome": "fired",
+          "rule": "oracle.scale_mismatch",
+          "severity": "critical"
+        }
+      ],
+      "caveat": "The incident list names a large lending market. That incident was on a protocol the desk does not read, so this one, of the same kind on Morpho, stands in. The market held about five dollars at the pinned block.",
+      "chain_id": 1,
+      "days_ahead": "7.4",
+      "flagged_high": true,
+      "happened_at": "2024-10-13T10:27:35+00:00",
+      "high_rules": [
+        "oracle.scale_mismatch"
+      ],
+      "id": "paxg-2024-10",
+      "kind": "A misconfigured oracle on a lending market",
+      "markets": [
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 0
+          },
+          "borrowed": "4.85",
+          "collateral": "PAXG",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "2 of 2",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "SCALE_FACTOR is 10^36, but the token and feed decimals call for 10^24 (36 + 6 + 8 - 18 - 8). The price is off by a factor of 10^12.",
+              "rule": "oracle.scale_mismatch",
+              "severity": "critical",
+              "subject": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101"
+            },
+            {
+              "explanation": "PAXG is a proxy and no timelock with a delay stands in the path that can change its code. Path: contract 0x137dcd97872de27a4d3bf36a4643c5e18fa40713. A new implementation can go live in one transaction, with no notice to lenders (read at block 20902784).",
+              "rule": "control.upgrade_without_delay",
+              "severity": "low",
+              "subject": "0x45804880de22913dafe09f4980848ece6ecbaf78"
+            },
+            {
+              "explanation": "PAXG: supply_controller (0xe25a329d385f77df5d4ed56265babe2b99a5436e) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 20902784, backing at block 20902784).",
+              "rule": "supply.unbounded_mint_authority",
+              "severity": "low",
+              "subject": "0x45804880de22913dafe09f4980848ece6ecbaf78"
+            },
+            {
+              "explanation": "PAXG: the control path of owner ends at 0x0644bd0248d5f89e4f6e845a91d15c23591e5d33, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0x0644bd0248d5f89e4f6e845a91d15c23591e5d33. Who can act through it is not known (read at block 20902784).",
+              "rule": "control.unknown_controller",
+              "severity": "info",
+              "subject": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33"
+            },
+            {
+              "explanation": "PAXG: the control path of proxy_admin ends at 0x137dcd97872de27a4d3bf36a4643c5e18fa40713, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0x137dcd97872de27a4d3bf36a4643c5e18fa40713. Who can act through it is not known (read at block 20902784).",
+              "rule": "control.unknown_controller",
+              "severity": "info",
+              "subject": "0x137dcd97872de27a4d3bf36a4643c5e18fa40713"
+            },
+            {
+              "explanation": "PAXG: the control path of supply_controller ends at 0xe25a329d385f77df5d4ed56265babe2b99a5436e, a contract that is not a Safe or a timelock and names no owner the reader could follow. Path: contract 0xe25a329d385f77df5d4ed56265babe2b99a5436e. Who can act through it is not known (read at block 20902784).",
+              "rule": "control.unknown_controller",
+              "severity": "info",
+              "subject": "0xe25a329d385f77df5d4ed56265babe2b99a5436e"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 2 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0xdd1778f71a4a1c6a0efebd8ae9f8848634ce1101"
+            }
+          ],
+          "high_rules": [
+            "oracle.scale_mismatch"
+          ],
+          "loan": "USDC",
+          "market_id": "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9",
+          "read": true,
+          "supplied": "5.39",
+          "unevaluated": [
+            "control.single_key_on_mint_contract",
+            "exit.sale_below_borrow_limit",
+            "exit.sale_below_debt",
+            "exit.thin_sale_liquidity",
+            "exit.vault_concentration",
+            "liveness.jump_after_gap",
+            "liveness.market_hours",
+            "liveness.outage",
+            "liveness.update_gap",
+            "oracle.heartbeat",
+            "oracle.implicit_peg",
+            "oracle.inverted_feed"
+          ],
+          "why": "the market named in the retrospective"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Morpho forum, retrospective",
+          "url": "https://forum.morpho.org/t/retrospective-paxg-usdc-market-oracle-configuration/891"
+        },
+        {
+          "title": "Verichains, analysis",
+          "url": "https://blog.verichains.io/p/morpho-protocol-market-oracle-price"
+        }
+      ],
+      "title": "Morpho PAXG/USDC oracle, October 2024",
+      "what_happened": "The market's oracle was deployed with the wrong token decimals, so it priced PAXG 10^12 times too high. One transaction supplied about 350 dollars of PAXG and borrowed about 230,000 USDC. The time above is that transaction's block."
+    },
+    {
+      "afterwards": {
+        "days": "49.9",
+        "from_block": 26301845,
+        "to_block": 26660000,
+        "to_block_time": "2026-12-18T21:43:35+00:00"
+      },
+      "block": 26301844,
+      "block_time": "2026-10-29T23:59:59+00:00",
+      "cause_flagged_high": true,
+      "cause_rules": [
+        {
+          "outcome": "fired",
+          "rule": "liveness.outage",
+          "severity": "high"
+        },
+        {
+          "outcome": "fired",
+          "rule": "liveness.market_hours",
+          "severity": "low"
+        }
+      ],
+      "caveat": "The Morpho markets in the write-up are on a chain the desk does not read. This market is on Ethereum, reads a feed with the same weekday-only schedule, and held about one dollar at the pinned block.",
+      "chain_id": 1,
+      "days_ahead": "7.9",
+      "flagged_high": true,
+      "happened_at": "2026-11-06T21:00:00+00:00",
+      "high_rules": [
+        "liveness.outage"
+      ],
+      "id": "nvda-2026-11",
+      "kind": "A tokenized-equity feed that stayed frozen for about 50 hours",
+      "markets": [
+        {
+          "afterwards": {
+            "bad_debt": "0.00",
+            "bad_debt_events": 0,
+            "liquidations": 0
+          },
+          "borrowed": "0.91",
+          "collateral": "NVDA",
+          "documents": {
+            "backing": true,
+            "control": true,
+            "feed_histories": "1 of 1",
+            "quote": true,
+            "supply": true
+          },
+          "findings": [
+            {
+              "explanation": "base_feed_1 0x2c47b8cd75c818969b398911b70c633e280552d4 (NVDA-USD (24/5)) did not update for 53.7 hours, from 2026-10-16 18:20 to 2026-10-19 00:00 UTC (rounds 18446744073709554286 to 18446744073709554287, read at block 26301844). The limit is 48.0 hours.",
+              "rule": "liveness.outage",
+              "severity": "high",
+              "subject": "0x2c47b8cd75c818969b398911b70c633e280552d4"
+            },
+            {
+              "explanation": "base_feed_1 0x2c47b8cd75c818969b398911b70c633e280552d4 (NVDA-USD (24/5)) slowed down on each of the 2 weekends read: waits of 52.1 hours or more between updates, against a median of 56 minutes on other days (read at block 26301844). The asset's market closes; this lending market does not.",
+              "rule": "liveness.market_hours",
+              "severity": "low",
+              "subject": "0x2c47b8cd75c818969b398911b70c633e280552d4"
+            },
+            {
+              "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+              "rule": "liveness.no_staleness_guard",
+              "severity": "info",
+              "subject": "0x940e8d5c01f84bbffb6a314e729bfb40997b3f7e"
+            },
+            {
+              "explanation": "The risk desk cannot tell where this price comes from: base_feed_1: not a Chainlink proxy, and the description does not say how the price is made: 'NVDA-USD (24/5)'. Review it by hand.",
+              "rule": "oracle.unknown_source",
+              "severity": "info",
+              "subject": "/oracle/feeds/0"
+            }
+          ],
+          "high_rules": [
+            "liveness.outage"
+          ],
+          "loan": "USDC",
+          "market_id": "0x3b084b7457bfb180d9eb424f1f50c37418364254e5232c195fe772baeb1f5dd0",
+          "read": true,
+          "supplied": "1.10",
+          "unevaluated": [
+            "control.single_key_freeze",
+            "control.single_key_on_mint_contract",
+            "control.single_key_role",
+            "control.unshown_signer_role",
+            "exit.sale_below_borrow_limit",
+            "exit.sale_below_debt",
+            "exit.thin_sale_liquidity",
+            "exit.vault_concentration",
+            "oracle.implicit_peg",
+            "oracle.inverted_feed"
+          ],
+          "why": "the only Morpho market on Ethereum or Base with tokenized Nvidia as collateral and any borrow at the pinned block"
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Defiant, lenders held Friday's Nvidia price for 50 hours",
+          "url": "https://thedefiant.io/newsletter/defi-daily/lenders-held-fridays-nvidia-price-for-50-hours"
+        },
+        {
+          "title": "The Defiant, how tokenized Nvidia traded",
+          "url": "https://thedefiant.io/news/research-and-opinion/nvidia-tokens-weekend-price-gaps-credora-redstone"
+        }
+      ],
+      "title": "Tokenized Nvidia feeds, November 2026",
+      "what_happened": "Lenders' Nvidia price feeds held the Friday 6 November close for about 50 hours while Nvidia tokens traded lower over the weekend, then moved in one step when the feeds reopened. Liquidations were about 238 dollars over two weekends and no bad debt was reported."
+    }
+  ],
+  "result": {
+    "healthy_high_percent": "4.0",
+    "healthy_markets": 50,
+    "healthy_markets_read": 50,
+    "healthy_markets_with_bad_debt_afterwards": 0,
+    "healthy_markets_with_bad_debt_and_high": 0,
+    "healthy_markets_with_high": 2,
+    "healthy_target_met": true,
+    "incident_target_met": false,
+    "incidents": 5,
+    "incidents_flagged_high": 3,
+    "incidents_flagged_high_by_a_cause_rule": 3
+  },
+  "rules": [
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 3,
+        "incidents": 0,
+        "severity": "low"
+      },
+      "healthy_markets": 3,
+      "incidents": 0,
+      "rule": "backing.bridge_dependency",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.circular",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.deep_chain",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "backing.own_market",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 0,
+        "severity": "info"
+      },
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "backing.rate_unknown",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "control.safe_module",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 4,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 4,
+      "incidents": 0,
+      "rule": "control.single_key_freeze",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": null,
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "control.single_key_on_mint_contract",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": {
+        "healthy_markets": 10,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "control.single_key_role",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": {
+        "healthy_markets": 5,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "control.single_key_upgrade",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 5,
+        "incidents": 1,
+        "severity": "info"
+      },
+      "healthy_markets": 5,
+      "incidents": 1,
+      "rule": "control.unknown_controller",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": null,
+      "healthy_markets": 10,
+      "incidents": 0,
+      "rule": "control.unshown_signer_role",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": null,
+      "healthy_markets": 5,
+      "incidents": 0,
+      "rule": "control.unshown_signer_upgrade",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 8,
+        "incidents": 1,
+        "severity": "low"
+      },
+      "healthy_markets": 8,
+      "incidents": 1,
+      "rule": "control.upgrade_without_delay",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.high_utilization",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.no_liquidity",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": null,
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "exit.sale_below_borrow_limit",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 6,
+        "incidents": 1,
+        "severity": "low"
+      },
+      "healthy_markets": 6,
+      "incidents": 1,
+      "rule": "exit.sale_below_debt",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 2,
+        "incidents": 0,
+        "severity": "low"
+      },
+      "healthy_markets": 2,
+      "incidents": 0,
+      "rule": "exit.thin_liquidation_incentive",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 2,
+        "incidents": 1,
+        "severity": "info"
+      },
+      "healthy_markets": 2,
+      "incidents": 1,
+      "rule": "exit.thin_sale_liquidity",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "exit.vault_concentration",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "liveness.jump_after_gap",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 1,
+        "severity": "low"
+      },
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "liveness.market_hours",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 39,
+        "incidents": 5,
+        "severity": "info"
+      },
+      "healthy_markets": 39,
+      "incidents": 5,
+      "rule": "liveness.no_staleness_guard",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 1,
+        "severity": "high"
+      },
+      "healthy_markets": 1,
+      "incidents": 1,
+      "rule": "liveness.outage",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": {
+        "healthy_markets": 7,
+        "incidents": 1,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "liveness.stale_price",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "liveness.update_gap",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 23,
+        "incidents": 3,
+        "severity": "medium"
+      },
+      "healthy_markets": 23,
+      "incidents": 3,
+      "rule": "oracle.exchange_rate",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "oracle.fixed_price",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "oracle.heartbeat",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 16,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 16,
+      "incidents": 0,
+      "rule": "oracle.implicit_peg",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "critical"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "oracle.inverted_feed",
+      "severity": "critical"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 0,
+        "severity": "high"
+      },
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "oracle.pool_liquidity",
+      "severity": "high"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 1,
+        "severity": "critical"
+      },
+      "healthy_markets": 0,
+      "incidents": 1,
+      "rule": "oracle.scale_mismatch",
+      "severity": "critical"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 17,
+        "incidents": 2,
+        "severity": "info"
+      },
+      "healthy_markets": 17,
+      "incidents": 2,
+      "rule": "oracle.unknown_source",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "low"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.fast_growth",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "low"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.fast_shrink",
+      "severity": "low"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 1,
+        "incidents": 0,
+        "severity": "info"
+      },
+      "healthy_markets": 1,
+      "incidents": 0,
+      "rule": "supply.large_deposit",
+      "severity": "info"
+    },
+    {
+      "changed_after_first_run": false,
+      "first_run": {
+        "healthy_markets": 0,
+        "incidents": 0,
+        "severity": "medium"
+      },
+      "healthy_markets": 0,
+      "incidents": 0,
+      "rule": "supply.large_mint",
+      "severity": "medium"
+    },
+    {
+      "changed_after_first_run": true,
+      "first_run": {
+        "healthy_markets": 5,
+        "incidents": 1,
+        "severity": "low"
+      },
+      "healthy_markets": 5,
+      "incidents": 2,
+      "rule": "supply.unbounded_mint_authority",
+      "severity": "low"
+    }
+  ],
+  "rules_note": "Every rule was written in December 2026, after all five incidents and with their public write-ups known. The first run used them as written. The rules listed under \"Rules changed after the first run\" were then changed with the first result in view, so the second result is not an out-of-sample measure.",
+  "scoreboard_version": "1.1.0",
+  "target": {
+    "healthy_high_percent_at_most": 10,
+    "incidents_flagged_high": 4
+  },
+  "windows": {
+    "feed_history_days": 14,
+    "supply_hours": 24
+  }
+}

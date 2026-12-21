@@ -1,0 +1,366 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "collateral_token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+  "factory": "0x1f98431c8ad98523631ae4a59f267346ea31f984",
+  "hubs": [
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+  ],
+  "kind": "market_quote",
+  "loan_token": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+  "market_id": "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323",
+  "oracle_price": {
+    "evidence": [
+      {
+        "address": "0x7681692a9f228fd7dac0679238d467729af4e9ca",
+        "args": [],
+        "call": "price()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000002249afbd5a986a615ec52424b5b8a821f"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "729221663219223140950542488518634668575"
+  },
+  "pools": [
+    {
+      "address": "0x66bb2ecf89c92a11044a46411d0c9e0bc9e31340",
+      "fee": 100,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+      "address": "0x66dd1acc5da42502ddd469277aed509d1de22b69",
+      "fee": 500,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+      "address": "0x15aa01580ae866f9ff4dbe45e06e307941d90c7b",
+      "fee": 3000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+      "address": "0xa8b1a6acc942b8266f987c4b0cdf625e3479a26b",
+      "fee": 500,
+      "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xf313d711d71eb9a607b4a61a827a9e32a7846621",
+      "fee": 3000,
+      "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0x643ea0885875a77bf8dc3e0f3ead866a125276b1",
+      "fee": 10000,
+      "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xde250af8706ed45bfea849adc853d17e84dddb1f",
+      "fee": 100,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "address": "0x54e58c986818903d2d86dafe03f5f5e6c2ca6710",
+      "fee": 500,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "address": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+      "fee": 3000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "address": "0x83b89eb587b7a6742022009aac28ba701c15ec5e",
+      "fee": 10000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "address": "0x13394005c1012e708fce1eb974f1130fdc73a5ce",
+      "fee": 100,
+      "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xaa4c9d6e5e349f319abb625aa8dca5f52abea757",
+      "fee": 500,
+      "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xd3f5c377a8506af29aeafbc90d1e5c6534f197b4",
+      "fee": 3000,
+      "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xebda64772f41478d054293c15cc40542ec17e29d",
+      "fee": 10000,
+      "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xbeb86d88110845400748b43386410f66402fd5aa",
+      "fee": 100,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+    },
+    {
+      "address": "0x8e39fb52033b97d303387ba01ec4c3c0afc7bda4",
+      "fee": 500,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+    },
+    {
+      "address": "0x3696ed1d5a75694dd9779976bc9e7c22e555f934",
+      "fee": 3000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+    },
+    {
+      "address": "0xc30c8b862f7de6ba5d7eaeb113c78ec6b5ded04b",
+      "fee": 100,
+      "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0x2cfc37c3a9fdc103374c2c343c48fef27c646b0a",
+      "fee": 500,
+      "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xdd2e0d86a45e4ef9bd490c2809e6405720cc357c",
+      "fee": 3000,
+      "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+    },
+    {
+      "address": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+      "fee": 100,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+    },
+    {
+      "address": "0x0da6253560822973185297d5f32ff8fa38243afe",
+      "fee": 500,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+    },
+    {
+      "address": "0x3b04ac887795b2251e591d7636640d928a74408c",
+      "fee": 3000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+    },
+    {
+      "address": "0x2853486bb3b9763eb8a109fab33f5e08232ea7d5",
+      "fee": 10000,
+      "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+    }
+  ],
+  "quoter": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+  "quotes": [
+    {
+      "amount_in": "157803878",
+      "amount_out": "71316696022",
+      "oracle_value": "115074006654",
+      "route": [
+        {
+          "amount_in": "157803878",
+          "amount_out": "114407202413",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "157803878",
+                "3000",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000001aa3335e6d000000000000000000000000000000000000000009834e8fcea385aa73780d61000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000199fc"
+            }
+          ],
+          "fee": 3000,
+          "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "amount_in": "114407202413",
+          "amount_out": "71316696022",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+                "114407202413",
+                "100",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000109ace6bd6000000000000000000000000fffd8963efd1fc6a506488495d951d5263988d25000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000018da511"
+            }
+          ],
+          "fee": 100,
+          "pool": "0x13394005c1012e708fce1eb974f1130fdc73a5ce",
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        }
+      ],
+      "size_bps": 10
+    },
+    {
+      "amount_in": "1578038783",
+      "amount_out": "71316696022",
+      "oracle_value": "1150740066543",
+      "route": [
+        {
+          "amount_in": "1578038783",
+          "amount_out": "1074513737551",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "1578038783",
+                "3000",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000fa2e02774f00000000000000000000000000000000000000000a34f927378ecd9d8cda66e400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000054b92"
+            }
+          ],
+          "fee": 3000,
+          "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "amount_in": "1074513737551",
+          "amount_out": "71316696022",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+                "1074513737551",
+                "100",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000109ace6bd6000000000000000000000000fffd8963efd1fc6a506488495d951d5263988d25000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000018da511"
+            }
+          ],
+          "fee": 100,
+          "pool": "0x13394005c1012e708fce1eb974f1130fdc73a5ce",
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        }
+      ],
+      "size_bps": 100
+    },
+    {
+      "amount_in": "15780387837",
+      "amount_out": "71316696022",
+      "oracle_value": "11507400665433",
+      "route": [
+        {
+          "amount_in": "15780387837",
+          "amount_out": "1614451841817",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "15780387837",
+                "3000",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000177e4d41b190000000000000000000000000000000000000e350eaf41122f5b76a76c4267c60000000000000000000000000000000000000000000000000000000000000018000000000000000000000000000000000000000000000000000000000015063e"
+            }
+          ],
+          "fee": 3000,
+          "pool": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "amount_in": "1614451841817",
+          "amount_out": "71316696022",
+          "evidence": [
+            {
+              "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+              "args": [
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+                "1614451841817",
+                "100",
+                "0"
+              ],
+              "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000109ace6bd6000000000000000000000000fffd8963efd1fc6a506488495d951d5263988d25000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000018da511"
+            }
+          ],
+          "fee": 100,
+          "pool": "0x13394005c1012e708fce1eb974f1130fdc73a5ce",
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        }
+      ],
+      "size_bps": 1000
+    }
+  ],
+  "schema_version": "1.10.0",
+  "total_borrow_assets": {
+    "evidence": [
+      {
+        "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+        "args": [
+          "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323"
+        ],
+        "call": "market(bytes32)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000076fe69cf415a00000000000000000000000000000000000000000000000708cadaed868dab75000000000000000000000000000000000000000000000000000068a8c14a1d7a0000000000000000000000000000000000000000000000062ec5f239312eb3f40000000000000000000000000000000000000000000000000000000069d9811f0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "115074006654330"
+  },
+  "venue": "uniswap_v3"
+}

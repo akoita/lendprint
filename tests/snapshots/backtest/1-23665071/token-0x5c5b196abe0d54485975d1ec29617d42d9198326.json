@@ -1,0 +1,148 @@
+{
+  "block": 23665071,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+            "args": [],
+            "call": "getThreshold()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000003"
+          },
+          {
+            "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+            "args": [],
+            "call": "getOwners()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005000000000000000000000000b42d4ba63b4f93b3995b55eb5c13ea4346a952290000000000000000000000003befdf97e4d717346d419484cc5815026c0eae5f000000000000000000000000a0d43822175af83d9b1833eeec918f02833ce2b50000000000000000000000001bdb4c119225abaca0bfe12610789902851221ab000000000000000000000000b7de90212e60347877a3999bfced8475df320357"
+          },
+          {
+            "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+            "args": [],
+            "call": "VERSION()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000005312e332e30000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xd7cdbde6c9da34fcb2917390b491193b54c24f24",
+            "args": [
+              "0x0000000000000000000000000000000000000001",
+              "10"
+            ],
+            "call": "getModulesPaginated(address,uint256)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "kind": "safe",
+        "modules": [],
+        "modules_complete": true,
+        "note": null,
+        "owners": [
+          "0xb42d4ba63b4f93b3995b55eb5c13ea4346a95229",
+          "0x3befdf97e4d717346d419484cc5815026c0eae5f",
+          "0xa0d43822175af83d9b1833eeec918f02833ce2b5",
+          "0x1bdb4c119225abaca0bfe12610789902851221ab",
+          "0xb7de90212e60347877a3999bfced8475df320357"
+        ],
+        "threshold": 3,
+        "version": "1.3.0"
+      },
+      "evidence": [
+        {
+          "address": "0x5c5b196abe0d54485975d1ec29617d42d9198326",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000d7cdbde6c9da34fcb2917390b491193b54c24f24"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x5c5b196abe0d54485975d1ec29617d42d9198326",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x5c5b196abe0d54485975d1ec29617d42d9198326",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000000fd77dd04d56e1abcd81b432a96f6cf8eda46f0"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x00fd77dd04d56e1abcd81b432a96f6cf8eda46f0"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x5c5b196abe0d54485975d1ec29617d42d9198326",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000067364655553440000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "sdeUSD"
+  },
+  "token": "0x5c5b196abe0d54485975d1ec29617d42d9198326"
+}

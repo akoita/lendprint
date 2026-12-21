@@ -1,0 +1,62 @@
+{
+  "block": 24659163,
+  "block_timestamp": 1773532799,
+  "chain_id": 1,
+  "complete": false,
+  "description": {
+    "evidence": [
+      {
+        "address": "0xf9c7c25fe58aaa494ee7ff1f6cf0b70d7c7ce88c",
+        "args": [],
+        "call": "description()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000205553522050726963652041676772656761746f72563320696e74657266616365"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "USR Price AggregatorV3 interface"
+  },
+  "feed": "0xf9c7c25fe58aaa494ee7ff1f6cf0b70d7c7ce88c",
+  "kind": "feed_history",
+  "latest_round": {
+    "evidence": [
+      {
+        "address": "0xf9c7c25fe58aaa494ee7ff1f6cf0b70d7c7ce88c",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005f5e1000000000000000000000000000000000000000000000000000000000069b5517f0000000000000000000000000000000000000000000000000000000069b5517f0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": {
+      "answer": "100000000",
+      "answered_in_round": "0",
+      "round_id": "0",
+      "started_at": 1773490559,
+      "updated_at": 1773490559
+    }
+  },
+  "missing_rounds": 0,
+  "rounds": {
+    "evidence": [
+      {
+        "address": "0xf9c7c25fe58aaa494ee7ff1f6cf0b70d7c7ce88c",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005f5e1000000000000000000000000000000000000000000000000000000000069b5517f0000000000000000000000000000000000000000000000000000000069b5517f0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": "the latest round is the feed's first: there is no earlier round to read",
+    "status": "unknown",
+    "value": null
+  },
+  "schema_version": "1.10.0",
+  "window_seconds": 1209600
+}

@@ -1,0 +1,72 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 1,
+    "largest": [
+      {
+        "account": "0xb1caa206dc10d64cadea1d5891f7f9ede5105627",
+        "amount": "999999999999999900",
+        "block": 24847705,
+        "transaction": "0x901dd274b89875061b22a9dd324b6cf9fb20e4cc4dd11b13c2f86f23e1dd3dce"
+      }
+    ],
+    "total": "999999999999999900"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x91d14789071e5e195ffc9f745348736677de3292",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x91d14789071e5e195ffc9f745348736677de3292",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000564434f4d50000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "dCOMP"
+  },
+  "token": "0x91d14789071e5e195ffc9f745348736677de3292",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x91d14789071e5e195ffc9f745348736677de3292",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000004af5bdcfaeb0f905f388"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "353988249373081048839048"
+  }
+}

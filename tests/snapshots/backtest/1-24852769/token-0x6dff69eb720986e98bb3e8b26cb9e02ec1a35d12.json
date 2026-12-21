@@ -1,0 +1,205 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+        "controlled_by": {
+          "address": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae",
+          "controlled_by": null,
+          "delay_seconds": null,
+          "evidence": [
+            {
+              "address": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae",
+              "args": [],
+              "call": "eth_getCode",
+              "error": "no code: not a contract",
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "kind": "eoa",
+          "modules": null,
+          "modules_complete": null,
+          "note": null,
+          "owners": null,
+          "threshold": null,
+          "version": null
+        },
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "delay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9",
+            "args": [],
+            "call": "owner()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000004ea00dc0c2b3933b9b41c6cc372832fe844a89ae"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000ab08de77a15ae9dc675eeeb89b3bd558069341a9"
+        }
+      ],
+      "on": null,
+      "power": "upgrade",
+      "role": "proxy_admin"
+    },
+    {
+      "account": {
+        "address": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x4ea00dc0c2b3933b9b41c6cc372832fe844a89ae",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000004ea00dc0c2b3933b9b41c6cc372832fe844a89ae"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000ab08de77a15ae9dc675eeeb89b3bd558069341a9"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xab08de77a15ae9dc675eeeb89b3bd558069341a9"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000010fed041988fba386fa69865b8eec992523424ad"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x10fed041988fba386fa69865b8eec992523424ad"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000673797a5553440000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "syzUSD"
+  },
+  "token": "0x6dff69eb720986e98bb3e8b26cb9e02ec1a35d12"
+}

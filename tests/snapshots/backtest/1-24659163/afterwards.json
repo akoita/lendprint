@@ -1,0 +1,18 @@
+{
+  "chain_id": 1,
+  "from_block": 24659164,
+  "to_block": 25307163,
+  "to_block_time": "2026-06-13T07:48:35Z",
+  "markets": {
+    "0xd9e34b1eed46d123ac1b69b224de1881dbc88798bc7b70f504920f62f58f28cc": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x8e7cc042d739a365c43d0a52d5f24160fa7ae9b7e7c9a479bd02a56041d4cf77": {
+      "liquidations": 2,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    }
+  }
+}

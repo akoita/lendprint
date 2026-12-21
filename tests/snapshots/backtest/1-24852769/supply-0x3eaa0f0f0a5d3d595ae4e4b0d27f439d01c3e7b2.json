@@ -1,0 +1,109 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "burns": {
+    "count": 4,
+    "largest": [
+      {
+        "account": "0x03f1954443e73513a6fa6840685488a379ed6f64",
+        "amount": "5000000000000",
+        "block": 24845856,
+        "transaction": "0xd06d048b8fd1155a4fa11210d00bb183885cef48812487ae0b54e678f51523e2"
+      },
+      {
+        "account": "0x03f1954443e73513a6fa6840685488a379ed6f64",
+        "amount": "5538236223",
+        "block": 24847062,
+        "transaction": "0x60df9b298f76b3feef6d9f279210f5c030c84d338503b92f367910adf863a236"
+      },
+      {
+        "account": "0x03f1954443e73513a6fa6840685488a379ed6f64",
+        "amount": "1530385482",
+        "block": 24851498,
+        "transaction": "0xc58a2bdca9d0db78d80936bb7964b142777ea58080ffebe7efbfe01b925e02ab"
+      },
+      {
+        "account": "0x03f1954443e73513a6fa6840685488a379ed6f64",
+        "amount": "1000000000",
+        "block": 24848428,
+        "transaction": "0xc7a2ab9daaab34ed62eb8346b32fa4ea241b7cfb7a8c5256736eb90cfb50e6a8"
+      }
+    ],
+    "total": "5008068621705"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x3eaa0f0f0a5d3d595ae4e4b0d27f439d01c3e7b2",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 6
+  },
+  "from_block": 24845620,
+  "from_timestamp": 1775779379,
+  "kind": "token_supply",
+  "mints": {
+    "count": 3,
+    "largest": [
+      {
+        "account": "0xcf3d4486c37552d0aa6dcbddbf06c43070d13467",
+        "amount": "246681380946",
+        "block": 24848977,
+        "transaction": "0x50ad61a46f76a86f3648ce9af976d723e08db096df72735058633372e48c28b7"
+      },
+      {
+        "account": "0x31af3168b02f7907f28f80695a7e1bda2a682299",
+        "amount": "48979805263",
+        "block": 24849486,
+        "transaction": "0x9ffd6033930ba028b564c116a5f8055b52c7ef26f63eece2b28483c829f1d259"
+      },
+      {
+        "account": "0x4b579399cdd0a8e7f6139c7d81d12d1f59343e2f",
+        "amount": "27966426343",
+        "block": 24849177,
+        "transaction": "0xf116b549094e7331b3a1621b7b285715d9ea5d3efcf2dbd07f813ca2e6b67835"
+      }
+    ],
+    "total": "323627612552"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x3eaa0f0f0a5d3d595ae4e4b0d27f439d01c3e7b2",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001250542d72655553442d32354a554e323032360000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "PT-reUSD-25JUN2026"
+  },
+  "token": "0x3eaa0f0f0a5d3d595ae4e4b0d27f439d01c3e7b2",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x3eaa0f0f0a5d3d595ae4e4b0d27f439d01c3e7b2",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000003bebc36e99e4"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "65883782158820"
+  }
+}

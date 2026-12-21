@@ -1,0 +1,898 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "collateral_token": {
+    "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+    "blacklist": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [
+            "0x0000000000000000000000000000000000000000"
+          ],
+          "call": "isBlacklisted(address)",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [
+            "0x0000000000000000000000000000000000000000"
+          ],
+          "call": "isBlackListed(address)",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        }
+      ],
+      "reason": "no known blacklist getter answered; the token may still restrict transfers",
+      "status": "unknown",
+      "value": null
+    },
+    "code_hash": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "eth_getCode",
+          "error": null,
+          "kind": "code",
+          "raw": null
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xfc1ea81db44e2de921b958dc92da921a18968ff3f3465bd475fb86dd1af03986"
+    },
+    "decimals": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "decimals()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": 6
+    },
+    "name": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "name()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b54657468657220476f6c64000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "Tether Gold"
+    },
+    "owner": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+    },
+    "pausable": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "paused()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        }
+      ],
+      "reason": "paused() did not answer a bool: no standard pause flag found",
+      "status": "unknown",
+      "value": null
+    },
+    "paused": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "paused()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        }
+      ],
+      "reason": "reverted: eth_call: execution reverted",
+      "status": "unknown",
+      "value": null
+    },
+    "proxy": {
+      "admin": {
+        "evidence": [
+          {
+            "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+            "args": [],
+            "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x000000000000000000000000856fcc085290ac1e40392442211e6a333afb873e"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0x856fcc085290ac1e40392442211e6a333afb873e"
+      },
+      "implementation": {
+        "evidence": [
+          {
+            "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+            "args": [],
+            "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000004c0d2c74a8d26f1e4f5653021c521f5471f9e566"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0x4c0d2c74a8d26f1e4f5653021c521f5471f9e566"
+      },
+      "kind": "eip1967"
+    },
+    "symbol": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "symbol()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045841557400000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "XAUt"
+    }
+  },
+  "irm": {
+    "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+    "code_hash": {
+      "evidence": [
+        {
+          "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+          "args": [],
+          "call": "eth_getCode",
+          "error": null,
+          "kind": "code",
+          "raw": null
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x73b578a0cd95d0d6e77f85a3945a670a9b8679670f8fc190ca97e89a1f07f6cd"
+    },
+    "kind": "adaptive_curve",
+    "rate_at_target": {
+      "evidence": [
+        {
+          "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "rateAtTarget(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000000000000000000000000000000000003cac3478"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "1017918584"
+    }
+  },
+  "lltv": {
+    "evidence": [
+      {
+        "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+        "args": [
+          "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+        ],
+        "call": "idToMarketParams(bytes32)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec700000000000000000000000068749665ff8d2d112fa859aa293f07a622782f38000000000000000000000000c7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc000000000000000000000000870ac11d48b15db9a138cf899d20f13f79ba00bc0000000000000000000000000000000000000000000000000aaf96eb9d0d0000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "770000000000000000"
+  },
+  "loan_token": {
+    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "blacklist": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [
+            "0x0000000000000000000000000000000000000000"
+          ],
+          "call": "isBlacklisted(address)",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [
+            "0x0000000000000000000000000000000000000000"
+          ],
+          "call": "isBlackListed(address)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ],
+      "reason": "isBlackListed(address) answers",
+      "status": "ok",
+      "value": true
+    },
+    "code_hash": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "eth_getCode",
+          "error": null,
+          "kind": "code",
+          "raw": null
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55"
+    },
+    "decimals": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "decimals()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": 6
+    },
+    "name": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "name()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a5465746865722055534400000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "Tether USD"
+    },
+    "owner": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+    },
+    "pausable": {
+      "evidence": [
+        {
+          "address": null,
+          "args": [],
+          "call": "paused() answers a bool",
+          "error": null,
+          "kind": "derived",
+          "raw": null
+        },
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "paused()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": true
+    },
+    "paused": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "paused()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": false
+    },
+    "proxy": {
+      "admin": {
+        "evidence": [
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+        "status": "unknown",
+        "value": null
+      },
+      "implementation": {
+        "evidence": [
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "args": [],
+            "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+            "error": null,
+            "kind": "storage",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+        "status": "unknown",
+        "value": null
+      },
+      "kind": "not_detected"
+    },
+    "symbol": {
+      "evidence": [
+        {
+          "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "args": [],
+          "call": "symbol()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553445400000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "USDT"
+    }
+  },
+  "market_id": "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877",
+  "morpho": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "oracle": {
+    "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+    "code_hash": {
+      "evidence": [
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "eth_getCode",
+          "error": null,
+          "kind": "code",
+          "raw": null
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x044c3a607b4978476e753b6f834723f42cc6643c327fa4e843eff987cccc90d8"
+    },
+    "feeds": [
+      {
+        "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+        "aggregator": {
+          "evidence": [
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [],
+              "call": "aggregator()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000e3dd634ffbf7ea89bbdcf09ccc463302fd5f903"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x0e3dd634ffbf7ea89bbdcf09ccc463302fd5f903"
+        },
+        "decimals": {
+          "evidence": [
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 8
+        },
+        "description": {
+          "evidence": [
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [],
+              "call": "description()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009584155202f205553440000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "XAU / USD"
+        },
+        "deviation_bps": {
+          "evidence": [],
+          "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+          "status": "unknown",
+          "value": null
+        },
+        "heartbeat_seconds": {
+          "evidence": [],
+          "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+          "status": "unknown",
+          "value": null
+        },
+        "kind": "chainlink_proxy",
+        "latest_round": {
+          "evidence": [
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b840000000000000000000000000000000000000000000000000000006e76db83200000000000000000000000000000000000000000000000000000000069d95cc50000000000000000000000000000000000000000000000000000000069d95cd70000000000000000000000000000000000000000000000050000000000001b84"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "answer": "474440500000",
+            "answered_in_round": "92233720368547765124",
+            "round_id": "92233720368547765124",
+            "started_at": 1775852741,
+            "updated_at": 1775852759
+          }
+        },
+        "pool": {
+          "evidence": [],
+          "reason": "description() does not name a Pendle oracle: no pool looked for",
+          "status": "unknown",
+          "value": null
+        },
+        "role": "base_feed_1",
+        "update_gaps": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "differences of updatedAt between consecutive rounds, newest first",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b840000000000000000000000000000000000000000000000000000006e76db83200000000000000000000000000000000000000000000000000000000069d95cc50000000000000000000000000000000000000000000000000000000069d95cd70000000000000000000000000000000000000000000000050000000000001b84"
+            },
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [
+                "92233720368547765123"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b830000000000000000000000000000000000000000000000000000006eded678400000000000000000000000000000000000000000000000000000000069d919010000000000000000000000000000000000000000000000000000000069d9190f0000000000000000000000000000000000000000000000050000000000001b83"
+            },
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [
+                "92233720368547765122"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b820000000000000000000000000000000000000000000000000000006f3b1372200000000000000000000000000000000000000000000000000000000069d90dcf0000000000000000000000000000000000000000000000000000000069d90de70000000000000000000000000000000000000000000000050000000000001b82"
+            },
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [
+                "92233720368547765121"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b810000000000000000000000000000000000000000000000000000006f9427b4c00000000000000000000000000000000000000000000000000000000069d9084d0000000000000000000000000000000000000000000000000000000069d9085f0000000000000000000000000000000000000000000000050000000000001b81"
+            },
+            {
+              "address": "0x214ed9da11d2fbe465a6fc601a91e62ebec1a0d6",
+              "args": [
+                "92233720368547765120"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000050000000000001b800000000000000000000000000000000000000000000000000000006f309c00a00000000000000000000000000000000000000000000000000000000069d8ed830000000000000000000000000000000000000000000000000000000069d8ed9b0000000000000000000000000000000000000000000000050000000000001b80"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "gaps_seconds": [
+              17352,
+              2856,
+              1416,
+              6852
+            ],
+            "max_seconds": 17352
+          }
+        }
+      }
+    ],
+    "fixed_price": {
+      "evidence": [
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "SCALE_FACTOR()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000204fce5e3e25026110000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "BASE_FEED_1()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000214ed9da11d2fbe465a6fc601a91e62ebec1a0d6"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "BASE_FEED_2()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "QUOTE_FEED_1()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "QUOTE_FEED_2()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "BASE_VAULT()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "BASE_VAULT_CONVERSION_SAMPLE()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "QUOTE_VAULT()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "QUOTE_VAULT_CONVERSION_SAMPLE()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": false
+    },
+    "kind": "morpho_chainlink_v2",
+    "price": {
+      "evidence": [
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "price()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000df14b2a708fbf440b5b40a75200000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "4744405000000000000000000000000000000000"
+    },
+    "scale_factor": {
+      "evidence": [
+        {
+          "address": "0xc7d1fe3fbe90e8f755250ca3ce4d2ae50873d9dc",
+          "args": [],
+          "call": "SCALE_FACTOR()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000204fce5e3e25026110000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "10000000000000000000000000000"
+    },
+    "vaults": []
+  },
+  "protocol": "morpho_blue",
+  "schema_version": "1.10.0",
+  "state": {
+    "available_liquidity": {
+      "evidence": [
+        {
+          "address": null,
+          "args": [],
+          "call": "totalSupplyAssets - totalBorrowAssets",
+          "error": null,
+          "kind": "derived",
+          "raw": null
+        },
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "613298802209"
+    },
+    "fee": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0"
+    },
+    "last_update": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": 1775864027
+    },
+    "total_borrow_assets": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "4386631640558"
+    },
+    "total_borrow_shares": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "4149742500271928210"
+    },
+    "total_supply_assets": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "4999930442767"
+    },
+    "total_supply_shares": {
+      "evidence": [
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "4763484719345181584"
+    },
+    "utilization_wad": {
+      "evidence": [
+        {
+          "address": null,
+          "args": [],
+          "call": "totalBorrowAssets * 1e18 / totalSupplyAssets",
+          "error": null,
+          "kind": "derived",
+          "raw": null
+        },
+        {
+          "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+          "args": [
+            "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877"
+          ],
+          "call": "market(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000048c2313f40f000000000000000000000000000000000000000000000000421b4c1d3d922390000000000000000000000000000000000000000000000000000003fd579ee5ee0000000000000000000000000000000000000000000000003996d8d1560cb3920000000000000000000000000000000000000000000000000000000069d988db0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "877338533159754174"
+    }
+  }
+}

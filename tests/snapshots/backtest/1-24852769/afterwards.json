@@ -1,0 +1,263 @@
+{
+  "chain_id": 1,
+  "from_block": 24852770,
+  "to_block": 25500769,
+  "to_block_time": "2026-07-10T07:42:59Z",
+  "markets": {
+    "0xba761af4134efb0855adfba638945f454f0a704af11fc93439e20c7c5ebab942": {
+      "liquidations": 7,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64": {
+      "liquidations": 20,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x3274643db77a064abd3bc851de77556a4ad2e2f502f4f0c80845fa8f909ecf0b": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xe7e9694b754c4d4f7e21faf7223f6fa71abaeb10296a4c43a54a7977149687d2": {
+      "liquidations": 23,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x90ef0c5a0dc7c4de4ad4585002d44e9d411d212d2f6258e94948beecf8b4c0d5": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xc0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xd8a8e6667f58aa9229e8979bd619742b1660ee856c200a93e407dbccb7222323": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x1590cb22d797e226df92ebc6e0153427e207299916e7e4e53461389ad68272fb": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49": {
+      "liquidations": 36,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xc9629945524f3fde56c7e8854a6c3d48e76b9d97236abbe73c750fcc7aeb8501": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x37e7484d642d90f14451f1910ba4b7b8e4c3ccdd0ec28f8b2bdb35479e472ba7": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc": {
+      "liquidations": 39,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xa921ef34e2fc7a27ccc50ae7e4b154e16c9799d3387076c421423ef52ac4df99": {
+      "liquidations": 16,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x29ae8cad946d861464d5e829877245a863a18157c0cde2c3524434dafa34e476": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xe83d72fa5b00dcd46d9e0e860d95aa540d5ec106da5833108a9f826f21f36f52": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xa9f70093360419b4544f17a4553ac5847d896be23f020295bd95c24af4df700e": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x85d59152eeeab7ca024804895b358868d8dd1e134171be400d7792d5604a212c": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x9bc98c2f20ac58287ef2c860eea53a2fdc27c17a7817ff1206c0b7840cc7cd79": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xbbf7ce1b40d32d3e3048f5cf27eeaa6de8cb27b80194690aab191a63381d8c99": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xeb17955ea422baeddbfb0b8d8c9086c5be7a9cfdefb292119a102e981a30062e": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xef2c308b5abecf5c8750a1aa82b47c558005feb7a03f4f8e1ad682d71ac8d0ba": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x5cebfae10f5e88d33df2421923f3d9f32359429fda2f78edacc9b4fdb09b0553": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x5f8a138ba332398a9116910f4d5e5dcd9b207024c5290ce5bc87bc2dbd8e4a86": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x45671fb8d5dea1c4fbca0b8548ad742f6643300eeb8dbd34ad64a658b2b05bca": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xe07d416323a1afbfe0bf2fe27ffb549ff565cf5c86d21b79fc60664038e597c9": {
+      "liquidations": 2,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x8924445a76b678c536df977ed9222fb0b23ee5311497dd0223fe6270bb20b4e6": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xa4774e3e693fff2ebd1dcbbd69b1b0a5b9bb0ccc753bfda5dd07bdac97c4818a": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xff527fe9c6516f9d82a3d51422ccb031d123266e6e26d4c22c942a948c180a75": {
+      "liquidations": 4,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xd98cd88ae5b336086b39fb1d62ba6171282e946105b010143f0e89f8fe7cff36": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb8fef900b383db2dbbf4458c7f46acf5b140f26d603a6d1829963f241b82510e": {
+      "liquidations": 3,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xf4e9fb49e95a34320aea8b5e0ef515391a72368c39bdcf8ad8910645fd6eab97": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb7843fe78e7e7fd3106a1b939645367967d1f986c2e45edb8932ad1896450877": {
+      "liquidations": 8,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xae60b71b407e0517ead445b7113a7ffa07ea4a9379d526ade541a3e9ec777cb4": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x4565ac05d38b19374ccbb04c17cca60ca9353cd41824f0803d0fc7704f60eaed": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x77e624dd9dd980810c2b804249e88f3598d9c7ec91f16aa5fbf6e3fdf6087f82": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xbf02d6c6852fa0b8247d5514d0c91e6c1fbde9a168ac3fd2033028b5ee5ce6d0": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb7a75cabc2e8eadd0bc661340a9e359d9828bed6d5cbbcd64188bca8c01e399e": {
+      "liquidations": 3,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x5d41b8d23ccf6d9e9f7e2b1b357d92bba6ef0367d6ef8ceda965f73e52108461": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xa0c6499787a7d046f91f2687558c021e2baae5a378885280a448183a926ef5f7": {
+      "liquidations": 3,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb374528d44b6ab6e0cecc87e0481f45d892f38baec90c1d318851969ec14ea5f": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x2f4ea313fb7df23a82c19d95e8b90acc8179bd053e0d9ef745cdf28d6a49499c": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x12cacbbd1c88513cce13d54927f5f1301335779353817bc5e791e71d200f2199": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xce68c7aa336675e42bbc8eaa8b5ecc7ebd816bf8625b5316330c6ac2dabc4cf2": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x51c6fa2e3ab990af15e95a8c91e93482d7a87068c60133e1c7e8000f91ec7618": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x24852d8d7464402ddcd717415e009d42bf7427d6a8893487f83c75ee0f4a0ea6": {
+      "liquidations": 1,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xb62aac664f81d19f21a158aa0373967ef60fd1ac8de4a9091bd225c007973ca6": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    },
+    "0x702b7ec7628de2622e51e1bb34a7e6ad9e95f3a25a2ed361e4ce621f23f5e642": {
+      "liquidations": 0,
+      "bad_debt_events": 0,
+      "bad_debt_assets": "0"
+    }
+  }
+}

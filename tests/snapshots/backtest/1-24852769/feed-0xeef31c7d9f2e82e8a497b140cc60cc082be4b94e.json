@@ -1,0 +1,62 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "chain_id": 1,
+  "complete": false,
+  "description": {
+    "evidence": [
+      {
+        "address": "0xeef31c7d9f2e82e8a497b140cc60cc082be4b94e",
+        "args": [],
+        "call": "description()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001f52656453746f6e65205072696365204665656420666f7220555344435f563200"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "RedStone Price Feed for USDC_V2"
+  },
+  "feed": "0xeef31c7d9f2e82e8a497b140cc60cc082be4b94e",
+  "kind": "feed_history",
+  "latest_round": {
+    "evidence": [
+      {
+        "address": "0xeef31c7d9f2e82e8a497b140cc60cc082be4b94e",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000005f5dadc0000000000000000000000000000000000000000000000000000000069d90bef0000000000000000000000000000000000000000000000000000000069d90bef0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": {
+      "answer": "99998428",
+      "answered_in_round": "1",
+      "round_id": "1",
+      "started_at": 1775832047,
+      "updated_at": 1775832047
+    }
+  },
+  "missing_rounds": 0,
+  "rounds": {
+    "evidence": [
+      {
+        "address": "0xeef31c7d9f2e82e8a497b140cc60cc082be4b94e",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000005f5dadc0000000000000000000000000000000000000000000000000000000069d90bef0000000000000000000000000000000000000000000000000000000069d90bef0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    ],
+    "reason": "the latest round is the feed's first: there is no earlier round to read",
+    "status": "unknown",
+    "value": null
+  },
+  "schema_version": "1.10.0",
+  "window_seconds": 1209600
+}

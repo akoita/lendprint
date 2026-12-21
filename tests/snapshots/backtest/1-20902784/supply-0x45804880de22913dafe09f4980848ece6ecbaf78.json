@@ -1,0 +1,65 @@
+{
+  "block": 20902784,
+  "block_timestamp": 1728172799,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 18
+  },
+  "from_block": 20895592,
+  "from_timestamp": 1728086231,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045041584700000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "PAXG"
+  },
+  "token": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000028a53fab8a9cf3b80000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "191942960000000000000000"
+  }
+}

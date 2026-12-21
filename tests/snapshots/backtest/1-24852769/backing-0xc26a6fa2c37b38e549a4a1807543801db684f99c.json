@@ -1,0 +1,92 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "cycle": null,
+  "kind": "token_backing",
+  "layers": [
+    {
+      "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+      "bridges": [],
+      "decimals": 18,
+      "evidence": [
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "decimals()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000012"
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "totalSupply()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000005fc4cafc88712c8b70db92"
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "SY()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "yieldToken()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "asset()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "stETH()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "eETH()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        },
+        {
+          "address": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+          "args": [],
+          "call": "underlying()",
+          "error": "reverted: eth_call: execution reverted",
+          "kind": "eth_call",
+          "raw": null
+        }
+      ],
+      "expiry": null,
+      "kind": "end",
+      "morpho_markets": null,
+      "rate": null,
+      "rate_call": null,
+      "symbol": "AA_FalconXUSDC",
+      "total_assets": null,
+      "total_supply": "115777281133253841910815634",
+      "underlying": null,
+      "via": null
+    }
+  ],
+  "schema_version": "1.10.0",
+  "token": "0xc26a6fa2c37b38e549a4a1807543801db684f99c",
+  "truncated": false
+}

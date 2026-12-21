@@ -1,0 +1,285 @@
+{
+  "block": 24852769,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+        "controlled_by": {
+          "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+          "controlled_by": null,
+          "delay_seconds": null,
+          "evidence": [
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            },
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "getThreshold()",
+              "error": "empty result: no such function, or not a contract",
+              "kind": "eth_call",
+              "raw": "0x"
+            },
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "getOwners()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973"
+            },
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "getMinDelay()",
+              "error": "empty result: no such function, or not a contract",
+              "kind": "eth_call",
+              "raw": "0x"
+            },
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "delay()",
+              "error": "empty result: no such function, or not a contract",
+              "kind": "eth_call",
+              "raw": "0x"
+            },
+            {
+              "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+              "args": [],
+              "call": "owner()",
+              "error": "empty result: no such function, or not a contract",
+              "kind": "eth_call",
+              "raw": "0x"
+            }
+          ],
+          "kind": "contract",
+          "modules": null,
+          "modules_complete": null,
+          "note": "not a Safe or a timelock, and owner() did not answer",
+          "owners": null,
+          "threshold": null,
+          "version": null
+        },
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "delay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x856fcc085290ac1e40392442211e6a333afb873e",
+            "args": [],
+            "call": "owner()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000856fcc085290ac1e40392442211e6a333afb873e"
+        }
+      ],
+      "on": null,
+      "power": "upgrade",
+      "role": "proxy_admin"
+    },
+    {
+      "account": {
+        "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "getOwners()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ee5207d3c88562fc814496af0845b34cfd4afc8c00000000000000000000000061d5a4d5bd270e59e9320243e574288e2a199fed00000000000000000000000025bb61643e4881147e6aabb65e6dd45cf29041550000000000000000000000004096a34e582664f969753b34da6e72d55b3c85c10000000000000000000000004d915dd2c56814bd3db51a1da35b302bcc9c8973"
+          },
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "delay()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          },
+          {
+            "address": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+            "args": [],
+            "call": "owner()",
+            "error": "empty result: no such function, or not a contract",
+            "kind": "eth_call",
+            "raw": "0x"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": "not a Safe or a timelock, and owner() did not answer",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000856fcc085290ac1e40392442211e6a333afb873e"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x856fcc085290ac1e40392442211e6a333afb873e"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000004c0d2c74a8d26f1e4f5653021c521f5471f9e566"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x4c0d2c74a8d26f1e4f5653021c521f5471f9e566"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045841557400000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "XAUt"
+  },
+  "token": "0x68749665ff8d2d112fa859aa293f07a622782f38"
+}

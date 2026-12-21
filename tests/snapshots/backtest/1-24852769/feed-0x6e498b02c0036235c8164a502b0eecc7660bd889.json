@@ -1,0 +1,72 @@
+{
+  "block": 24852769,
+  "block_timestamp": 1775865599,
+  "chain_id": 1,
+  "complete": false,
+  "description": {
+    "evidence": [
+      {
+        "address": "0x6e498b02c0036235c8164a502b0eecc7660bd889",
+        "args": [],
+        "call": "description()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000314120706f7274206f66206120636861696e6c696e6b2061676772656761746f7220706f77657265642062792053746f726b000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "A port of a chainlink aggregator powered by Stork"
+  },
+  "feed": "0x6e498b02c0036235c8164a502b0eecc7660bd889",
+  "kind": "feed_history",
+  "latest_round": {
+    "evidence": [
+      {
+        "address": "0x6e498b02c0036235c8164a502b0eecc7660bd889",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000018a4edbb7aa4055c0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055c"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": {
+      "answer": "1000000000000000000",
+      "answered_in_round": "1775805542563054940",
+      "round_id": "1775805542563054940",
+      "started_at": 1775805542563054940,
+      "updated_at": 1775805542563054940
+    }
+  },
+  "missing_rounds": 0,
+  "rounds": {
+    "evidence": [
+      {
+        "address": "0x6e498b02c0036235c8164a502b0eecc7660bd889",
+        "args": [],
+        "call": "latestRoundData()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000018a4edbb7aa4055c0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055c"
+      },
+      {
+        "address": "0x6e498b02c0036235c8164a502b0eecc7660bd889",
+        "args": [
+          "1775805542563054939"
+        ],
+        "call": "getRoundData(uint80)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000018a4edbb7aa4055b0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055c00000000000000000000000000000000000000000000000018a4edbb7aa4055b"
+      }
+    ],
+    "reason": "the round before the latest is not readable, or does not carry an earlier timestamp: getRoundData serves no history here",
+    "status": "unknown",
+    "value": null
+  },
+  "schema_version": "1.10.0",
+  "window_seconds": 1209600
+}

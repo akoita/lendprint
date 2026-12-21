@@ -1,0 +1,193 @@
+{
+  "block": 24659163,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+        "controlled_by": {
+          "address": "0x290d9544669c9c7a64f6899a0a3b28d563f6ebee",
+          "controlled_by": null,
+          "delay_seconds": 259200,
+          "evidence": [
+            {
+              "address": "0x290d9544669c9c7a64f6899a0a3b28d563f6ebee",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            },
+            {
+              "address": "0x290d9544669c9c7a64f6899a0a3b28d563f6ebee",
+              "args": [],
+              "call": "getThreshold()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x290d9544669c9c7a64f6899a0a3b28d563f6ebee",
+              "args": [],
+              "call": "getOwners()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x290d9544669c9c7a64f6899a0a3b28d563f6ebee",
+              "args": [],
+              "call": "getMinDelay()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000003f480"
+            }
+          ],
+          "kind": "timelock",
+          "modules": null,
+          "modules_complete": null,
+          "note": "who may propose and execute on the timelock is not read",
+          "owners": null,
+          "threshold": null,
+          "version": null
+        },
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "delay()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+            "args": [],
+            "call": "owner()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000290d9544669c9c7a64f6899a0a3b28d563f6ebee"
+          }
+        ],
+        "kind": "contract",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000d89784610eefd4d11444788f7a85aadfd57af7e5"
+        }
+      ],
+      "on": null,
+      "power": "upgrade",
+      "role": "proxy_admin"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "owner()",
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x000000000000000000000000d89784610eefd4d11444788f7a85aadfd57af7e5"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0xd89784610eefd4d11444788f7a85aadfd57af7e5"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000006ed5485d079d7f0cfa8e395499b3c01a6c359cc0"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x6ed5485d079d7f0cfa8e395499b3c01a6c359cc0"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000067773745553520000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "wstUSR"
+  },
+  "token": "0x1202f5c7b4b9e47a1a484e8b270be34dbbc75055"
+}
