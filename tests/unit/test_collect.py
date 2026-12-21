@@ -1,6 +1,8 @@
 """One command reads a whole market: the same documents as the published report, or nothing."""
 
 import json
+import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -8,7 +10,7 @@ import pytest
 from riskdesk.adapters.chainlink import RpcError
 from riskdesk.adapters.jsonrpc import ReplayRpc
 from riskdesk.app import cli
-from riskdesk.app.collect import collect
+from riskdesk.app.collect import collect, published_markets, refresh
 
 pytestmark = pytest.mark.unit
 
@@ -93,3 +95,51 @@ def test_without_an_rpc_url_the_command_stops(
 
     assert cli.main(_args(tmp_path, "--out", str(tmp_path / "docs"))) == 2
     assert "RISKDESK_RPC_URL_1" in capsys.readouterr().err
+
+
+def _stored(tmp_path: Path) -> Path:
+    """A reports directory holding one older approved report of the market."""
+    reports = tmp_path / "reports"
+    (reports / "1" / MARKET).mkdir(parents=True)
+    shutil.copy(PUBLISHED, reports / "1" / MARKET / "26000000.json")
+    return reports
+
+
+def test_refresh_writes_a_draft_beside_the_stored_report_and_never_replaces_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    reports = _stored(tmp_path)
+    assert published_markets(reports) == [(1, MARKET)]
+    argv = ["refresh", str(reports), "--documents", str(tmp_path / "docs"), "--block", str(BLOCK)]
+
+    assert _run(monkeypatch, ReplayRpc(_entries()), argv) == 0
+
+    draft = reports / "1" / MARKET / f"{BLOCK}.json"
+    written = json.loads(draft.read_text())
+    assert written["status"] == "draft"
+    assert written["documents"] == json.loads(PUBLISHED.read_text())["documents"]
+    assert "1 drafts written, 0 already stored, 0 markets not read" in capsys.readouterr().err
+
+    draft.write_text(PUBLISHED.read_text())  # the approved report of that block
+    assert _run(monkeypatch, ReplayRpc(_entries()), argv) == 0
+    assert json.loads(draft.read_text())["status"] == "approved"
+    assert "0 drafts written, 1 already stored" in capsys.readouterr().err
+
+
+def test_refresh_names_a_market_it_could_not_read_and_writes_no_draft_for_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    reports = _stored(tmp_path)
+    done = refresh(
+        lambda chain: ReplayRpc(_entries()[:-1]),
+        reports,
+        tmp_path / "docs",
+        datetime(2026, 12, 28, tzinfo=UTC),
+        BLOCK,
+    )
+    assert list(done.failures) == [f"1/{MARKET}"] and not done.drafts
+
+    argv = ["refresh", str(reports), "--documents", str(tmp_path / "docs"), "--block", str(BLOCK)]
+    assert _run(monkeypatch, ReplayRpc(_entries()[:-1]), argv) == 3
+    assert [p.name for p in (reports / "1" / MARKET).iterdir()] == ["26000000.json"]
+    assert f"FAILED  1/{MARKET}" in capsys.readouterr().err

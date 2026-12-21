@@ -132,6 +132,13 @@ with `riskdesk verify`.
   developer's rights. `AGENTS.md` tells them what needs the owner's approval; nothing in
   this repository enforces it.
 
+### Workflow secrets
+
+| Secret | Used by | What it can do |
+|---|---|---|
+| `GITHUB_TOKEN` | every workflow | What each job's `permissions` grant. `refresh.yml` may push a branch, open a pull request and start CI on it |
+| `RISKDESK_ARCHIVE_RPC_URL_1` | `refresh.yml` | Read Ethereum state through an archive node. It holds no funds and signs nothing. A leak costs the node's request quota until the key is rotated |
+
 ## When you change something
 
 | You are | Do this |

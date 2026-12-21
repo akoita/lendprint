@@ -251,7 +251,8 @@ nothing. `report` does the second half alone, offline: it runs every check on th
 documents in one directory and writes a draft with the documents inside it. `approve` records the reviewer and a hash of the
 content. `site` publishes only approved, unchanged reports and names the files it leaves
 out. `report` and `approve` exit 3 on unreadable input; `site` exits 3 when a file under
-the reports directory is not a report. See
+the reports directory is not a report. `riskdesk refresh reports --documents DIR` reads
+every stored market again and writes a draft for each. See
 [published reports](../../docs/features/risk-monitoring/published-reports.md).
 
 ### Watch a market for changes

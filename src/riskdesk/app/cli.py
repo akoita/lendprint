@@ -34,7 +34,7 @@ from riskdesk.analyst.eval import load_cases, misses, run_eval
 from riskdesk.analyst.port import ModelError, ModelProvider
 from riskdesk.analyst.recorded import RecordingProvider, ReplayProvider
 from riskdesk.analyst.runtime import Runtime, ToolRefused, TripwireHit
-from riskdesk.app.collect import collect
+from riskdesk.app.collect import collect, refresh
 from riskdesk.app.services import check_feed, morpho_at, open_chain
 from riskdesk.app.settings import Settings
 from riskdesk.backtest import dumps as dump_scoreboard
@@ -793,6 +793,38 @@ def collect_market(rpc: Rpc, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_refresh(args: argparse.Namespace, settings: Settings) -> int:
+    """Read every stored market again; write a draft report for each beside the others."""
+    clients: dict[int, Rpc] = {}
+
+    def rpc_for(chain_id: int) -> Rpc:
+        if chain_id not in clients:
+            args.chain_id = chain_id
+            rpc = _chain_rpc(args, settings)
+            if rpc is None:
+                raise LookupError(f"no RPC URL for chain {chain_id}")
+            clients[chain_id] = rpc
+        return clients[chain_id]
+
+    done = refresh(
+        rpc_for, Path(args.reports), Path(args.documents), _instant(args.generated_at), args.block
+    )
+    for path in done.present:
+        print(f"kept    {path} (a report of this block is already stored)", file=sys.stderr)
+    for path in done.drafts:
+        print(f"draft   {path}", file=sys.stderr)
+    for market, reason in done.failures.items():
+        print(f"FAILED  {market}: {reason}", file=sys.stderr)
+    print(
+        f"{len(done.drafts)} drafts written, {len(done.present)} already stored, "
+        f"{len(done.failures)} markets not read, {done.requests} RPC requests",
+        file=sys.stderr,
+    )
+    if done.failures:
+        return 1 if done.drafts or done.present else 3
+    return 0
+
+
 def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
     """Record a person's approval of each report as it stands, in the file itself."""
     for path in args.reports:
@@ -1268,6 +1300,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gather.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
     gather.set_defaults(func=cmd_collect)
+
+    again = sub.add_parser(
+        "refresh",
+        help="read every stored market again and write a draft report for each",
+        description="For each market under the reports directory: read every document at "
+        "one block per chain and write reports/<chain>/<market>/<block>.json as a draft. "
+        "A market whose read fails gets no draft. A stored report is never replaced.",
+        epilog="exit status: 0 every market read, 1 some markets not read, 3 none read",
+    )
+    again.add_argument("reports", nargs="?", default="reports", help="the reports directory")
+    again.add_argument("--documents", required=True, help="directory for the documents read")
+    again.add_argument("--rpc", help="JSON-RPC URL (default: RISKDESK_RPC_URL_<chain id>)")
+    again.add_argument("--block", type=int, help="block to read at (default: latest)")
+    again.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
+    again.set_defaults(func=cmd_refresh)
 
     approve = sub.add_parser(
         "approve",

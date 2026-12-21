@@ -27,7 +27,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 #: Secrets a workflow may name. Adding one is a reviewed change to this file.
-ALLOWED_SECRETS = frozenset({"GITHUB_TOKEN"})
+ALLOWED_SECRETS = frozenset({"GITHUB_TOKEN", "RISKDESK_ARCHIVE_RPC_URL_1"})
 KEY_SHAPED = re.compile(
     r"PRIVATE_?KEY|MNEMONIC|SEED_?PHRASE|SIGNER|SIGNING|DEPLOYER|KEYSTORE|WALLET", re.IGNORECASE
 )
