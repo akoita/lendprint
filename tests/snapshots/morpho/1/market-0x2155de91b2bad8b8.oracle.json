@@ -1,0 +1,85 @@
+{
+  "block": 26668863,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "composite",
+  "findings": [
+    {
+      "evidence": [
+        "/oracle/vaults/0/convert_to_assets"
+      ],
+      "explanation": "base_vault 0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19 reports what the issuer says USPC is worth (ERC-4626 convertToAssets), not what it trades for. If USPC trades below that value, the market does not see it.",
+      "rule": "oracle.exchange_rate",
+      "severity": "medium",
+      "subject": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+      "values": {
+        "asset": "USPC",
+        "leg": "base_vault 0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+        "source": "ERC-4626 convertToAssets"
+      }
+    },
+    {
+      "evidence": [
+        "/oracle/feeds/0/description"
+      ],
+      "explanation": "base_feed_1 0x02ae69c812dd749c32afb4f1723f6833eef3d7a3 reports what the issuer says USPC is worth (USPC NAV), not what it trades for. If USPC trades below that value, the market does not see it.",
+      "rule": "oracle.exchange_rate",
+      "severity": "medium",
+      "subject": "0x02ae69c812dd749c32afb4f1723f6833eef3d7a3",
+      "values": {
+        "asset": "USPC",
+        "leg": "base_feed_1 0x02ae69c812dd749c32afb4f1723f6833eef3d7a3",
+        "source": "USPC NAV"
+      }
+    }
+  ],
+  "legs": [
+    {
+      "category": "exchange_rate",
+      "pair": null,
+      "reason": "ERC-4626 convertToAssets: the vault's own share price",
+      "role": "base_vault",
+      "source": "/oracle/vaults/0"
+    },
+    {
+      "category": "exchange_rate",
+      "pair": null,
+      "reason": "description names an exchange rate or NAV: 'USPC NAV'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "USDC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'USDC / USD'",
+      "role": "quote_feed_1",
+      "source": "/oracle/feeds/1"
+    }
+  ],
+  "market_id": "0x2155de91b2bad8b8173657cfd6caea9015c8b78feec16acd97982b9ecc4cb153",
+  "oracle": "0xbd748da9b61841387aca7e00879edbd5012a4539",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/oracle/vaults/0/asset_symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.implicit_peg"
+    },
+    {
+      "evidence": [
+        "/oracle/vaults/0/asset_symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.inverted_feed"
+    }
+  ]
+}

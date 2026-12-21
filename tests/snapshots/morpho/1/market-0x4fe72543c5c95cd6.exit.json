@@ -1,0 +1,58 @@
+{
+  "available_liquidity": "1861487120336",
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [],
+  "liquidation_incentive_bps": 438,
+  "market_id": "0x4fe72543c5c95cd6b5f3cb516cd235ba882e2e705fe3424db6f99dfe5811d0d3",
+  "positions": [],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "17615321",
+      "amount_out": "8157363681",
+      "debt_repaid": "7820444359",
+      "oracle_value": "8163303089",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x56534741cd8b152df6d48adf7ac51f75169a83b2"
+      ],
+      "repays": true,
+      "shortfall_bps": 7,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "176153212",
+      "amount_out": "81243444664",
+      "debt_repaid": "78204443597",
+      "oracle_value": "81633030895",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x9db9e0e53058c89e5b94e29621a205198648425b"
+      ],
+      "repays": true,
+      "shortfall_bps": 47,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "1761532122",
+      "amount_out": "793216548751",
+      "debt_repaid": "782044435982",
+      "oracle_value": "816330308959",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x9db9e0e53058c89e5b94e29621a205198648425b"
+      ],
+      "repays": true,
+      "shortfall_bps": 283,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "8163265656515",
+  "total_supply_assets": "10024752776851",
+  "unevaluated": [],
+  "utilization_bps": 8143,
+  "vaults_supplied": 3
+}

@@ -1,0 +1,48 @@
+{
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "market_price",
+  "findings": [
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/oracle/feeds/0/description"
+      ],
+      "explanation": "The price chain treats one kBTC as worth exactly one BTC: no feed converts between them. If the two trade apart, the market does not see it.",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "kBTC = BTC",
+      "values": {
+        "from_asset": "kBTC",
+        "to_asset": "BTC"
+      }
+    }
+  ],
+  "legs": [
+    {
+      "category": "market_price",
+      "pair": [
+        "BTC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'BTC / USD'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "RLUSD",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'RLUSD / USD'",
+      "role": "quote_feed_1",
+      "source": "/oracle/feeds/1"
+    }
+  ],
+  "market_id": "0x15bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32",
+  "oracle": "0xbcc3d9834b84b32cf540dbe948ded4b47bec5ddb",
+  "unevaluated": []
+}

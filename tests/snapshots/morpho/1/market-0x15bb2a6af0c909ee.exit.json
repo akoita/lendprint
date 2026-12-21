@@ -1,0 +1,102 @@
+{
+  "available_liquidity": "3605449711523716744876433",
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [
+    {
+      "evidence": [
+        "/state/total_supply_assets",
+        "/state/total_borrow_assets",
+        "/vault/0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf"
+      ],
+      "explanation": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf (Sentora RLUSD Main) supplies 36,719,788 RLUSD, 100.00% of this market's supply (vault read at block 26669477). The limit is 50.00%. 3,605,449 RLUSD can be withdrawn now, 9.81% of that position: the vault cannot leave at once, and the market depends on it staying.",
+      "rule": "exit.vault_concentration",
+      "severity": "medium",
+      "subject": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf",
+      "values": {
+        "available": "3,605,449 RLUSD",
+        "limit": "50.00%",
+        "name": "Sentora RLUSD Main",
+        "position": "36,719,788 RLUSD",
+        "share": "100.00%",
+        "vault": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf",
+        "vault_block": "26669477",
+        "withdrawable": "9.81%"
+      }
+    }
+  ],
+  "liquidation_incentive_bps": 438,
+  "market_id": "0x15bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32",
+  "positions": [
+    {
+      "block": 26669477,
+      "kind": "morpho_vault_v2",
+      "name": "Sentora RLUSD Main",
+      "share_bps": 10000,
+      "supply_assets": "36719788175886478552355425",
+      "vault": "0x6dc58a0fdfc8d694e571dc59b9a52eeea780e6bf"
+    }
+  ],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "71507871",
+      "amount_out": null,
+      "debt_repaid": "31722387613989234685245",
+      "oracle_value": "33113139471805046623842",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "715078713",
+      "amount_out": null,
+      "debt_repaid": "317223876139892346852454",
+      "oracle_value": "331131394718050466238424",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "7150787131",
+      "amount_out": null,
+      "debt_repaid": "3172238761398923468524548",
+      "oracle_value": "3311313947180504662384243",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "33113139471805046623842431",
+  "total_supply_assets": "36718589183328763368718864",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_debt"
+    },
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_borrow_limit"
+    },
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.thin_sale_liquidity"
+    }
+  ],
+  "utilization_bps": 9018,
+  "vaults_supplied": 3
+}

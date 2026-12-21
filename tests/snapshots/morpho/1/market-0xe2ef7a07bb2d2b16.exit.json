@@ -1,0 +1,18 @@
+{
+  "available_liquidity": "7506407923879987544194",
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [],
+  "liquidation_incentive_bps": null,
+  "market_id": "0xe2ef7a07bb2d2b16f5c6a47aa41afe13f44951376cc53ff2c51f31ddf84f6974",
+  "positions": [],
+  "quote_block": null,
+  "sales": [],
+  "total_borrow_assets": "0",
+  "total_supply_assets": "7506407923879987544194",
+  "unevaluated": [],
+  "utilization_bps": 0,
+  "vaults_supplied": 3
+}

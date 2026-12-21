@@ -1,0 +1,33 @@
+{
+  "block": 72732769,
+  "chain_id": 8453,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "market_price",
+  "findings": [],
+  "legs": [
+    {
+      "category": "market_price",
+      "pair": [
+        "ETH",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'ETH / USD'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "USDC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'USDC / USD'",
+      "role": "quote_feed_1",
+      "source": "/oracle/feeds/1"
+    }
+  ],
+  "market_id": "0x8793cf302b8ffd655ab97bd1c695dbd967807e8367a65cb2f4edaf1380ba1bda",
+  "oracle": "0xfea2d58cefcb9fcb597723c6bae66ffe4193afe4",
+  "unevaluated": []
+}

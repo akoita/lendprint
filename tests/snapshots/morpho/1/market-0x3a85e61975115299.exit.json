@@ -1,0 +1,66 @@
+{
+  "available_liquidity": "7532986470910",
+  "block": 26668862,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [],
+  "liquidation_incentive_bps": 438,
+  "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+  "positions": [
+    {
+      "block": 26668867,
+      "kind": "metamorpho",
+      "name": "Steakhouse USDC",
+      "share_bps": 1123,
+      "supply_assets": "8934184856654",
+      "vault": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+    }
+  ],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "155474094",
+      "amount_out": "71865794919",
+      "debt_repaid": "68972885345",
+      "oracle_value": "71996748795",
+      "pools": [
+        "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+      ],
+      "repays": true,
+      "shortfall_bps": 18,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "1554740948",
+      "amount_out": "713082043803",
+      "debt_repaid": "689728853458",
+      "oracle_value": "719967487953",
+      "pools": [
+        "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+        "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8"
+      ],
+      "repays": true,
+      "shortfall_bps": 95,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "15547409481",
+      "amount_out": "5314260310266",
+      "debt_repaid": "6897288534591",
+      "oracle_value": "7199674879532",
+      "pools": [
+        "0x4585fe77225b41b697c938b018e2ac67ac5a20c0",
+        "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8"
+      ],
+      "repays": false,
+      "shortfall_bps": 2618,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "71995591534620",
+  "total_supply_assets": "79528578005530",
+  "unevaluated": [],
+  "utilization_bps": 9052,
+  "vaults_supplied": 3
+}

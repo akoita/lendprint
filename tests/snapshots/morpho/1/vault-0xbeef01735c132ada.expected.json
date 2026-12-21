@@ -1,0 +1,1607 @@
+{
+  "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+  "allocations": [
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1000000000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000de0b6b3a764000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000637ec7025900000000000000000000000000000000000000000000000005ee2d382392884000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b27496b0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1000000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000149ecf5eeca05c98300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000dd3741b4adfa00000000000000000000000000000000000000000000000bf1e866d8a2933fdb0000000000000000000000000000000000000000000000000000c84a8c10eb2600000000000000000000000000000000000000000000000aab69780d63b688a5000000000000000000000000000000000000000000000000000000006b27496b0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "26242652050257"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000149ecf5eeca05c98300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "23773646938922404227"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "200000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000006b53e70edcf77f6b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000004854b0a43a1a000000000000000000000000000000000000000000000003bb639c87eb522c1b0000000000000000000000000000000000000000000000000000417ac7a8a81c0000000000000000000000000000000000000000000000034f6b231f3c487a83000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "8934184856654"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000006b53e70edcf77f6b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "7733779036148039531"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "200000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000001816ffabefa5b42b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000281c9e4bcf820000000000000000000000000000000000000000000000025403ec623e0b6c7700000000000000000000000000000000000000000000000000002448d5ec45ad0000000000000000000000000000000000000000000000021944fdbd3ce4b3a9000000000000000000000000000000000000000000000000000000006b27462f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1782577167756"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000001816ffabefa5b42b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1735855820323009579"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "200000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000113602e74700087300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000018c60b137e2e0000000000000000000000000000000000000000000000014717b6425875712000000000000000000000000000000000000000000000000000001667fc8b9ca200000000000000000000000000000000000000000000000121c98d1aec74e25a000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1433256616387"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000113602e74700087300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1240181939739035763"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000016bcc41e900000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "25000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000016bcc41e900000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000016bcc41e900000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000a472d50d5a33e09900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000000bb88a960460000000000000000000000000000000000000000000000000af4b382284adee8c00000000000000000000000000000000000000000000000000000a95a19aa9e80000000000000000000000000000000000000000000000009de1f2bdeec346f0000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "12089906526433"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000a472d50d5a33e09900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "11849767822889836697"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "200000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000ea6233ef923106b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000097fcb56804b0000000000000000000000000000000000000000000000008b5c49fa35564ce000000000000000000000000000000000000000000000000000000899dc383de70000000000000000000000000000000000000000000000007d7e9c52b919ef80000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1097878384902"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000ea6233ef923106b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1055569916039729259"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1000000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000c53cfcae302536600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000008c461c2de1e0000000000000000000000000000000000000000000000008262ef1a97d2bfe4000000000000000000000000000000000000000000000000000007f0ee4bbb6d00000000000000000000000000000000000000000000000075b17b2b6daf6928000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "911371057828"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000c53cfcae302536600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "888282021821043558"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000005af3107a400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "100000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000005af3107a400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000005af3107a400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000008fcf87525386a7e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000005620c84dc440000000000000000000000000000000000000000000000004f4390de67503298000000000000000000000000000000000000000000000000000004df61a074320000000000000000000000000000000000000000000000004761d9cf80eec55a000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "671150604784"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000008fcf87525386a7e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "647665628453825150"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "200000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000b5e620f4800000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000006745b02a7b7f1e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000003ba7a2885a0000000000000000000000000000000000000000000000000376ddb0b587b07700000000000000000000000000000000000000000000000000000035fef44765000000000000000000000000000000000000000000000000032004a9b41719bf000000000000000000000000000000000000000000000000000000006b27375f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "29835336751"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000006745b02a7b7f1e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "29068545530494750"
+      }
+    },
+    {
+      "cap": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000012309ce5400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "20000000000000"
+      },
+      "enabled": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000012309ce5400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": true
+      },
+      "market_id": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+      "removable_at": {
+        "evidence": [
+          {
+            "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+            ],
+            "call": "config(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000012309ce5400000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 0
+      },
+      "supply_assets": {
+        "evidence": [
+          {
+            "address": null,
+            "args": [],
+            "call": "supplyShares * (totalSupplyAssets + 1) / (totalSupplyShares + 1e6), rounded down, at lastUpdate",
+            "error": null,
+            "kind": "derived",
+            "raw": null
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000254043e5d0000000000000000000000000000000000000000000000000022b6f54632bc54000000000000000000000000000000000000000000000000000000021e57b9a7000000000000000000000000000000000000000000000000001f7d64712fa3a2000000000000000000000000000000000000000000000000000000006b25ecc30000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0"
+      },
+      "supply_shares": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+              "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+            ],
+            "call": "position(bytes32,address)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "0"
+      }
+    }
+  ],
+  "asset": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "asset()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+  },
+  "block": 26668867,
+  "chain_id": 1,
+  "curator": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "curator()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000827e86072b06674a077f592a531dce4590adecdb"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "0x827e86072b06674a077f592a531dce4590adecdb"
+  },
+  "fee": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "fee()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "50000000000000000"
+  },
+  "guardian": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "guardian()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000aa0500198b4425dfc4e272fbe42c8e64e21fc03d"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "0xaa0500198b4425dfc4e272fbe42c8e64e21fc03d"
+  },
+  "kind": "metamorpho",
+  "morpho": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+  "name": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "name()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f537465616b686f75736520555344430000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "Steakhouse USDC"
+  },
+  "owner": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "owner()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000a0e559bc3b0950a7e448f0d4894db195b9cf8dd"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "0x0a0e559bc3b0950a7e448f0d4894db195b9cf8dd"
+  },
+  "schema_version": "1.10.0",
+  "supply_queue": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "supplyQueueLength()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "0"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "1"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "2"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "3"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "4"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "5"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "6"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "7"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "8"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "9"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "10"
+        ],
+        "call": "supplyQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": [
+      "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+      "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+      "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+      "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+      "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+      "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+      "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+      "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+      "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd",
+      "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+    ]
+  },
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009737465616b555344430000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "steakUSDC"
+  },
+  "timelock_seconds": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "timelock()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000093a80"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 604800
+  },
+  "total_assets": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "totalAssets()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x00000000000000000000000000000000000000000000000000003060f34dbc03"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "53192956951555"
+  },
+  "withdraw_queue": {
+    "evidence": [
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [],
+        "call": "withdrawQueueLength()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "0"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "1"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "2"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "3"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "4"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "5"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "6"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "7"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "8"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "9"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1"
+      },
+      {
+        "address": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb",
+        "args": [
+          "10"
+        ],
+        "call": "withdrawQueue(uint256)",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": [
+      "0x54efdee08e272e929034a8f26f7ca34b1ebe364b275391169b28c6d7db24dbc8",
+      "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+      "0x7e585a933ffe8443c371b4f8cfeb4430f5f6a14c2f32a898c26662c67a1cb8b8",
+      "0xb323495f7e4148be5643a4ea4a8221eef163e4bccfdedc2a6f4696baacbc86cc",
+      "0xc498f4bfdda99e60ea8eb04c1e145654a70bc59da76ef9c6ed54a1314d78e5b5",
+      "0x94b823e6bd8ea533b4e33fbc307faea0b307301bc48763acc4d4aa4def7636cd",
+      "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+      "0x85252bb8485c99bba46fe149c7dd2aad83672640f53c630890673cf1848ba16e",
+      "0x09dc9e7eb5d8fc54b2bc41d1135fd4e99057a580f680321faeb90c7a21e631c1",
+      "0x34377fc4f617c51818e92c79df31ff270c6a91bc94ad32e367fdf59b9f4ac5dd"
+    ]
+  }
+}

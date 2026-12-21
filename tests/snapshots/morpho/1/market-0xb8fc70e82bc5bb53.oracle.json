@@ -1,0 +1,61 @@
+{
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "exchange_rate",
+  "findings": [
+    {
+      "evidence": [
+        "/oracle/feeds/0/description"
+      ],
+      "explanation": "base_feed_1 0x905b7dabcd3ce6b792d874e303d336424cdb1421 reports what the issuer says wstETH is worth (wstETH/stETH exchange rate), not what it trades for. If wstETH trades below that value, the market does not see it.",
+      "rule": "oracle.exchange_rate",
+      "severity": "medium",
+      "subject": "0x905b7dabcd3ce6b792d874e303d336424cdb1421",
+      "values": {
+        "asset": "wstETH",
+        "leg": "base_feed_1 0x905b7dabcd3ce6b792d874e303d336424cdb1421",
+        "source": "wstETH/stETH exchange rate"
+      }
+    },
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol"
+      ],
+      "explanation": "The price chain treats one WETH as worth exactly one stETH: no feed converts between them. If the two trade apart, the market does not see it.",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "WETH = stETH",
+      "values": {
+        "from_asset": "WETH",
+        "to_asset": "stETH"
+      }
+    }
+  ],
+  "legs": [
+    {
+      "category": "exchange_rate",
+      "pair": [
+        "wstETH",
+        "stETH"
+      ],
+      "reason": "description names an exchange rate or NAV: 'wstETH/stETH exchange rate'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    }
+  ],
+  "market_id": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+  "oracle": "0xbd60a6770b27e084e8617335dde769241b0e71d8",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/oracle/feeds/0/heartbeat_seconds",
+        "/oracle/feeds/0/update_gaps"
+      ],
+      "reason": "the heartbeat is not stored on chain, and the feed serves no round history to measure update gaps from",
+      "rule": "oracle.heartbeat"
+    }
+  ]
+}

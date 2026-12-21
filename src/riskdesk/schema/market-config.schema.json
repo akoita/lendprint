@@ -1,0 +1,2600 @@
+{
+  "$defs": {
+    "Account": {
+      "additionalProperties": false,
+      "description": "What kind of thing holds a role, read from chain state.\n\n``eoa`` is an address with no code: one key as far as the chain shows. It may be an MPC\nor custody wallet; nothing on chain says so. ``controlled_by`` follows ``owner()`` of a\ncontract the reader does not recognise, up to a depth limit.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "controlled_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Account"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "delay_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delay Seconds"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "zero",
+            "eoa",
+            "eoa_delegated",
+            "safe",
+            "timelock",
+            "contract"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "modules": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modules"
+        },
+        "modules_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modules Complete"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "owners": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owners"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "address",
+        "kind"
+      ],
+      "title": "Account",
+      "type": "object"
+    },
+    "AdapterMarket": {
+      "additionalProperties": false,
+      "description": "A Morpho Blue market a Vault V2 market adapter supplies to.",
+      "properties": {
+        "cap": {
+          "$ref": "#/$defs/Observed_Cap_"
+        },
+        "collateral_token": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "expected_supply_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "market_id": {
+          "title": "Market Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "market_id",
+        "collateral_token",
+        "expected_supply_assets",
+        "cap"
+      ],
+      "title": "AdapterMarket",
+      "type": "object"
+    },
+    "Allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "cap": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "enabled": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "market_id": {
+          "title": "Market Id",
+          "type": "string"
+        },
+        "removable_at": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "supply_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "supply_shares": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "market_id",
+        "cap",
+        "enabled",
+        "removable_at",
+        "supply_shares",
+        "supply_assets"
+      ],
+      "title": "Allocation",
+      "type": "object"
+    },
+    "Bridge": {
+      "additionalProperties": false,
+      "description": "A way the token's supply can be created by a message from another chain.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "layerzero",
+            "ccip",
+            "op_standard",
+            "custom"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "remote_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remote Token"
+        }
+      },
+      "required": [
+        "kind",
+        "address"
+      ],
+      "title": "Bridge",
+      "type": "object"
+    },
+    "Cap": {
+      "additionalProperties": false,
+      "description": "One Vault V2 risk id: what it hashes, and what the vault holds and allows under it.\n\n``relative_cap`` is a share of the vault's assets in WAD; 1e18 means no relative cap.",
+      "properties": {
+        "absolute_cap": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "allocation": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "id_data": {
+          "title": "Id Data",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "adapter",
+            "collateral_token",
+            "market"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "relative_cap": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "id_data",
+        "allocation",
+        "absolute_cap",
+        "relative_cap"
+      ],
+      "title": "Cap",
+      "type": "object"
+    },
+    "Controller": {
+      "additionalProperties": false,
+      "description": "One role and the account that holds it.\n\n``on`` is the contract the role is held on when that is not the token: a contract\nthat itself holds a role on the token. What such a role allows there is not read.",
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/Account"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On"
+        },
+        "power": {
+          "enum": [
+            "upgrade",
+            "admin",
+            "mint",
+            "freeze",
+            "other"
+          ],
+          "title": "Power",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "power",
+        "account"
+      ],
+      "title": "Controller",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One read: where, what, and the raw answer. ``kind`` says how it was read.",
+      "properties": {
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "args": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "call": {
+          "title": "Call",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "kind": {
+          "enum": [
+            "eth_call",
+            "storage",
+            "code",
+            "derived",
+            "constant"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw"
+        }
+      },
+      "required": [
+        "kind",
+        "call"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Feed": {
+      "additionalProperties": false,
+      "description": "One AggregatorV3-compatible price feed and what lies beneath it.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "aggregator": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "decimals": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "description": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "deviation_bps": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "heartbeat_seconds": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "kind": {
+          "enum": [
+            "chainlink_proxy",
+            "aggregator_v3",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "latest_round": {
+          "$ref": "#/$defs/Observed_LatestRound_"
+        },
+        "pool": {
+          "$ref": "#/$defs/Observed_PendlePool_"
+        },
+        "role": {
+          "enum": [
+            "base_feed_1",
+            "base_feed_2",
+            "quote_feed_1",
+            "quote_feed_2"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "update_gaps": {
+          "$ref": "#/$defs/Observed_UpdateGaps_"
+        }
+      },
+      "required": [
+        "role",
+        "address",
+        "kind",
+        "description",
+        "decimals",
+        "latest_round",
+        "aggregator",
+        "heartbeat_seconds",
+        "deviation_bps",
+        "update_gaps",
+        "pool"
+      ],
+      "title": "Feed",
+      "type": "object"
+    },
+    "FeedHistory": {
+      "additionalProperties": false,
+      "description": "A feed's recent updates, read once at one block so checks can run on them offline.\n\n``rounds`` holds every readable round of the feed's current phase updated within\n``window_seconds`` before ``block_timestamp``, oldest first. ``complete`` is false when\nthe series starts later than the window: the phase is younger, or the round cap cut it.",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "block_timestamp": {
+          "title": "Block Timestamp",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "description": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "feed": {
+          "title": "Feed",
+          "type": "string"
+        },
+        "kind": {
+          "const": "feed_history",
+          "default": "feed_history",
+          "title": "Kind",
+          "type": "string"
+        },
+        "latest_round": {
+          "$ref": "#/$defs/Observed_LatestRound_"
+        },
+        "missing_rounds": {
+          "title": "Missing Rounds",
+          "type": "integer"
+        },
+        "rounds": {
+          "$ref": "#/$defs/Observed_list_Round__"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "window_seconds": {
+          "title": "Window Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "block_timestamp",
+        "feed",
+        "description",
+        "latest_round",
+        "window_seconds",
+        "complete",
+        "missing_rounds",
+        "rounds"
+      ],
+      "title": "FeedHistory",
+      "type": "object"
+    },
+    "InterestRateModel": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "code_hash": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "kind": {
+          "enum": [
+            "adaptive_curve",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rate_at_target": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "address",
+        "kind",
+        "code_hash",
+        "rate_at_target"
+      ],
+      "title": "InterestRateModel",
+      "type": "object"
+    },
+    "LatestRound": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "answered_in_round": {
+          "title": "Answered In Round",
+          "type": "string"
+        },
+        "round_id": {
+          "title": "Round Id",
+          "type": "string"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "integer"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "round_id",
+        "answer",
+        "started_at",
+        "updated_at",
+        "answered_in_round"
+      ],
+      "title": "LatestRound",
+      "type": "object"
+    },
+    "Layer": {
+      "additionalProperties": false,
+      "description": "One token in a backing chain and the token it says it converts into.\n\n``kind`` comes from the getter that named the underlying token: ``vault_share``\n(``asset()``), ``wrapper`` (``stETH()``, ``eETH()``, ``underlying()``), ``pendle_pt``\n(``SY()``), ``pendle_sy`` (``yieldToken()``). ``end`` means no known getter answered:\nthe walk stops there, which is not proof that nothing backs the token.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "bridges": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Bridge"
+          },
+          "title": "Bridges",
+          "type": "array"
+        },
+        "decimals": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decimals"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expiry": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry"
+        },
+        "kind": {
+          "enum": [
+            "vault_share",
+            "wrapper",
+            "pendle_pt",
+            "pendle_sy",
+            "end"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "morpho_markets": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Morpho Markets"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "rate_call": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate Call"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Symbol"
+        },
+        "total_assets": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Assets"
+        },
+        "total_supply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Supply"
+        },
+        "underlying": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underlying"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Via"
+        }
+      },
+      "required": [
+        "address",
+        "symbol",
+        "decimals",
+        "kind"
+      ],
+      "title": "Layer",
+      "type": "object"
+    },
+    "Market": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "collateral_token": {
+          "$ref": "#/$defs/Token"
+        },
+        "irm": {
+          "$ref": "#/$defs/InterestRateModel"
+        },
+        "lltv": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "loan_token": {
+          "$ref": "#/$defs/Token"
+        },
+        "market_id": {
+          "title": "Market Id",
+          "type": "string"
+        },
+        "morpho": {
+          "title": "Morpho",
+          "type": "string"
+        },
+        "oracle": {
+          "$ref": "#/$defs/Oracle"
+        },
+        "protocol": {
+          "const": "morpho_blue",
+          "default": "morpho_blue",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/MarketState"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "morpho",
+        "market_id",
+        "loan_token",
+        "collateral_token",
+        "oracle",
+        "irm",
+        "lltv",
+        "state"
+      ],
+      "title": "Market",
+      "type": "object"
+    },
+    "MarketQuote": {
+      "additionalProperties": false,
+      "description": "What selling a market's collateral for its loan token returns, at one block.\n\nQuotes come from Uniswap v3 pools only: the direct pools of the pair and one hop\nthrough each token in ``hubs``. Other venues, and redeeming the collateral with its\nissuer, are not read. ``pools`` lists every pool found, quoted or not.",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "collateral_token": {
+          "title": "Collateral Token",
+          "type": "string"
+        },
+        "factory": {
+          "title": "Factory",
+          "type": "string"
+        },
+        "hubs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hubs",
+          "type": "array"
+        },
+        "kind": {
+          "const": "market_quote",
+          "default": "market_quote",
+          "title": "Kind",
+          "type": "string"
+        },
+        "loan_token": {
+          "title": "Loan Token",
+          "type": "string"
+        },
+        "market_id": {
+          "title": "Market Id",
+          "type": "string"
+        },
+        "oracle_price": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "pools": {
+          "items": {
+            "$ref": "#/$defs/Pool"
+          },
+          "title": "Pools",
+          "type": "array"
+        },
+        "quoter": {
+          "title": "Quoter",
+          "type": "string"
+        },
+        "quotes": {
+          "items": {
+            "$ref": "#/$defs/SaleQuote"
+          },
+          "title": "Quotes",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "total_borrow_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "venue": {
+          "const": "uniswap_v3",
+          "default": "uniswap_v3",
+          "title": "Venue",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "market_id",
+        "collateral_token",
+        "loan_token",
+        "factory",
+        "quoter",
+        "hubs",
+        "total_borrow_assets",
+        "oracle_price",
+        "pools",
+        "quotes"
+      ],
+      "title": "MarketQuote",
+      "type": "object"
+    },
+    "MarketState": {
+      "additionalProperties": false,
+      "properties": {
+        "available_liquidity": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "fee": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "last_update": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "total_borrow_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "total_borrow_shares": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "total_supply_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "total_supply_shares": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "utilization_wad": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "total_supply_assets",
+        "total_supply_shares",
+        "total_borrow_assets",
+        "total_borrow_shares",
+        "last_update",
+        "fee",
+        "utilization_wad",
+        "available_liquidity"
+      ],
+      "title": "MarketState",
+      "type": "object"
+    },
+    "Observed_Cap_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cap"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[Cap]",
+      "type": "object"
+    },
+    "Observed_LatestRound_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LatestRound"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[LatestRound]",
+      "type": "object"
+    },
+    "Observed_PendlePool_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PendlePool"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[PendlePool]",
+      "type": "object"
+    },
+    "Observed_UpdateGaps_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UpdateGaps"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[UpdateGaps]",
+      "type": "object"
+    },
+    "Observed_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[bool]",
+      "type": "object"
+    },
+    "Observed_int_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[int]",
+      "type": "object"
+    },
+    "Observed_list_AdapterMarket__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/AdapterMarket"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[list[AdapterMarket]]",
+      "type": "object"
+    },
+    "Observed_list_Round__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Round"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[list[Round]]",
+      "type": "object"
+    },
+    "Observed_list_VaultAdapter__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/VaultAdapter"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[list[VaultAdapter]]",
+      "type": "object"
+    },
+    "Observed_list_str__": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[list[str]]",
+      "type": "object"
+    },
+    "Observed_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Observed[str]",
+      "type": "object"
+    },
+    "Oracle": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "code_hash": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "feeds": {
+          "items": {
+            "$ref": "#/$defs/Feed"
+          },
+          "title": "Feeds",
+          "type": "array"
+        },
+        "fixed_price": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "kind": {
+          "enum": [
+            "morpho_chainlink_v1",
+            "morpho_chainlink_v2",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "scale_factor": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "vaults": {
+          "items": {
+            "$ref": "#/$defs/VaultLeg"
+          },
+          "title": "Vaults",
+          "type": "array"
+        }
+      },
+      "required": [
+        "address",
+        "kind",
+        "code_hash",
+        "price",
+        "scale_factor",
+        "fixed_price",
+        "feeds",
+        "vaults"
+      ],
+      "title": "Oracle",
+      "type": "object"
+    },
+    "PendlePool": {
+      "additionalProperties": false,
+      "description": "The Pendle market a PT oracle takes its TWAP from, and what that market holds.\n\n``oracle`` is the Pendle oracle that names the market: the feed itself, or the oracle a\nwrapper feed keeps in its first storage slot. Reserves are in each token's base units.",
+      "properties": {
+        "expired": {
+          "title": "Expired",
+          "type": "boolean"
+        },
+        "expiry": {
+          "title": "Expiry",
+          "type": "integer"
+        },
+        "market": {
+          "title": "Market",
+          "type": "string"
+        },
+        "oracle": {
+          "title": "Oracle",
+          "type": "string"
+        },
+        "pt": {
+          "title": "Pt",
+          "type": "string"
+        },
+        "pt_reserve": {
+          "title": "Pt Reserve",
+          "type": "string"
+        },
+        "sy": {
+          "title": "Sy",
+          "type": "string"
+        },
+        "sy_reserve": {
+          "title": "Sy Reserve",
+          "type": "string"
+        },
+        "twap_seconds": {
+          "title": "Twap Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "oracle",
+        "market",
+        "twap_seconds",
+        "pt",
+        "sy",
+        "expiry",
+        "expired",
+        "pt_reserve",
+        "sy_reserve"
+      ],
+      "title": "PendlePool",
+      "type": "object"
+    },
+    "Pool": {
+      "additionalProperties": false,
+      "description": "One Uniswap v3 pool the factory names for a pair and a fee tier.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "fee": {
+          "title": "Fee",
+          "type": "integer"
+        },
+        "token_in": {
+          "title": "Token In",
+          "type": "string"
+        },
+        "token_out": {
+          "title": "Token Out",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "token_in",
+        "token_out",
+        "fee"
+      ],
+      "title": "Pool",
+      "type": "object"
+    },
+    "Proxy": {
+      "additionalProperties": false,
+      "description": "A proxy found through a known storage slot. ``not_detected`` is not proof of none.",
+      "properties": {
+        "admin": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "implementation": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "kind": {
+          "enum": [
+            "eip1967",
+            "zeppelinos",
+            "not_detected"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "implementation",
+        "admin"
+      ],
+      "title": "Proxy",
+      "type": "object"
+    },
+    "RoleEvents": {
+      "additionalProperties": false,
+      "description": "One contract's ``RoleGranted`` and ``RoleRevoked`` events, read from its first block\nwith code to the document's block. ``requests`` is what the read cost.",
+      "properties": {
+        "contract": {
+          "title": "Contract",
+          "type": "string"
+        },
+        "events": {
+          "title": "Events",
+          "type": "integer"
+        },
+        "from_block": {
+          "title": "From Block",
+          "type": "integer"
+        },
+        "requests": {
+          "title": "Requests",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract",
+        "from_block",
+        "events",
+        "requests"
+      ],
+      "title": "RoleEvents",
+      "type": "object"
+    },
+    "Round": {
+      "additionalProperties": false,
+      "description": "One past update of a feed, as ``getRoundData`` answers it.",
+      "properties": {
+        "answer": {
+          "title": "Answer",
+          "type": "string"
+        },
+        "round_id": {
+          "title": "Round Id",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "round_id",
+        "answer",
+        "updated_at"
+      ],
+      "title": "Round",
+      "type": "object"
+    },
+    "SaleQuote": {
+      "additionalProperties": false,
+      "description": "Selling ``amount_in`` of the collateral for the loan token at the block.\n\n``oracle_value`` is what the market's oracle says that collateral is worth, in loan\ntoken base units. ``amount_out`` is the best answer among the routes quoted, with\n``route`` the pools it went through; ``None`` and empty when no route answered.",
+      "properties": {
+        "amount_in": {
+          "title": "Amount In",
+          "type": "string"
+        },
+        "amount_out": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount Out"
+        },
+        "oracle_value": {
+          "title": "Oracle Value",
+          "type": "string"
+        },
+        "route": {
+          "items": {
+            "$ref": "#/$defs/Swap"
+          },
+          "title": "Route",
+          "type": "array"
+        },
+        "size_bps": {
+          "title": "Size Bps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "size_bps",
+        "amount_in",
+        "oracle_value",
+        "amount_out",
+        "route"
+      ],
+      "title": "SaleQuote",
+      "type": "object"
+    },
+    "SupplyEvent": {
+      "additionalProperties": false,
+      "description": "One mint or burn: a ``Transfer`` from or to the zero address.",
+      "properties": {
+        "account": {
+          "title": "Account",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "transaction": {
+          "title": "Transaction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block",
+        "transaction",
+        "account",
+        "amount"
+      ],
+      "title": "SupplyEvent",
+      "type": "object"
+    },
+    "SupplyFlow": {
+      "additionalProperties": false,
+      "description": "Every mint, or every burn, in the window: how many, how much, and the largest ones.",
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "largest": {
+          "items": {
+            "$ref": "#/$defs/SupplyEvent"
+          },
+          "title": "Largest",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "total",
+        "largest"
+      ],
+      "title": "SupplyFlow",
+      "type": "object"
+    },
+    "Swap": {
+      "additionalProperties": false,
+      "description": "One pool of a route, with what the quoter answered for it.",
+      "properties": {
+        "amount_in": {
+          "title": "Amount In",
+          "type": "string"
+        },
+        "amount_out": {
+          "title": "Amount Out",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "fee": {
+          "title": "Fee",
+          "type": "integer"
+        },
+        "pool": {
+          "title": "Pool",
+          "type": "string"
+        },
+        "token_in": {
+          "title": "Token In",
+          "type": "string"
+        },
+        "token_out": {
+          "title": "Token Out",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pool",
+        "token_in",
+        "token_out",
+        "fee",
+        "amount_in",
+        "amount_out"
+      ],
+      "title": "Swap",
+      "type": "object"
+    },
+    "Timelock": {
+      "additionalProperties": false,
+      "description": "How long a curator must wait before one Vault V2 function, and whether it gave it up.",
+      "properties": {
+        "abdicated": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "function": {
+          "title": "Function",
+          "type": "string"
+        },
+        "seconds": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "selector": {
+          "title": "Selector",
+          "type": "string"
+        }
+      },
+      "required": [
+        "function",
+        "selector",
+        "seconds",
+        "abdicated"
+      ],
+      "title": "Timelock",
+      "type": "object"
+    },
+    "Token": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "blacklist": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "code_hash": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "decimals": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "name": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "owner": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "pausable": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "paused": {
+          "$ref": "#/$defs/Observed_bool_"
+        },
+        "proxy": {
+          "$ref": "#/$defs/Proxy"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "address",
+        "symbol",
+        "name",
+        "decimals",
+        "code_hash",
+        "proxy",
+        "owner",
+        "pausable",
+        "paused",
+        "blacklist"
+      ],
+      "title": "Token",
+      "type": "object"
+    },
+    "TokenBacking": {
+      "additionalProperties": false,
+      "description": "What a token says it converts into, layer by layer, top first.\n\n``cycle`` names a token the walk met twice. ``truncated`` is true when the walk\nstopped at the reader's depth limit with an underlying token still unread.",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "cycle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cycle"
+        },
+        "kind": {
+          "const": "token_backing",
+          "default": "token_backing",
+          "title": "Kind",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/Layer"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "token",
+        "layers"
+      ],
+      "title": "TokenBacking",
+      "type": "object"
+    },
+    "TokenControl": {
+      "additionalProperties": false,
+      "description": "Who can change a token: its proxy, its roles, and what kind of account holds each.\n\n``not_found`` names the role getters that did not answer. A token can have roles this\nreader does not know, so an empty ``controllers`` list is not proof of no control.",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "controllers": {
+          "items": {
+            "$ref": "#/$defs/Controller"
+          },
+          "title": "Controllers",
+          "type": "array"
+        },
+        "incomplete": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Incomplete",
+          "type": "array"
+        },
+        "kind": {
+          "const": "token_control",
+          "default": "token_control",
+          "title": "Kind",
+          "type": "string"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Not Found",
+          "type": "array"
+        },
+        "proxy": {
+          "$ref": "#/$defs/Proxy"
+        },
+        "role_events": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RoleEvents"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role Events"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "token",
+        "symbol",
+        "proxy",
+        "controllers",
+        "not_found"
+      ],
+      "title": "TokenControl",
+      "type": "object"
+    },
+    "TokenSupply": {
+      "additionalProperties": false,
+      "description": "A token's mints and burns between two blocks, read from its ``Transfer`` logs.\n\nA token that creates supply without a ``Transfer`` from the zero address (a rebase, or\nan older token with its own event) shows no mint here: ``total_supply`` still moves.",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "block_timestamp": {
+          "title": "Block Timestamp",
+          "type": "integer"
+        },
+        "burns": {
+          "$ref": "#/$defs/SupplyFlow"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "decimals": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "from_block": {
+          "title": "From Block",
+          "type": "integer"
+        },
+        "from_timestamp": {
+          "title": "From Timestamp",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "token_supply",
+          "default": "token_supply",
+          "title": "Kind",
+          "type": "string"
+        },
+        "mints": {
+          "$ref": "#/$defs/SupplyFlow"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "total_supply": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "block_timestamp",
+        "token",
+        "symbol",
+        "decimals",
+        "total_supply",
+        "from_block",
+        "from_timestamp",
+        "mints",
+        "burns"
+      ],
+      "title": "TokenSupply",
+      "type": "object"
+    },
+    "UpdateGaps": {
+      "additionalProperties": false,
+      "description": "Seconds between consecutive updates over the feed's most recent rounds, newest first.\n\nMeasured, not stated: a feed that updated early on a price move shows a gap shorter\nthan its heartbeat, so ``max_seconds`` is a lower bound on how long it can stay silent.",
+      "properties": {
+        "gaps_seconds": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Gaps Seconds",
+          "type": "array"
+        },
+        "max_seconds": {
+          "title": "Max Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "gaps_seconds",
+        "max_seconds"
+      ],
+      "title": "UpdateGaps",
+      "type": "object"
+    },
+    "Vault": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "allocations": {
+          "items": {
+            "$ref": "#/$defs/Allocation"
+          },
+          "title": "Allocations",
+          "type": "array"
+        },
+        "asset": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "curator": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "fee": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "guardian": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "kind": {
+          "enum": [
+            "metamorpho",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "morpho": {
+          "title": "Morpho",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "owner": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "supply_queue": {
+          "$ref": "#/$defs/Observed_list_str__"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "timelock_seconds": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "total_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "withdraw_queue": {
+          "$ref": "#/$defs/Observed_list_str__"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "kind",
+        "address",
+        "morpho",
+        "asset",
+        "name",
+        "symbol",
+        "owner",
+        "curator",
+        "guardian",
+        "timelock_seconds",
+        "fee",
+        "total_assets",
+        "supply_queue",
+        "withdraw_queue",
+        "allocations"
+      ],
+      "title": "Vault",
+      "type": "object"
+    },
+    "VaultAdapter": {
+      "additionalProperties": false,
+      "description": "One adapter of a Vault V2. An adapter the reader does not know is ``unknown``.",
+      "properties": {
+        "adapter_id": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "cap": {
+          "$ref": "#/$defs/Observed_Cap_"
+        },
+        "code_hash": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "collateral_caps": {
+          "items": {
+            "$ref": "#/$defs/Cap"
+          },
+          "title": "Collateral Caps",
+          "type": "array"
+        },
+        "factory": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "force_deallocate_penalty": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "kind": {
+          "enum": [
+            "morpho_market_v1",
+            "morpho_vault_v1",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "markets": {
+          "$ref": "#/$defs/Observed_list_AdapterMarket__"
+        },
+        "morpho_vault_v1": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "parent_vault": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "real_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "address",
+        "kind",
+        "code_hash",
+        "factory",
+        "parent_vault",
+        "adapter_id",
+        "real_assets",
+        "force_deallocate_penalty",
+        "cap",
+        "morpho_vault_v1",
+        "markets",
+        "collateral_caps"
+      ],
+      "title": "VaultAdapter",
+      "type": "object"
+    },
+    "VaultLeg": {
+      "additionalProperties": false,
+      "description": "An ERC-4626 vault the oracle converts through, and the sample size it converts.",
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "asset": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "asset_decimals": {
+          "$ref": "#/$defs/Observed_int_"
+        },
+        "asset_symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "conversion_sample": {
+          "title": "Conversion Sample",
+          "type": "string"
+        },
+        "convert_to_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "role": {
+          "enum": [
+            "base_vault",
+            "quote_vault"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "address",
+        "conversion_sample",
+        "asset",
+        "asset_symbol",
+        "asset_decimals",
+        "convert_to_assets"
+      ],
+      "title": "VaultLeg",
+      "type": "object"
+    },
+    "VaultV2": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_registry": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "adapters": {
+          "$ref": "#/$defs/Observed_list_VaultAdapter__"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "allocators": {
+          "$ref": "#/$defs/Observed_list_str__"
+        },
+        "asset": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "block": {
+          "title": "Block",
+          "type": "integer"
+        },
+        "chain_id": {
+          "title": "Chain Id",
+          "type": "integer"
+        },
+        "curator": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "kind": {
+          "const": "morpho_vault_v2",
+          "default": "morpho_vault_v2",
+          "title": "Kind",
+          "type": "string"
+        },
+        "liquidity_adapter": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "management_fee": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "management_fee_recipient": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "max_rate": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "morpho": {
+          "title": "Morpho",
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "owner": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "performance_fee": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "performance_fee_recipient": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "receive_assets_gate": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "receive_shares_gate": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "schema_version": {
+          "const": "1.10.0",
+          "default": "1.10.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "send_assets_gate": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "send_shares_gate": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "sentinels": {
+          "$ref": "#/$defs/Observed_list_str__"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Observed_str_"
+        },
+        "timelocks": {
+          "items": {
+            "$ref": "#/$defs/Timelock"
+          },
+          "title": "Timelocks",
+          "type": "array"
+        },
+        "total_assets": {
+          "$ref": "#/$defs/Observed_str_"
+        }
+      },
+      "required": [
+        "chain_id",
+        "block",
+        "address",
+        "morpho",
+        "asset",
+        "name",
+        "symbol",
+        "owner",
+        "curator",
+        "allocators",
+        "sentinels",
+        "total_assets",
+        "adapter_registry",
+        "liquidity_adapter",
+        "receive_shares_gate",
+        "send_shares_gate",
+        "receive_assets_gate",
+        "send_assets_gate",
+        "performance_fee",
+        "performance_fee_recipient",
+        "management_fee",
+        "management_fee_recipient",
+        "max_rate",
+        "adapters",
+        "timelocks"
+      ],
+      "title": "VaultV2",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Market"
+    },
+    {
+      "$ref": "#/$defs/Vault"
+    },
+    {
+      "$ref": "#/$defs/VaultV2"
+    },
+    {
+      "$ref": "#/$defs/FeedHistory"
+    },
+    {
+      "$ref": "#/$defs/TokenControl"
+    },
+    {
+      "$ref": "#/$defs/TokenBacking"
+    },
+    {
+      "$ref": "#/$defs/TokenSupply"
+    },
+    {
+      "$ref": "#/$defs/MarketQuote"
+    }
+  ],
+  "title": "riskdesk market configuration 1.10.0"
+}

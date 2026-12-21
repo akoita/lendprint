@@ -1,0 +1,65 @@
+{
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "pool_price",
+  "findings": [
+    {
+      "evidence": [
+        "/oracle/feeds/0/pool",
+        "/oracle/price",
+        "/state/total_borrow_assets"
+      ],
+      "explanation": "base_feed_1 0xcc84c47214fa4e0945b1c467dcb6b0b144f5e329 prices from a Pendle pool whose PT reserve is worth 1,026,156 USDC, less than 2 times the market's borrow of 20,971,163 USDC. Moving that pool moves the market's price.",
+      "rule": "oracle.pool_liquidity",
+      "severity": "high",
+      "subject": "0x081e16e607d66c87066ec56aa82dc98844bcb411",
+      "values": {
+        "borrow": "20,971,163 USDC",
+        "leg": "base_feed_1 0xcc84c47214fa4e0945b1c467dcb6b0b144f5e329",
+        "liquidity": "1,026,156 USDC",
+        "multiple": "2"
+      }
+    }
+  ],
+  "legs": [
+    {
+      "category": "pool_price",
+      "pair": null,
+      "reason": "description names a Pendle PT oracle, which prices from the Pendle pool's TWAP: 'Ojo PT Feed Pendle Chainlink-compatible Oracle'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    }
+  ],
+  "market_id": "0x3db97ef6275e32389d0b6fb5d342e8c1d04b6bd867d99cb8bdcef177a8dc5b3b",
+  "oracle": "0x500c08c14004dc62934be8923db02b47ba07e27f",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.implicit_peg"
+    },
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.inverted_feed"
+    },
+    {
+      "evidence": [
+        "/oracle/feeds/0/heartbeat_seconds",
+        "/oracle/feeds/0/update_gaps"
+      ],
+      "reason": "the heartbeat is not stored on chain, and the feed serves no round history to measure update gaps from",
+      "rule": "oracle.heartbeat"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "composite",
+  "findings": [],
+  "legs": [
+    {
+      "category": "pool_price",
+      "pair": null,
+      "reason": "description names a Pendle PT oracle, which prices from the Pendle pool's TWAP: 'Pendle Chainlink-compatible Oracle'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "USDC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'USDC / USD'",
+      "role": "base_feed_2",
+      "source": "/oracle/feeds/1"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "USDT",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'USDT / USD'",
+      "role": "quote_feed_1",
+      "source": "/oracle/feeds/2"
+    }
+  ],
+  "market_id": "0x31574e41d775153b4eff2f32f6c00a0bc021d62b61132935a21ccc561cd7d882",
+  "oracle": "0xb7e9c3d06de5c812e91b6bf366aa5d6b33662c10",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.implicit_peg"
+    },
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol",
+        "/oracle/feeds"
+      ],
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.inverted_feed"
+    },
+    {
+      "evidence": [
+        "/oracle/feeds/0/heartbeat_seconds",
+        "/oracle/feeds/0/update_gaps"
+      ],
+      "reason": "the heartbeat is not stored on chain, and the feed serves no round history to measure update gaps from",
+      "rule": "oracle.heartbeat"
+    }
+  ]
+}

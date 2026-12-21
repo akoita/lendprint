@@ -1,0 +1,95 @@
+{
+  "available_liquidity": "0",
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [
+    {
+      "evidence": [
+        "/state/total_supply_assets",
+        "/state/total_borrow_assets"
+      ],
+      "explanation": "Utilization is 100.00%: 0 USDC of 8,242,668,726 USDC supplied can be withdrawn at block 26668865. The limit is 99.90%. A lender, or a vault that lends here, leaves only as borrowers repay or new lenders arrive.",
+      "rule": "exit.no_liquidity",
+      "severity": "high",
+      "subject": "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9",
+      "values": {
+        "available": "0 USDC",
+        "block": "26668865",
+        "limit": "99.90%",
+        "supply": "8,242,668,726 USDC",
+        "utilization": "100.00%"
+      }
+    },
+    {
+      "evidence": [
+        "/quote/quotes/0",
+        "/quote/oracle_price",
+        "/lltv"
+      ],
+      "explanation": "At block 26669553, selling 1820289114 base units of PAXG through Uniswap v3 returns 6 base units of USDC. The oracle values that collateral at 8,242,668 USDC, and a liquidator who seizes it repays 8,032,480 USDC (incentive 2.61%). The sale is 99.99% below the oracle value: on this venue even a liquidation of 0.10% of the borrow loses money. Other venues and redemption are not read.",
+      "rule": "exit.sale_below_debt",
+      "severity": "low",
+      "subject": "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9",
+      "values": {
+        "block": "26669553",
+        "incentive": "2.61%",
+        "repaid": "8,032,480 USDC",
+        "returned": "6 base units of USDC",
+        "shortfall": "99.99%",
+        "size": "0.10%",
+        "sold": "1820289114 base units of PAXG",
+        "value": "8,242,668 USDC",
+        "venue": "Uniswap v3"
+      }
+    }
+  ],
+  "liquidation_incentive_bps": 261,
+  "market_id": "0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9",
+  "positions": [],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "1820289114",
+      "amount_out": "6",
+      "debt_repaid": "8032480673608",
+      "oracle_value": "8242668726125",
+      "pools": [
+        "0x5ae13baaef0620fdae1d355495dc51a17adb4082"
+      ],
+      "repays": false,
+      "shortfall_bps": 9999,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "18202891149",
+      "amount_out": "66",
+      "debt_repaid": "80324806736095",
+      "oracle_value": "82426687261258",
+      "pools": [
+        "0x5ae13baaef0620fdae1d355495dc51a17adb4082"
+      ],
+      "repays": false,
+      "shortfall_bps": 9999,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "182028911498",
+      "amount_out": "664",
+      "debt_repaid": "803248067360959",
+      "oracle_value": "824266872612580",
+      "pools": [
+        "0x1d61fb4c87361f27bd3be39a06d1a19f0c5d696b"
+      ],
+      "repays": false,
+      "shortfall_bps": 9999,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "8242668726125807",
+  "total_supply_assets": "8242668726125807",
+  "unevaluated": [],
+  "utilization_bps": 10000,
+  "vaults_supplied": 3
+}

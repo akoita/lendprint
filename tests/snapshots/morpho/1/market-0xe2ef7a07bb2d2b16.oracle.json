@@ -1,0 +1,25 @@
+{
+  "block": 26668865,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "unknown",
+  "findings": [
+    {
+      "evidence": [
+        "/oracle/kind"
+      ],
+      "explanation": "The risk desk cannot tell where this price comes from: the oracle is not a MorphoChainlinkOracle V1 or V2. Review it by hand.",
+      "rule": "oracle.unknown_source",
+      "severity": "info",
+      "subject": "0x0000000000000000000000000000000000000000",
+      "values": {
+        "reason": "the oracle is not a MorphoChainlinkOracle V1 or V2"
+      }
+    }
+  ],
+  "legs": [],
+  "market_id": "0xe2ef7a07bb2d2b16f5c6a47aa41afe13f44951376cc53ff2c51f31ddf84f6974",
+  "oracle": "0x0000000000000000000000000000000000000000",
+  "unevaluated": []
+}

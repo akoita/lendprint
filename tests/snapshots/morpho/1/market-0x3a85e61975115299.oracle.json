@@ -1,0 +1,43 @@
+{
+  "block": 26668862,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "market_price",
+  "findings": [],
+  "legs": [
+    {
+      "category": "market_price",
+      "pair": [
+        "WBTC",
+        "BTC"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'WBTC / BTC'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "BTC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'BTC / USD'",
+      "role": "base_feed_2",
+      "source": "/oracle/feeds/1"
+    },
+    {
+      "category": "market_price",
+      "pair": [
+        "USDC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'USDC / USD'",
+      "role": "quote_feed_1",
+      "source": "/oracle/feeds/2"
+    }
+  ],
+  "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+  "oracle": "0xdddd770badd886df3864029e4b377b5f6a2b6b83",
+  "unevaluated": []
+}

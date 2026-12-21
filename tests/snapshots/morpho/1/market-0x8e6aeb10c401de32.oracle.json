@@ -1,0 +1,28 @@
+{
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "fixed_price",
+  "findings": [
+    {
+      "evidence": [
+        "/oracle/fixed_price",
+        "/oracle/scale_factor"
+      ],
+      "explanation": "The oracle returns a constant: no feed and no vault, so price() is always SCALE_FACTOR (1000000000000000000000000000000000000). If USDe trades away from DAI, the market keeps lending at the old price.",
+      "rule": "oracle.fixed_price",
+      "severity": "high",
+      "subject": "0xae4750d0813b5e37a51f7629beedd72af1f9ca35",
+      "values": {
+        "collateral": "USDe",
+        "loan": "DAI",
+        "scale_factor": "1000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "legs": [],
+  "market_id": "0x8e6aeb10c401de3279ac79b4b2ea15fc94b7d9cfc098d6c2a1ff7b2b26d9d02c",
+  "oracle": "0xae4750d0813b5e37a51f7629beedd72af1f9ca35",
+  "unevaluated": []
+}

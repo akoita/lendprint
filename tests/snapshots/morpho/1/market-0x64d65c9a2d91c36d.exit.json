@@ -1,0 +1,100 @@
+{
+  "available_liquidity": "23006892245716",
+  "block": 26668862,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [
+    {
+      "evidence": [
+        "/quote/quotes/1",
+        "/quote/oracle_price",
+        "/lltv"
+      ],
+      "explanation": "At block 26669553, selling collateral worth 1.00% of the borrow (47.5334 cbBTC) through Uniswap v3 returns 2,029,186 USDC, 7.80% below its oracle value of 2,201,082 USDC; the liquidator repays 2,108,636 USDC (incentive 4.38%). A sale worth 0.10% of the borrow still repays its debt. The limit is 1.00% of the borrow. Other venues and redemption are not read.",
+      "rule": "exit.thin_sale_liquidity",
+      "severity": "info",
+      "subject": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "values": {
+        "block": "26669553",
+        "incentive": "4.38%",
+        "limit": "1.00%",
+        "paying": "0.10%",
+        "repaid": "2,108,636 USDC",
+        "returned": "2,029,186 USDC",
+        "shortfall": "7.80%",
+        "size": "1.00%",
+        "sold": "47.5334 cbBTC",
+        "value": "2,201,082 USDC",
+        "venue": "Uniswap v3"
+      }
+    }
+  ],
+  "liquidation_incentive_bps": 438,
+  "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+  "positions": [
+    {
+      "block": 26668867,
+      "kind": "metamorpho",
+      "name": "Steakhouse USDC",
+      "share_bps": 1078,
+      "supply_assets": "26242652050257",
+      "vault": "0xbeef01735c132ada46aa9aa4c54623caa92a64cb"
+    },
+    {
+      "block": 26668917,
+      "kind": "morpho_vault_v2",
+      "name": "Steakhouse High Yield USDC",
+      "share_bps": 116,
+      "supply_assets": "2832481925179",
+      "vault": "0xbeeff2c5bf38f90e3482a8b19f12e5a6d2fca757"
+    }
+  ],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "475334312",
+      "amount_out": "218600511572",
+      "debt_repaid": "210863683661",
+      "oracle_value": "220108229292",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+      ],
+      "repays": true,
+      "shortfall_bps": 68,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "4753343125",
+      "amount_out": "2029186691391",
+      "debt_repaid": "2108636836617",
+      "oracle_value": "2201082292920",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+      ],
+      "repays": false,
+      "shortfall_bps": 780,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "47533431256",
+      "amount_out": "2377365575113",
+      "debt_repaid": "21086368366174",
+      "oracle_value": "22010822929201",
+      "pools": [
+        "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+        "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+      ],
+      "repays": false,
+      "shortfall_bps": 8919,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "220222503054118",
+  "total_supply_assets": "243229395299834",
+  "unevaluated": [],
+  "utilization_bps": 9054,
+  "vaults_supplied": 3
+}

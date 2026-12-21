@@ -1,0 +1,71 @@
+{
+  "available_liquidity": "1988864229820",
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [],
+  "liquidation_incentive_bps": 261,
+  "market_id": "0x3db97ef6275e32389d0b6fb5d342e8c1d04b6bd867d99cb8bdcef177a8dc5b3b",
+  "positions": [],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "21695769362344178672121",
+      "amount_out": null,
+      "debt_repaid": "20436769118",
+      "oracle_value": "20971543477",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "216957693632752590405039",
+      "amount_out": null,
+      "debt_repaid": "204367691192",
+      "oracle_value": "209715434779",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "2169576936327525904050398",
+      "amount_out": null,
+      "debt_repaid": "2043676911921",
+      "oracle_value": "2097154347790",
+      "pools": [],
+      "repays": null,
+      "shortfall_bps": null,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "20971163732025",
+  "total_supply_assets": "22960027961845",
+  "unevaluated": [
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_debt"
+    },
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_borrow_limit"
+    },
+    {
+      "evidence": [
+        "/quote/pools"
+      ],
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.thin_sale_liquidity"
+    }
+  ],
+  "utilization_bps": 9133,
+  "vaults_supplied": 3
+}

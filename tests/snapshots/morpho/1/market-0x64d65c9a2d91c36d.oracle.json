@@ -1,0 +1,52 @@
+{
+  "block": 26668862,
+  "chain_id": 1,
+  "check": "oracle_source",
+  "check_version": "1.3.0",
+  "classification": "market_price",
+  "findings": [
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/oracle/feeds/0/description"
+      ],
+      "explanation": "The price chain treats one cbBTC as worth exactly one BTC: no feed converts between them. If the two trade apart, the market does not see it.",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "cbBTC = BTC",
+      "values": {
+        "from_asset": "cbBTC",
+        "to_asset": "BTC"
+      }
+    },
+    {
+      "evidence": [
+        "/collateral_token/symbol",
+        "/loan_token/symbol"
+      ],
+      "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "USDC = USD",
+      "values": {
+        "from_asset": "USDC",
+        "to_asset": "USD"
+      }
+    }
+  ],
+  "legs": [
+    {
+      "category": "market_price",
+      "pair": [
+        "BTC",
+        "USD"
+      ],
+      "reason": "Chainlink proxy for a trading pair: 'BTC / USD'",
+      "role": "base_feed_1",
+      "source": "/oracle/feeds/0"
+    }
+  ],
+  "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+  "oracle": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+  "unevaluated": []
+}

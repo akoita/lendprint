@@ -1,0 +1,72 @@
+{
+  "available_liquidity": "4182072552464957591882",
+  "block": 26668864,
+  "chain_id": 1,
+  "check": "exit",
+  "check_version": "1.2.0",
+  "findings": [
+    {
+      "evidence": [
+        "/lltv"
+      ],
+      "explanation": "At an LLTV of 96.50% Morpho pays a liquidator 1.06% on the debt repaid. The limit is 1.50%. Selling the seized wstETH for WETH must cost less than that, price impact and gas included, or liquidation does not pay.",
+      "rule": "exit.thin_liquidation_incentive",
+      "severity": "low",
+      "subject": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+      "values": {
+        "collateral": "wstETH",
+        "incentive": "1.06%",
+        "limit": "1.50%",
+        "lltv": "96.50%",
+        "loan": "WETH"
+      }
+    }
+  ],
+  "liquidation_incentive_bps": 106,
+  "market_id": "0xb8fc70e82bc5bb53e773626fcc6a23f7eefa036918d7ef216ecfb1950a94a85e",
+  "positions": [],
+  "quote_block": 26669553,
+  "sales": [
+    {
+      "amount_in": "27189168725561683515",
+      "amount_out": "34019160352282724186",
+      "debt_repaid": "33697093709069472296",
+      "oracle_value": "34054667720130846174",
+      "pools": [
+        "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa"
+      ],
+      "repays": true,
+      "shortfall_bps": 10,
+      "size_bps": 10
+    },
+    {
+      "amount_in": "271891687255616835159",
+      "amount_out": "340190769769639412686",
+      "debt_repaid": "336970937090694722967",
+      "oracle_value": "340546677201308461746",
+      "pools": [
+        "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa"
+      ],
+      "repays": true,
+      "shortfall_bps": 10,
+      "size_bps": 100
+    },
+    {
+      "amount_in": "2718916872556168351595",
+      "amount_out": "2400596293329697593882",
+      "debt_repaid": "3369709370906947229677",
+      "oracle_value": "3405466772013084617467",
+      "pools": [
+        "0x109830a1aaad605bbf02a9dfa7b0b92ec2fb7daa"
+      ],
+      "repays": false,
+      "shortfall_bps": 2950,
+      "size_bps": 1000
+    }
+  ],
+  "total_borrow_assets": "34054512705213439273758",
+  "total_supply_assets": "38236585257678396865640",
+  "unevaluated": [],
+  "utilization_bps": 8906,
+  "vaults_supplied": 3
+}
