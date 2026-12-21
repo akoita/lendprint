@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -12,7 +12,7 @@ import pytest
 from riskdesk.app.cli import main
 from riskdesk.report import DISCLAIMER, MarketReport, approve, build
 from riskdesk.schema.market_config import dumps
-from riskdesk.site import CSS, build_site
+from riskdesk.site import CSS, STALE_DAYS, block_time, build_site
 
 pytestmark = pytest.mark.unit
 
@@ -312,3 +312,29 @@ def test_every_file_stored_under_reports_is_a_report_whose_pointers_resolve():
         for item in document["findings"] + document["unevaluated"]:
             for pointer in item["evidence"]:
                 resolve(document, pointer)
+
+
+def test_the_age_comes_from_the_block_time_in_the_report_and_old_reports_are_marked(tmp_path):
+    reports = tmp_path / "reports"
+    report = _report(tmp_path, IDS[0])
+    _write(reports, "a", report)
+    mined = block_time(report)
+    assert mined is not None and mined.timestamp() == report.documents.supply.block_timestamp
+
+    soon = mined + timedelta(hours=30)
+    build_site(reports, tmp_path / "soon", soon)
+    page = (tmp_path / "soon" / f"markets/1-{IDS[0]}/index.html").read_text()
+    assert f"Block time</dt><dd>{mined:%Y-%m-%d %H:%M} UTC" in page.replace("\n", "")
+    assert "30 hours" in page and "30 hours" in (tmp_path / "soon/index.html").read_text()
+    index = json.loads((tmp_path / "soon/api/v1/index.json").read_text())
+    assert index["markets"][0]["block_time"] == mined.isoformat()
+
+    build_site(reports, tmp_path / "late", mined + timedelta(days=STALE_DAYS, hours=1))
+    late = (tmp_path / "late/index.html").read_text()
+    assert f"{STALE_DAYS} days, older than {STALE_DAYS} days" in late
+
+
+def test_a_report_with_no_block_time_says_so(tmp_path):
+    report = _report(tmp_path, IDS[0], approved=False)
+    bare = report.documents.model_copy(update={"supply": None, "histories": {}})
+    assert block_time(report.model_copy(update={"documents": bare})) is None

@@ -130,7 +130,13 @@ protection is that reports reach `main` only through a reviewed pull request.
 
 Every page states the block, the generation time, the rule set and the disclaimer. The
 change history of a market lists each approved report and which findings appeared or went
-away since the one before.
+away since the one before, newest first.
+
+A market page also states the block's time and its age when the site was built. Both
+come from the block timestamp stored in the report, not from when the report was
+written. The index shows the age for every market and marks a block older than 14 days
+in words. A report with no document that records the block time says "Not recorded".
+`api/v1/index.json` carries the same time as `block_time`.
 
 Paths under `api/v1/` are stable. A change that breaks a consumer gets a new directory.
 
