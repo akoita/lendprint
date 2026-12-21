@@ -66,7 +66,9 @@ CI is **GitHub Actions** (`.github/workflows/ci.yml`): selective per changed mod
    tests.
 5. **No standing cloud infrastructure.** Cost is the binding constraint; environments are
    ephemeral (apply → smoke → destroy). No cloud environment currently exists — never assume a
-   deployed service is reachable. → ADR-001 in `fusion-prime-iac`.
+   deployed service is reachable. The one planned exception is the serverless history
+   warehouse in the [strategy](docs/01_Foundation/STRATEGY.md): no compute, pay per query,
+   hard budget cap, created through `fusion-prime-iac`. → ADR-001 in `fusion-prime-iac`.
 6. **Repo boundary:** application code, contracts, app CI, Dockerfiles, local stack here.
    All Terraform/cloud delivery in `fusion-prime-iac`. Don't recreate `infra/` here.
 7. **Branch + PR only, never commit to `main`.** `<type>/<id>-<kebab>`; AI commits carry a

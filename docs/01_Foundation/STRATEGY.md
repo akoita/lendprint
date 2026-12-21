@@ -10,11 +10,11 @@ choices is kept outside this public repository (hard rule 10).
 | Principle | What it means for a change |
 |---|---|
 | **Verification over coverage** | A new check is worth less than a check whose every fact a stranger can re-run. Each finding keeps its evidence: chain, block, target, calldata, result |
-| **Deterministic core, model at the edge** | Facts and rule results come from plain code with golden files. A model may word a finished report; it never produces a fact |
+| **Deterministic core, model at the edge** | Facts and rule results come from plain code with golden files. A model may word a finished report, or propose incidents, hypotheses and rules offline; it never produces a fact. A proposal counts only once deterministic code confirms it by backtest or simulation |
 | **Prove it on real incidents** | Rules are judged by backtests on past incidents, with the false-positive rate and the misses published |
 | **Depth before breadth** | One protocol and two chains, covered well, beat many covered thinly |
 | **Honest status** | Hard rules 1 to 4 in [AGENTS.md](../../AGENTS.md): nothing presented as working that is a stub, a mock or unmeasured |
-| **Cheap to run** | No standing cloud (hard rule 5). Everything runs on a laptop and in CI |
+| **Cheap to run** | No standing cloud compute (hard rule 5). Everything runs on a laptop and in CI. The one cloud dependency is a serverless history warehouse, queried in batch under a hard cost cap; its snapshots run on a laptop, and every fact built on it stays verifiable by RPC |
 
 ## Scope
 
@@ -23,10 +23,13 @@ choices is kept outside this public repository (hard rule 10).
 | Morpho markets and vaults | A second lending protocol |
 | Ethereum and Base | Other chains, L2s and non-EVM runtimes |
 | The three questions: price, control, exit | Tokenized real-world asset coverage |
-| Read-only reads of public chain state | Transactions, signing keys, an agent wallet |
+| Read-only reads of public chain state | Transactions, signing keys held by the desk or CI, an agent wallet |
+| Approvals signed by the owner on their own machine, checkable by anyone | Signed attestations published on chain |
+| A batch history warehouse of public chain events, with laptop snapshots | Streaming pipelines and standing services |
 | CLI, JSON reports, a static site, an MCP server, a `verify` command | Payments rails (x402), onchain agent registries (ERC-8004), a newsletter or digest |
 | The lending contract as a test range, with formal proofs | New contract features, cross-chain contract work |
-| One analyst agent behind deterministic checks | Multi-agent frameworks; agents for reading, stress or monitoring |
+| One analyst agent behind deterministic checks; offline model help for research, confirmed by deterministic checks | Multi-agent frameworks; agents for reading, stress or monitoring |
+| Statistical anomaly flags for a person's review | Ratings, default probabilities, price prediction; flags published as findings |
 
 A technology, chain or protocol being popular is not a reason to add it.
 
