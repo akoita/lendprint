@@ -1,0 +1,4402 @@
+{
+  "approval": null,
+  "block": 26678090,
+  "chain_id": 1,
+  "check_versions": {
+    "backing": "1.0.0",
+    "control": "1.2.0",
+    "exit": "1.2.0",
+    "liveness": "1.1.0",
+    "oracle": "1.3.0",
+    "supply": "1.0.0"
+  },
+  "checks": {
+    "collateral_backing": {
+      "backing": "read",
+      "backing_block": 26678090,
+      "check_version": "1.0.0",
+      "complete": true,
+      "depth": 0,
+      "layers": [
+        {
+          "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+          "bridges": [
+            "ccip 0x44835bbba9d40deda9b64858095ecfb2693c9449"
+          ],
+          "kind": "end",
+          "rate": null,
+          "rate_call": null,
+          "symbol": "PST",
+          "via": null
+        }
+      ],
+      "symbol": "PST",
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7"
+    },
+    "collateral_control": {
+      "check_version": "1.2.0",
+      "control": "read",
+      "control_block": 26678090,
+      "controllers": [],
+      "proxy": "not_detected",
+      "symbol": "PST",
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7"
+    },
+    "collateral_supply": {
+      "burned": "0",
+      "burns": 0,
+      "check_version": "1.0.0",
+      "largest_mint_bps": 0,
+      "minted": "0",
+      "mints": 0,
+      "net_change_bps": 0,
+      "supply": "read",
+      "supply_block": 26678090,
+      "symbol": "PST",
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+      "total_supply": "260838747668499",
+      "window_seconds": 86280
+    },
+    "exit": {
+      "available_liquidity": "7397986306394",
+      "check_version": "1.2.0",
+      "liquidation_incentive_bps": 438,
+      "positions": [],
+      "quote_block": 26678090,
+      "sales": [
+        {
+          "amount_in": "54946234590",
+          "amount_out": null,
+          "debt_repaid": "60822782460",
+          "oracle_value": "63489334510",
+          "pools": [],
+          "repays": null,
+          "shortfall_bps": null,
+          "size_bps": 10
+        },
+        {
+          "amount_in": "549462345907",
+          "amount_out": null,
+          "debt_repaid": "608227824605",
+          "oracle_value": "634893345100",
+          "pools": [],
+          "repays": null,
+          "shortfall_bps": null,
+          "size_bps": 100
+        },
+        {
+          "amount_in": "5494623459071",
+          "amount_out": null,
+          "debt_repaid": "6082278246058",
+          "oracle_value": "6348933451000",
+          "pools": [],
+          "repays": null,
+          "shortfall_bps": null,
+          "size_bps": 1000
+        }
+      ],
+      "total_borrow_assets": "63489334510001",
+      "total_supply_assets": "70887320816395",
+      "utilization_bps": 8956,
+      "vaults_supplied": 0
+    },
+    "feed_liveness": {
+      "check_version": "1.1.0",
+      "feeds": [
+        {
+          "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+          "age_seconds": 924,
+          "complete": true,
+          "covered_seconds": 1206912,
+          "description": "PST-USDC Exchange Rate (Calculated)",
+          "history": "read",
+          "history_block": 26678090,
+          "longest_gap_seconds": 3672,
+          "median_gap_seconds": 3624,
+          "role": "base_feed_1",
+          "rounds": 334,
+          "source": "/oracle/feeds/0"
+        },
+        {
+          "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+          "age_seconds": 79404,
+          "complete": true,
+          "covered_seconds": 1076760,
+          "description": "USDC / USD",
+          "history": "read",
+          "history_block": 26678090,
+          "longest_gap_seconds": 82848,
+          "median_gap_seconds": 82824,
+          "role": "base_feed_2",
+          "rounds": 14,
+          "source": "/oracle/feeds/1"
+        },
+        {
+          "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+          "age_seconds": 49836,
+          "complete": true,
+          "covered_seconds": 1123500,
+          "description": "PYUSD / USD",
+          "history": "read",
+          "history_block": 26678090,
+          "longest_gap_seconds": 86496,
+          "median_gap_seconds": 86412,
+          "role": "quote_feed_1",
+          "rounds": 14,
+          "source": "/oracle/feeds/2"
+        }
+      ],
+      "oracle": "0x39228d120b999e6f6918df162cef928beb954448",
+      "staleness_guard": "none"
+    },
+    "oracle_source": {
+      "check_version": "1.3.0",
+      "classification": "composite",
+      "legs": [
+        {
+          "category": "exchange_rate",
+          "pair": null,
+          "reason": "description names an exchange rate or NAV: 'PST-USDC Exchange Rate (Calculated)'",
+          "role": "base_feed_1",
+          "source": "/oracle/feeds/0"
+        },
+        {
+          "category": "market_price",
+          "pair": [
+            "USDC",
+            "USD"
+          ],
+          "reason": "Chainlink proxy for a trading pair: 'USDC / USD'",
+          "role": "base_feed_2",
+          "source": "/oracle/feeds/1"
+        },
+        {
+          "category": "market_price",
+          "pair": [
+            "PYUSD",
+            "USD"
+          ],
+          "reason": "Chainlink proxy for a trading pair: 'PYUSD / USD'",
+          "role": "quote_feed_1",
+          "source": "/oracle/feeds/2"
+        }
+      ],
+      "oracle": "0x39228d120b999e6f6918df162cef928beb954448"
+    }
+  },
+  "collateral": "PST",
+  "disclaimer": "Automated analysis of public chain state at one block. It can be wrong, incomplete or out of date. It is not financial, legal or investment advice.",
+  "documents": {
+    "backing": {
+      "block": 26678090,
+      "chain_id": 1,
+      "cycle": null,
+      "kind": "token_backing",
+      "layers": [
+        {
+          "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+          "bridges": [
+            {
+              "address": "0x44835bbba9d40deda9b64858095ecfb2693c9449",
+              "evidence": [
+                {
+                  "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                  "args": [],
+                  "call": "getCCIPAdmin()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000044835bbba9d40deda9b64858095ecfb2693c9449"
+                }
+              ],
+              "kind": "ccip",
+              "remote_token": null
+            }
+          ],
+          "decimals": 6,
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "totalSupply()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000ed3b40e60013"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "SY()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "yieldToken()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "asset()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "stETH()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "eETH()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "underlying()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "expiry": null,
+          "kind": "end",
+          "morpho_markets": null,
+          "rate": null,
+          "rate_call": null,
+          "symbol": "PST",
+          "total_assets": null,
+          "total_supply": "260838747668499",
+          "underlying": null,
+          "via": null
+        }
+      ],
+      "schema_version": "1.10.0",
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+      "truncated": false
+    },
+    "control": {
+      "block": 26678090,
+      "chain_id": 1,
+      "controllers": [],
+      "incomplete": [],
+      "kind": "token_control",
+      "not_found": [
+        "owner()",
+        "defaultAdmin()",
+        "authority()",
+        "masterMinter()",
+        "minter()",
+        "supplyController()",
+        "pauser()",
+        "blacklister()",
+        "rescuer()",
+        "getRoleMemberCount(bytes32)"
+      ],
+      "proxy": {
+        "admin": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+          "status": "unknown",
+          "value": null
+        },
+        "implementation": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+          "status": "unknown",
+          "value": null
+        },
+        "kind": "not_detected"
+      },
+      "role_events": null,
+      "schema_version": "1.10.0",
+      "symbol": {
+        "evidence": [
+          {
+            "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+            "args": [],
+            "call": "symbol()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000035053540000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "PST"
+      },
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7"
+    },
+    "histories": {
+      "0x4be50be32db1510240d542f77c5b36ca0d0965e6": {
+        "block": 26678090,
+        "block_timestamp": 1797848051,
+        "chain_id": 1,
+        "complete": true,
+        "description": {
+          "evidence": [
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [],
+              "call": "description()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000235053542d555344432045786368616e67652052617465202843616c63756c61746564290000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PST-USDC Exchange Rate (Calculated)"
+        },
+        "feed": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+        "kind": "feed_history",
+        "latest_round": {
+          "evidence": [
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec7000000000000000000000000000000000000000000000000000000000011a1e4000000000000000000000000000000000000000000000000000000006b28f84b000000000000000000000000000000000000000000000000000000006b28f8570000000000000000000000000000000000000000000000010000000000000ec7"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "answer": "1155556",
+            "answered_in_round": "18446744073709555399",
+            "round_id": "18446744073709555399",
+            "started_at": 1797847115,
+            "updated_at": 1797847127
+          }
+        },
+        "missing_rounds": 0,
+        "rounds": {
+          "evidence": [
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555066",
+                "18446744073709555399"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec7000000000000000000000000000000000000000000000000000000000011a1e4000000000000000000000000000000000000000000000000000000006b28f84b000000000000000000000000000000000000000000000000000000006b28f8570000000000000000000000000000000000000000000000010000000000000ec7"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555398"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec6000000000000000000000000000000000000000000000000000000000011a1db000000000000000000000000000000000000000000000000000000006b28ea3a000000000000000000000000000000000000000000000000000000006b28ea470000000000000000000000000000000000000000000000010000000000000ec6"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709551617"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000001000000000000000000000000000000000000000000000000000000000010de9c000000000000000000000000000000000000000000000000000000006a147226000000000000000000000000000000000000000000000000000000006a14723b0000000000000000000000000000000000000000000000010000000000000001"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709553508"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000100000000000007640000000000000000000000000000000000000000000000000000000000115708000000000000000000000000000000000000000000000000000000006ac06d66000000000000000000000000000000000000000000000000000000006ac06d7b0000000000000000000000000000000000000000000000010000000000000764"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709554453"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000b150000000000000000000000000000000000000000000000000000000000117c43000000000000000000000000000000000000000000000000000000006af4a96b000000000000000000000000000000000000000000000000000000006af4a9770000000000000000000000000000000000000000000000010000000000000b15"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709554926"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000cee0000000000000000000000000000000000000000000000000000000000118f0e000000000000000000000000000000000000000000000000000000006b0ed02c000000000000000000000000000000000000000000000000000000006b0ed03f0000000000000000000000000000000000000000000000010000000000000cee"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555162"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000dda000000000000000000000000000000000000000000000000000000000011986d000000000000000000000000000000000000000000000000000000006b1bdd5c000000000000000000000000000000000000000000000000000000006b1bdd730000000000000000000000000000000000000000000000010000000000000dda"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555044"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d6400000000000000000000000000000000000000000000000000000000001193ba000000000000000000000000000000000000000000000000000000006b155619000000000000000000000000000000000000000000000000000000006b1556370000000000000000000000000000000000000000000000010000000000000d64"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555103"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d9f0000000000000000000000000000000000000000000000000000000000119617000000000000000000000000000000000000000000000000000000006b1899df000000000000000000000000000000000000000000000000000000006b1899f30000000000000000000000000000000000000000000000010000000000000d9f"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555073"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d8100000000000000000000000000000000000000000000000000000000001194e1000000000000000000000000000000000000000000000000000000006b16f0c6000000000000000000000000000000000000000000000000000000006b16f0d70000000000000000000000000000000000000000000000010000000000000d81"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555058"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d72000000000000000000000000000000000000000000000000000000000011944c000000000000000000000000000000000000000000000000000000006b161c38000000000000000000000000000000000000000000000000000000006b161c4f0000000000000000000000000000000000000000000000010000000000000d72"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555065"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d790000000000000000000000000000000000000000000000000000000000119494000000000000000000000000000000000000000000000000000000006b167fa2000000000000000000000000000000000000000000000000000000006b167faf0000000000000000000000000000000000000000000000010000000000000d79"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555069"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d7d00000000000000000000000000000000000000000000000000000000001194be000000000000000000000000000000000000000000000000000000006b16b833000000000000000000000000000000000000000000000000000000006b16b8430000000000000000000000000000000000000000000000010000000000000d7d"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555067"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d7b00000000000000000000000000000000000000000000000000000000001194a8000000000000000000000000000000000000000000000000000000006b169bf3000000000000000000000000000000000000000000000000000000006b169bff0000000000000000000000000000000000000000000000010000000000000d7b"
+            },
+            {
+              "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+              "args": [
+                "18446744073709555066"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000010000000000000d7a0000000000000000000000000000000000000000000000000000000000119498000000000000000000000000000000000000000000000000000000006b168dc4000000000000000000000000000000000000000000000000000000006b168dd70000000000000000000000000000000000000000000000010000000000000d7a"
+            }
+          ],
+          "reason": "every round id from 18446744073709555066 to 18446744073709555399, read with getRoundData(uint80)",
+          "status": "ok",
+          "value": [
+            {
+              "answer": "1152152",
+              "round_id": "18446744073709555066",
+              "updated_at": 1796640215
+            },
+            {
+              "answer": "1152168",
+              "round_id": "18446744073709555067",
+              "updated_at": 1796643839
+            },
+            {
+              "answer": "1152176",
+              "round_id": "18446744073709555068",
+              "updated_at": 1796647451
+            },
+            {
+              "answer": "1152190",
+              "round_id": "18446744073709555069",
+              "updated_at": 1796651075
+            },
+            {
+              "answer": "1152198",
+              "round_id": "18446744073709555070",
+              "updated_at": 1796654711
+            },
+            {
+              "answer": "1152209",
+              "round_id": "18446744073709555071",
+              "updated_at": 1796658335
+            },
+            {
+              "answer": "1152211",
+              "round_id": "18446744073709555072",
+              "updated_at": 1796661935
+            },
+            {
+              "answer": "1152225",
+              "round_id": "18446744073709555073",
+              "updated_at": 1796665559
+            },
+            {
+              "answer": "1152235",
+              "round_id": "18446744073709555074",
+              "updated_at": 1796669195
+            },
+            {
+              "answer": "1152251",
+              "round_id": "18446744073709555075",
+              "updated_at": 1796672819
+            },
+            {
+              "answer": "1152259",
+              "round_id": "18446744073709555076",
+              "updated_at": 1796676455
+            },
+            {
+              "answer": "1152272",
+              "round_id": "18446744073709555077",
+              "updated_at": 1796680079
+            },
+            {
+              "answer": "1152279",
+              "round_id": "18446744073709555078",
+              "updated_at": 1796683679
+            },
+            {
+              "answer": "1152292",
+              "round_id": "18446744073709555079",
+              "updated_at": 1796687291
+            },
+            {
+              "answer": "1152299",
+              "round_id": "18446744073709555080",
+              "updated_at": 1796690915
+            },
+            {
+              "answer": "1152312",
+              "round_id": "18446744073709555081",
+              "updated_at": 1796694551
+            },
+            {
+              "answer": "1152321",
+              "round_id": "18446744073709555082",
+              "updated_at": 1796698187
+            },
+            {
+              "answer": "1152332",
+              "round_id": "18446744073709555083",
+              "updated_at": 1796701811
+            },
+            {
+              "answer": "1152342",
+              "round_id": "18446744073709555084",
+              "updated_at": 1796705447
+            },
+            {
+              "answer": "1152353",
+              "round_id": "18446744073709555085",
+              "updated_at": 1796709071
+            },
+            {
+              "answer": "1152353",
+              "round_id": "18446744073709555086",
+              "updated_at": 1796712671
+            },
+            {
+              "answer": "1152373",
+              "round_id": "18446744073709555087",
+              "updated_at": 1796716295
+            },
+            {
+              "answer": "1152380",
+              "round_id": "18446744073709555088",
+              "updated_at": 1796719919
+            },
+            {
+              "answer": "1152393",
+              "round_id": "18446744073709555089",
+              "updated_at": 1796723579
+            },
+            {
+              "answer": "1152404",
+              "round_id": "18446744073709555090",
+              "updated_at": 1796727203
+            },
+            {
+              "answer": "1152413",
+              "round_id": "18446744073709555091",
+              "updated_at": 1796730839
+            },
+            {
+              "answer": "1152424",
+              "round_id": "18446744073709555092",
+              "updated_at": 1796734463
+            },
+            {
+              "answer": "1152434",
+              "round_id": "18446744073709555093",
+              "updated_at": 1796738099
+            },
+            {
+              "answer": "1152445",
+              "round_id": "18446744073709555094",
+              "updated_at": 1796741747
+            },
+            {
+              "answer": "1152455",
+              "round_id": "18446744073709555095",
+              "updated_at": 1796745359
+            },
+            {
+              "answer": "1152455",
+              "round_id": "18446744073709555096",
+              "updated_at": 1796748995
+            },
+            {
+              "answer": "1152474",
+              "round_id": "18446744073709555097",
+              "updated_at": 1796752619
+            },
+            {
+              "answer": "1152474",
+              "round_id": "18446744073709555098",
+              "updated_at": 1796756255
+            },
+            {
+              "answer": "1152494",
+              "round_id": "18446744073709555099",
+              "updated_at": 1796759891
+            },
+            {
+              "answer": "1152502",
+              "round_id": "18446744073709555100",
+              "updated_at": 1796763515
+            },
+            {
+              "answer": "1152515",
+              "round_id": "18446744073709555101",
+              "updated_at": 1796767127
+            },
+            {
+              "answer": "1152521",
+              "round_id": "18446744073709555102",
+              "updated_at": 1796770751
+            },
+            {
+              "answer": "1152535",
+              "round_id": "18446744073709555103",
+              "updated_at": 1796774387
+            },
+            {
+              "answer": "1152545",
+              "round_id": "18446744073709555104",
+              "updated_at": 1796778035
+            },
+            {
+              "answer": "1152555",
+              "round_id": "18446744073709555105",
+              "updated_at": 1796781647
+            },
+            {
+              "answer": "1152563",
+              "round_id": "18446744073709555106",
+              "updated_at": 1796785283
+            },
+            {
+              "answer": "1152575",
+              "round_id": "18446744073709555107",
+              "updated_at": 1796788907
+            },
+            {
+              "answer": "1152575",
+              "round_id": "18446744073709555108",
+              "updated_at": 1796792543
+            },
+            {
+              "answer": "1152596",
+              "round_id": "18446744073709555109",
+              "updated_at": 1796796167
+            },
+            {
+              "answer": "1152604",
+              "round_id": "18446744073709555110",
+              "updated_at": 1796799779
+            },
+            {
+              "answer": "1152616",
+              "round_id": "18446744073709555111",
+              "updated_at": 1796803403
+            },
+            {
+              "answer": "1152623",
+              "round_id": "18446744073709555112",
+              "updated_at": 1796807027
+            },
+            {
+              "answer": "1152636",
+              "round_id": "18446744073709555113",
+              "updated_at": 1796810651
+            },
+            {
+              "answer": "1152645",
+              "round_id": "18446744073709555114",
+              "updated_at": 1796814287
+            },
+            {
+              "answer": "1152659",
+              "round_id": "18446744073709555115",
+              "updated_at": 1796817923
+            },
+            {
+              "answer": "1152662",
+              "round_id": "18446744073709555116",
+              "updated_at": 1796821547
+            },
+            {
+              "answer": "1152679",
+              "round_id": "18446744073709555117",
+              "updated_at": 1796825183
+            },
+            {
+              "answer": "1152689",
+              "round_id": "18446744073709555118",
+              "updated_at": 1796828807
+            },
+            {
+              "answer": "1152699",
+              "round_id": "18446744073709555119",
+              "updated_at": 1796832419
+            },
+            {
+              "answer": "1152705",
+              "round_id": "18446744073709555120",
+              "updated_at": 1796836043
+            },
+            {
+              "answer": "1152717",
+              "round_id": "18446744073709555121",
+              "updated_at": 1796839679
+            },
+            {
+              "answer": "1152725",
+              "round_id": "18446744073709555122",
+              "updated_at": 1796843315
+            },
+            {
+              "answer": "1152739",
+              "round_id": "18446744073709555123",
+              "updated_at": 1796846939
+            },
+            {
+              "answer": "1152749",
+              "round_id": "18446744073709555124",
+              "updated_at": 1796850551
+            },
+            {
+              "answer": "1152760",
+              "round_id": "18446744073709555125",
+              "updated_at": 1796854175
+            },
+            {
+              "answer": "1152764",
+              "round_id": "18446744073709555126",
+              "updated_at": 1796857787
+            },
+            {
+              "answer": "1152780",
+              "round_id": "18446744073709555127",
+              "updated_at": 1796861411
+            },
+            {
+              "answer": "1152788",
+              "round_id": "18446744073709555128",
+              "updated_at": 1796865047
+            },
+            {
+              "answer": "1152799",
+              "round_id": "18446744073709555129",
+              "updated_at": 1796868671
+            },
+            {
+              "answer": "1152806",
+              "round_id": "18446744073709555130",
+              "updated_at": 1796872271
+            },
+            {
+              "answer": "1152819",
+              "round_id": "18446744073709555131",
+              "updated_at": 1796875883
+            },
+            {
+              "answer": "1152829",
+              "round_id": "18446744073709555132",
+              "updated_at": 1796879507
+            },
+            {
+              "answer": "1152839",
+              "round_id": "18446744073709555133",
+              "updated_at": 1796883143
+            },
+            {
+              "answer": "1152850",
+              "round_id": "18446744073709555134",
+              "updated_at": 1796886767
+            },
+            {
+              "answer": "1152859",
+              "round_id": "18446744073709555135",
+              "updated_at": 1796890367
+            },
+            {
+              "answer": "1152866",
+              "round_id": "18446744073709555136",
+              "updated_at": 1796893979
+            },
+            {
+              "answer": "1152882",
+              "round_id": "18446744073709555137",
+              "updated_at": 1796897603
+            },
+            {
+              "answer": "1152890",
+              "round_id": "18446744073709555138",
+              "updated_at": 1796901239
+            },
+            {
+              "answer": "1152902",
+              "round_id": "18446744073709555139",
+              "updated_at": 1796904875
+            },
+            {
+              "answer": "1152914",
+              "round_id": "18446744073709555140",
+              "updated_at": 1796908499
+            },
+            {
+              "answer": "1152921",
+              "round_id": "18446744073709555141",
+              "updated_at": 1796912135
+            },
+            {
+              "answer": "1152933",
+              "round_id": "18446744073709555142",
+              "updated_at": 1796915759
+            },
+            {
+              "answer": "1152940",
+              "round_id": "18446744073709555143",
+              "updated_at": 1796919395
+            },
+            {
+              "answer": "1152949",
+              "round_id": "18446744073709555144",
+              "updated_at": 1796923019
+            },
+            {
+              "answer": "1152964",
+              "round_id": "18446744073709555145",
+              "updated_at": 1796926631
+            },
+            {
+              "answer": "1152964",
+              "round_id": "18446744073709555146",
+              "updated_at": 1796930255
+            },
+            {
+              "answer": "1152985",
+              "round_id": "18446744073709555147",
+              "updated_at": 1796933891
+            },
+            {
+              "answer": "1152993",
+              "round_id": "18446744073709555148",
+              "updated_at": 1796937527
+            },
+            {
+              "answer": "1153001",
+              "round_id": "18446744073709555149",
+              "updated_at": 1796941151
+            },
+            {
+              "answer": "1153001",
+              "round_id": "18446744073709555150",
+              "updated_at": 1796944787
+            },
+            {
+              "answer": "1153023",
+              "round_id": "18446744073709555151",
+              "updated_at": 1796948411
+            },
+            {
+              "answer": "1153035",
+              "round_id": "18446744073709555152",
+              "updated_at": 1796952011
+            },
+            {
+              "answer": "1153045",
+              "round_id": "18446744073709555153",
+              "updated_at": 1796955635
+            },
+            {
+              "answer": "1153049",
+              "round_id": "18446744073709555154",
+              "updated_at": 1796959247
+            },
+            {
+              "answer": "1153061",
+              "round_id": "18446744073709555155",
+              "updated_at": 1796962883
+            },
+            {
+              "answer": "1153075",
+              "round_id": "18446744073709555156",
+              "updated_at": 1796966519
+            },
+            {
+              "answer": "1153082",
+              "round_id": "18446744073709555157",
+              "updated_at": 1796970143
+            },
+            {
+              "answer": "1153094",
+              "round_id": "18446744073709555158",
+              "updated_at": 1796973779
+            },
+            {
+              "answer": "1153108",
+              "round_id": "18446744073709555159",
+              "updated_at": 1796977403
+            },
+            {
+              "answer": "1153114",
+              "round_id": "18446744073709555160",
+              "updated_at": 1796981039
+            },
+            {
+              "answer": "1153122",
+              "round_id": "18446744073709555161",
+              "updated_at": 1796984663
+            },
+            {
+              "answer": "1153133",
+              "round_id": "18446744073709555162",
+              "updated_at": 1796988275
+            },
+            {
+              "answer": "1153149",
+              "round_id": "18446744073709555163",
+              "updated_at": 1796991899
+            },
+            {
+              "answer": "1153159",
+              "round_id": "18446744073709555164",
+              "updated_at": 1796995523
+            },
+            {
+              "answer": "1153169",
+              "round_id": "18446744073709555165",
+              "updated_at": 1796999147
+            },
+            {
+              "answer": "1153170",
+              "round_id": "18446744073709555166",
+              "updated_at": 1797002759
+            },
+            {
+              "answer": "1153185",
+              "round_id": "18446744073709555167",
+              "updated_at": 1797006383
+            },
+            {
+              "answer": "1153191",
+              "round_id": "18446744073709555168",
+              "updated_at": 1797010019
+            },
+            {
+              "answer": "1153204",
+              "round_id": "18446744073709555169",
+              "updated_at": 1797013643
+            },
+            {
+              "answer": "1153204",
+              "round_id": "18446744073709555170",
+              "updated_at": 1797017279
+            },
+            {
+              "answer": "1153224",
+              "round_id": "18446744073709555171",
+              "updated_at": 1797020915
+            },
+            {
+              "answer": "1153233",
+              "round_id": "18446744073709555172",
+              "updated_at": 1797024539
+            },
+            {
+              "answer": "1153249",
+              "round_id": "18446744073709555173",
+              "updated_at": 1797028175
+            },
+            {
+              "answer": "1153257",
+              "round_id": "18446744073709555174",
+              "updated_at": 1797031799
+            },
+            {
+              "answer": "1153270",
+              "round_id": "18446744073709555175",
+              "updated_at": 1797035399
+            },
+            {
+              "answer": "1153280",
+              "round_id": "18446744073709555176",
+              "updated_at": 1797038999
+            },
+            {
+              "answer": "1153290",
+              "round_id": "18446744073709555177",
+              "updated_at": 1797042599
+            },
+            {
+              "answer": "1153299",
+              "round_id": "18446744073709555178",
+              "updated_at": 1797046211
+            },
+            {
+              "answer": "1153309",
+              "round_id": "18446744073709555179",
+              "updated_at": 1797049835
+            },
+            {
+              "answer": "1153322",
+              "round_id": "18446744073709555180",
+              "updated_at": 1797053435
+            },
+            {
+              "answer": "1153325",
+              "round_id": "18446744073709555181",
+              "updated_at": 1797057047
+            },
+            {
+              "answer": "1153341",
+              "round_id": "18446744073709555182",
+              "updated_at": 1797060671
+            },
+            {
+              "answer": "1153345",
+              "round_id": "18446744073709555183",
+              "updated_at": 1797064307
+            },
+            {
+              "answer": "1153362",
+              "round_id": "18446744073709555184",
+              "updated_at": 1797067931
+            },
+            {
+              "answer": "1153372",
+              "round_id": "18446744073709555185",
+              "updated_at": 1797071531
+            },
+            {
+              "answer": "1153376",
+              "round_id": "18446744073709555186",
+              "updated_at": 1797075143
+            },
+            {
+              "answer": "1153392",
+              "round_id": "18446744073709555187",
+              "updated_at": 1797078767
+            },
+            {
+              "answer": "1153397",
+              "round_id": "18446744073709555188",
+              "updated_at": 1797082403
+            },
+            {
+              "answer": "1153414",
+              "round_id": "18446744073709555189",
+              "updated_at": 1797086027
+            },
+            {
+              "answer": "1153422",
+              "round_id": "18446744073709555190",
+              "updated_at": 1797089627
+            },
+            {
+              "answer": "1153426",
+              "round_id": "18446744073709555191",
+              "updated_at": 1797093227
+            },
+            {
+              "answer": "1153442",
+              "round_id": "18446744073709555192",
+              "updated_at": 1797096839
+            },
+            {
+              "answer": "1153454",
+              "round_id": "18446744073709555193",
+              "updated_at": 1797100463
+            },
+            {
+              "answer": "1153454",
+              "round_id": "18446744073709555194",
+              "updated_at": 1797104099
+            },
+            {
+              "answer": "1153475",
+              "round_id": "18446744073709555195",
+              "updated_at": 1797107735
+            },
+            {
+              "answer": "1153484",
+              "round_id": "18446744073709555196",
+              "updated_at": 1797111359
+            },
+            {
+              "answer": "1153488",
+              "round_id": "18446744073709555197",
+              "updated_at": 1797114995
+            },
+            {
+              "answer": "1153504",
+              "round_id": "18446744073709555198",
+              "updated_at": 1797118631
+            },
+            {
+              "answer": "1153513",
+              "round_id": "18446744073709555199",
+              "updated_at": 1797122255
+            },
+            {
+              "answer": "1153513",
+              "round_id": "18446744073709555200",
+              "updated_at": 1797125891
+            },
+            {
+              "answer": "1153535",
+              "round_id": "18446744073709555201",
+              "updated_at": 1797129515
+            },
+            {
+              "answer": "1153535",
+              "round_id": "18446744073709555202",
+              "updated_at": 1797133151
+            },
+            {
+              "answer": "1153548",
+              "round_id": "18446744073709555203",
+              "updated_at": 1797136775
+            },
+            {
+              "answer": "1153560",
+              "round_id": "18446744073709555204",
+              "updated_at": 1797140399
+            },
+            {
+              "answer": "1153571",
+              "round_id": "18446744073709555205",
+              "updated_at": 1797144011
+            },
+            {
+              "answer": "1153571",
+              "round_id": "18446744073709555206",
+              "updated_at": 1797147647
+            },
+            {
+              "answer": "1153596",
+              "round_id": "18446744073709555207",
+              "updated_at": 1797151271
+            },
+            {
+              "answer": "1153605",
+              "round_id": "18446744073709555208",
+              "updated_at": 1797154871
+            },
+            {
+              "answer": "1153617",
+              "round_id": "18446744073709555209",
+              "updated_at": 1797158483
+            },
+            {
+              "answer": "1153617",
+              "round_id": "18446744073709555210",
+              "updated_at": 1797162107
+            },
+            {
+              "answer": "1153637",
+              "round_id": "18446744073709555211",
+              "updated_at": 1797165743
+            },
+            {
+              "answer": "1153644",
+              "round_id": "18446744073709555212",
+              "updated_at": 1797169367
+            },
+            {
+              "answer": "1153657",
+              "round_id": "18446744073709555213",
+              "updated_at": 1797172967
+            },
+            {
+              "answer": "1153657",
+              "round_id": "18446744073709555214",
+              "updated_at": 1797176579
+            },
+            {
+              "answer": "1153669",
+              "round_id": "18446744073709555215",
+              "updated_at": 1797180203
+            },
+            {
+              "answer": "1153681",
+              "round_id": "18446744073709555216",
+              "updated_at": 1797183839
+            },
+            {
+              "answer": "1153695",
+              "round_id": "18446744073709555217",
+              "updated_at": 1797187463
+            },
+            {
+              "answer": "1153707",
+              "round_id": "18446744073709555218",
+              "updated_at": 1797191075
+            },
+            {
+              "answer": "1153718",
+              "round_id": "18446744073709555219",
+              "updated_at": 1797194699
+            },
+            {
+              "answer": "1153723",
+              "round_id": "18446744073709555220",
+              "updated_at": 1797198359
+            },
+            {
+              "answer": "1153730",
+              "round_id": "18446744073709555221",
+              "updated_at": 1797201995
+            },
+            {
+              "answer": "1153730",
+              "round_id": "18446744073709555222",
+              "updated_at": 1797205619
+            },
+            {
+              "answer": "1153757",
+              "round_id": "18446744073709555223",
+              "updated_at": 1797209231
+            },
+            {
+              "answer": "1153771",
+              "round_id": "18446744073709555224",
+              "updated_at": 1797212855
+            },
+            {
+              "answer": "1153779",
+              "round_id": "18446744073709555225",
+              "updated_at": 1797216491
+            },
+            {
+              "answer": "1153791",
+              "round_id": "18446744073709555226",
+              "updated_at": 1797220115
+            },
+            {
+              "answer": "1153792",
+              "round_id": "18446744073709555227",
+              "updated_at": 1797223715
+            },
+            {
+              "answer": "1153811",
+              "round_id": "18446744073709555228",
+              "updated_at": 1797227327
+            },
+            {
+              "answer": "1153812",
+              "round_id": "18446744073709555229",
+              "updated_at": 1797230951
+            },
+            {
+              "answer": "1153832",
+              "round_id": "18446744073709555230",
+              "updated_at": 1797234587
+            },
+            {
+              "answer": "1153841",
+              "round_id": "18446744073709555231",
+              "updated_at": 1797238211
+            },
+            {
+              "answer": "1153852",
+              "round_id": "18446744073709555232",
+              "updated_at": 1797241823
+            },
+            {
+              "answer": "1153852",
+              "round_id": "18446744073709555233",
+              "updated_at": 1797245447
+            },
+            {
+              "answer": "1153872",
+              "round_id": "18446744073709555234",
+              "updated_at": 1797249083
+            },
+            {
+              "answer": "1153878",
+              "round_id": "18446744073709555235",
+              "updated_at": 1797252707
+            },
+            {
+              "answer": "1153892",
+              "round_id": "18446744073709555236",
+              "updated_at": 1797256307
+            },
+            {
+              "answer": "1153900",
+              "round_id": "18446744073709555237",
+              "updated_at": 1797259919
+            },
+            {
+              "answer": "1153913",
+              "round_id": "18446744073709555238",
+              "updated_at": 1797263555
+            },
+            {
+              "answer": "1153919",
+              "round_id": "18446744073709555239",
+              "updated_at": 1797267167
+            },
+            {
+              "answer": "1153933",
+              "round_id": "18446744073709555240",
+              "updated_at": 1797270803
+            },
+            {
+              "answer": "1153933",
+              "round_id": "18446744073709555241",
+              "updated_at": 1797274427
+            },
+            {
+              "answer": "1153953",
+              "round_id": "18446744073709555242",
+              "updated_at": 1797278039
+            },
+            {
+              "answer": "1153961",
+              "round_id": "18446744073709555243",
+              "updated_at": 1797281651
+            },
+            {
+              "answer": "1153975",
+              "round_id": "18446744073709555244",
+              "updated_at": 1797285287
+            },
+            {
+              "answer": "1153985",
+              "round_id": "18446744073709555245",
+              "updated_at": 1797288911
+            },
+            {
+              "answer": "1153994",
+              "round_id": "18446744073709555246",
+              "updated_at": 1797292547
+            },
+            {
+              "answer": "1154000",
+              "round_id": "18446744073709555247",
+              "updated_at": 1797296183
+            },
+            {
+              "answer": "1154014",
+              "round_id": "18446744073709555248",
+              "updated_at": 1797299807
+            },
+            {
+              "answer": "1154024",
+              "round_id": "18446744073709555249",
+              "updated_at": 1797303443
+            },
+            {
+              "answer": "1154034",
+              "round_id": "18446744073709555250",
+              "updated_at": 1797307067
+            },
+            {
+              "answer": "1154045",
+              "round_id": "18446744073709555251",
+              "updated_at": 1797310703
+            },
+            {
+              "answer": "1154056",
+              "round_id": "18446744073709555252",
+              "updated_at": 1797314327
+            },
+            {
+              "answer": "1154066",
+              "round_id": "18446744073709555253",
+              "updated_at": 1797317939
+            },
+            {
+              "answer": "1154075",
+              "round_id": "18446744073709555254",
+              "updated_at": 1797321563
+            },
+            {
+              "answer": "1154086",
+              "round_id": "18446744073709555255",
+              "updated_at": 1797325199
+            },
+            {
+              "answer": "1154095",
+              "round_id": "18446744073709555256",
+              "updated_at": 1797328823
+            },
+            {
+              "answer": "1154103",
+              "round_id": "18446744073709555257",
+              "updated_at": 1797332435
+            },
+            {
+              "answer": "1154115",
+              "round_id": "18446744073709555258",
+              "updated_at": 1797336059
+            },
+            {
+              "answer": "1154128",
+              "round_id": "18446744073709555259",
+              "updated_at": 1797339695
+            },
+            {
+              "answer": "1154136",
+              "round_id": "18446744073709555260",
+              "updated_at": 1797343319
+            },
+            {
+              "answer": "1154144",
+              "round_id": "18446744073709555261",
+              "updated_at": 1797346931
+            },
+            {
+              "answer": "1154156",
+              "round_id": "18446744073709555262",
+              "updated_at": 1797350555
+            },
+            {
+              "answer": "1154156",
+              "round_id": "18446744073709555263",
+              "updated_at": 1797354191
+            },
+            {
+              "answer": "1154179",
+              "round_id": "18446744073709555264",
+              "updated_at": 1797357815
+            },
+            {
+              "answer": "1154179",
+              "round_id": "18446744073709555265",
+              "updated_at": 1797361427
+            },
+            {
+              "answer": "1154198",
+              "round_id": "18446744073709555266",
+              "updated_at": 1797365051
+            },
+            {
+              "answer": "1154205",
+              "round_id": "18446744073709555267",
+              "updated_at": 1797368675
+            },
+            {
+              "answer": "1154217",
+              "round_id": "18446744073709555268",
+              "updated_at": 1797372299
+            },
+            {
+              "answer": "1154217",
+              "round_id": "18446744073709555269",
+              "updated_at": 1797375935
+            },
+            {
+              "answer": "1154239",
+              "round_id": "18446744073709555270",
+              "updated_at": 1797379547
+            },
+            {
+              "answer": "1154249",
+              "round_id": "18446744073709555271",
+              "updated_at": 1797383183
+            },
+            {
+              "answer": "1154257",
+              "round_id": "18446744073709555272",
+              "updated_at": 1797386807
+            },
+            {
+              "answer": "1154265",
+              "round_id": "18446744073709555273",
+              "updated_at": 1797390419
+            },
+            {
+              "answer": "1154278",
+              "round_id": "18446744073709555274",
+              "updated_at": 1797394043
+            },
+            {
+              "answer": "1154278",
+              "round_id": "18446744073709555275",
+              "updated_at": 1797397679
+            },
+            {
+              "answer": "1154298",
+              "round_id": "18446744073709555276",
+              "updated_at": 1797401303
+            },
+            {
+              "answer": "1154309",
+              "round_id": "18446744073709555277",
+              "updated_at": 1797404903
+            },
+            {
+              "answer": "1154318",
+              "round_id": "18446744073709555278",
+              "updated_at": 1797408515
+            },
+            {
+              "answer": "1154326",
+              "round_id": "18446744073709555279",
+              "updated_at": 1797412139
+            },
+            {
+              "answer": "1154339",
+              "round_id": "18446744073709555280",
+              "updated_at": 1797415775
+            },
+            {
+              "answer": "1154352",
+              "round_id": "18446744073709555281",
+              "updated_at": 1797419411
+            },
+            {
+              "answer": "1154362",
+              "round_id": "18446744073709555282",
+              "updated_at": 1797423035
+            },
+            {
+              "answer": "1154362",
+              "round_id": "18446744073709555283",
+              "updated_at": 1797426671
+            },
+            {
+              "answer": "1154379",
+              "round_id": "18446744073709555284",
+              "updated_at": 1797430295
+            },
+            {
+              "answer": "1154387",
+              "round_id": "18446744073709555285",
+              "updated_at": 1797433931
+            },
+            {
+              "answer": "1154399",
+              "round_id": "18446744073709555286",
+              "updated_at": 1797437555
+            },
+            {
+              "answer": "1154411",
+              "round_id": "18446744073709555287",
+              "updated_at": 1797441167
+            },
+            {
+              "answer": "1154421",
+              "round_id": "18446744073709555288",
+              "updated_at": 1797444791
+            },
+            {
+              "answer": "1154428",
+              "round_id": "18446744073709555289",
+              "updated_at": 1797448427
+            },
+            {
+              "answer": "1154440",
+              "round_id": "18446744073709555290",
+              "updated_at": 1797452051
+            },
+            {
+              "answer": "1154452",
+              "round_id": "18446744073709555291",
+              "updated_at": 1797455663
+            },
+            {
+              "answer": "1154460",
+              "round_id": "18446744073709555292",
+              "updated_at": 1797459287
+            },
+            {
+              "answer": "1154470",
+              "round_id": "18446744073709555293",
+              "updated_at": 1797462923
+            },
+            {
+              "answer": "1154483",
+              "round_id": "18446744073709555294",
+              "updated_at": 1797466547
+            },
+            {
+              "answer": "1154487",
+              "round_id": "18446744073709555295",
+              "updated_at": 1797470159
+            },
+            {
+              "answer": "1154501",
+              "round_id": "18446744073709555296",
+              "updated_at": 1797473783
+            },
+            {
+              "answer": "1154512",
+              "round_id": "18446744073709555297",
+              "updated_at": 1797477419
+            },
+            {
+              "answer": "1154521",
+              "round_id": "18446744073709555298",
+              "updated_at": 1797481043
+            },
+            {
+              "answer": "1154521",
+              "round_id": "18446744073709555299",
+              "updated_at": 1797484679
+            },
+            {
+              "answer": "1154546",
+              "round_id": "18446744073709555300",
+              "updated_at": 1797488315
+            },
+            {
+              "answer": "1154546",
+              "round_id": "18446744073709555301",
+              "updated_at": 1797491939
+            },
+            {
+              "answer": "1154565",
+              "round_id": "18446744073709555302",
+              "updated_at": 1797495575
+            },
+            {
+              "answer": "1154573",
+              "round_id": "18446744073709555303",
+              "updated_at": 1797499199
+            },
+            {
+              "answer": "1154582",
+              "round_id": "18446744073709555304",
+              "updated_at": 1797502811
+            },
+            {
+              "answer": "1154582",
+              "round_id": "18446744073709555305",
+              "updated_at": 1797506435
+            },
+            {
+              "answer": "1154605",
+              "round_id": "18446744073709555306",
+              "updated_at": 1797510071
+            },
+            {
+              "answer": "1154616",
+              "round_id": "18446744073709555307",
+              "updated_at": 1797513683
+            },
+            {
+              "answer": "1154623",
+              "round_id": "18446744073709555308",
+              "updated_at": 1797517319
+            },
+            {
+              "answer": "1154631",
+              "round_id": "18446744073709555309",
+              "updated_at": 1797520943
+            },
+            {
+              "answer": "1154647",
+              "round_id": "18446744073709555310",
+              "updated_at": 1797524555
+            },
+            {
+              "answer": "1154658",
+              "round_id": "18446744073709555311",
+              "updated_at": 1797528179
+            },
+            {
+              "answer": "1154666",
+              "round_id": "18446744073709555312",
+              "updated_at": 1797531815
+            },
+            {
+              "answer": "1154666",
+              "round_id": "18446744073709555313",
+              "updated_at": 1797535439
+            },
+            {
+              "answer": "1154689",
+              "round_id": "18446744073709555314",
+              "updated_at": 1797539051
+            },
+            {
+              "answer": "1154697",
+              "round_id": "18446744073709555315",
+              "updated_at": 1797542675
+            },
+            {
+              "answer": "1154704",
+              "round_id": "18446744073709555316",
+              "updated_at": 1797546311
+            },
+            {
+              "answer": "1154720",
+              "round_id": "18446744073709555317",
+              "updated_at": 1797549923
+            },
+            {
+              "answer": "1154730",
+              "round_id": "18446744073709555318",
+              "updated_at": 1797553523
+            },
+            {
+              "answer": "1154730",
+              "round_id": "18446744073709555319",
+              "updated_at": 1797557135
+            },
+            {
+              "answer": "1154750",
+              "round_id": "18446744073709555320",
+              "updated_at": 1797560759
+            },
+            {
+              "answer": "1154753",
+              "round_id": "18446744073709555321",
+              "updated_at": 1797564395
+            },
+            {
+              "answer": "1154765",
+              "round_id": "18446744073709555322",
+              "updated_at": 1797568019
+            },
+            {
+              "answer": "1154776",
+              "round_id": "18446744073709555323",
+              "updated_at": 1797571619
+            },
+            {
+              "answer": "1154789",
+              "round_id": "18446744073709555324",
+              "updated_at": 1797575231
+            },
+            {
+              "answer": "1154789",
+              "round_id": "18446744073709555325",
+              "updated_at": 1797578855
+            },
+            {
+              "answer": "1154807",
+              "round_id": "18446744073709555326",
+              "updated_at": 1797582491
+            },
+            {
+              "answer": "1154817",
+              "round_id": "18446744073709555327",
+              "updated_at": 1797586115
+            },
+            {
+              "answer": "1154828",
+              "round_id": "18446744073709555328",
+              "updated_at": 1797589727
+            },
+            {
+              "answer": "1154828",
+              "round_id": "18446744073709555329",
+              "updated_at": 1797593351
+            },
+            {
+              "answer": "1154852",
+              "round_id": "18446744073709555330",
+              "updated_at": 1797596987
+            },
+            {
+              "answer": "1154854",
+              "round_id": "18446744073709555331",
+              "updated_at": 1797600611
+            },
+            {
+              "answer": "1154866",
+              "round_id": "18446744073709555332",
+              "updated_at": 1797604223
+            },
+            {
+              "answer": "1154874",
+              "round_id": "18446744073709555333",
+              "updated_at": 1797607847
+            },
+            {
+              "answer": "1154892",
+              "round_id": "18446744073709555334",
+              "updated_at": 1797611483
+            },
+            {
+              "answer": "1154901",
+              "round_id": "18446744073709555335",
+              "updated_at": 1797615107
+            },
+            {
+              "answer": "1154907",
+              "round_id": "18446744073709555336",
+              "updated_at": 1797618719
+            },
+            {
+              "answer": "1154907",
+              "round_id": "18446744073709555337",
+              "updated_at": 1797622343
+            },
+            {
+              "answer": "1154932",
+              "round_id": "18446744073709555338",
+              "updated_at": 1797625979
+            },
+            {
+              "answer": "1154938",
+              "round_id": "18446744073709555339",
+              "updated_at": 1797629603
+            },
+            {
+              "answer": "1154955",
+              "round_id": "18446744073709555340",
+              "updated_at": 1797633215
+            },
+            {
+              "answer": "1154958",
+              "round_id": "18446744073709555341",
+              "updated_at": 1797636839
+            },
+            {
+              "answer": "1154970",
+              "round_id": "18446744073709555342",
+              "updated_at": 1797640475
+            },
+            {
+              "answer": "1154977",
+              "round_id": "18446744073709555343",
+              "updated_at": 1797644147
+            },
+            {
+              "answer": "1154991",
+              "round_id": "18446744073709555344",
+              "updated_at": 1797647759
+            },
+            {
+              "answer": "1155001",
+              "round_id": "18446744073709555345",
+              "updated_at": 1797651371
+            },
+            {
+              "answer": "1155008",
+              "round_id": "18446744073709555346",
+              "updated_at": 1797654995
+            },
+            {
+              "answer": "1155024",
+              "round_id": "18446744073709555347",
+              "updated_at": 1797658631
+            },
+            {
+              "answer": "1155028",
+              "round_id": "18446744073709555348",
+              "updated_at": 1797662255
+            },
+            {
+              "answer": "1155046",
+              "round_id": "18446744073709555349",
+              "updated_at": 1797665855
+            },
+            {
+              "answer": "1155057",
+              "round_id": "18446744073709555350",
+              "updated_at": 1797669467
+            },
+            {
+              "answer": "1155057",
+              "round_id": "18446744073709555351",
+              "updated_at": 1797673091
+            },
+            {
+              "answer": "1155077",
+              "round_id": "18446744073709555352",
+              "updated_at": 1797676727
+            },
+            {
+              "answer": "1155077",
+              "round_id": "18446744073709555353",
+              "updated_at": 1797680351
+            },
+            {
+              "answer": "1155095",
+              "round_id": "18446744073709555354",
+              "updated_at": 1797683963
+            },
+            {
+              "answer": "1155095",
+              "round_id": "18446744073709555355",
+              "updated_at": 1797687587
+            },
+            {
+              "answer": "1155118",
+              "round_id": "18446744073709555356",
+              "updated_at": 1797691223
+            },
+            {
+              "answer": "1155124",
+              "round_id": "18446744073709555357",
+              "updated_at": 1797694847
+            },
+            {
+              "answer": "1155130",
+              "round_id": "18446744073709555358",
+              "updated_at": 1797698447
+            },
+            {
+              "answer": "1155141",
+              "round_id": "18446744073709555359",
+              "updated_at": 1797702059
+            },
+            {
+              "answer": "1155150",
+              "round_id": "18446744073709555360",
+              "updated_at": 1797705683
+            },
+            {
+              "answer": "1155162",
+              "round_id": "18446744073709555361",
+              "updated_at": 1797709319
+            },
+            {
+              "answer": "1155179",
+              "round_id": "18446744073709555362",
+              "updated_at": 1797712955
+            },
+            {
+              "answer": "1155179",
+              "round_id": "18446744073709555363",
+              "updated_at": 1797716579
+            },
+            {
+              "answer": "1155191",
+              "round_id": "18446744073709555364",
+              "updated_at": 1797720203
+            },
+            {
+              "answer": "1155191",
+              "round_id": "18446744073709555365",
+              "updated_at": 1797723827
+            },
+            {
+              "answer": "1155213",
+              "round_id": "18446744073709555366",
+              "updated_at": 1797727463
+            },
+            {
+              "answer": "1155213",
+              "round_id": "18446744073709555367",
+              "updated_at": 1797731087
+            },
+            {
+              "answer": "1155240",
+              "round_id": "18446744073709555368",
+              "updated_at": 1797734699
+            },
+            {
+              "answer": "1155240",
+              "round_id": "18446744073709555369",
+              "updated_at": 1797738323
+            },
+            {
+              "answer": "1155252",
+              "round_id": "18446744073709555370",
+              "updated_at": 1797741959
+            },
+            {
+              "answer": "1155271",
+              "round_id": "18446744073709555371",
+              "updated_at": 1797745583
+            },
+            {
+              "answer": "1155276",
+              "round_id": "18446744073709555372",
+              "updated_at": 1797749195
+            },
+            {
+              "answer": "1155290",
+              "round_id": "18446744073709555373",
+              "updated_at": 1797752819
+            },
+            {
+              "answer": "1155301",
+              "round_id": "18446744073709555374",
+              "updated_at": 1797756455
+            },
+            {
+              "answer": "1155313",
+              "round_id": "18446744073709555375",
+              "updated_at": 1797760079
+            },
+            {
+              "answer": "1155313",
+              "round_id": "18446744073709555376",
+              "updated_at": 1797763691
+            },
+            {
+              "answer": "1155333",
+              "round_id": "18446744073709555377",
+              "updated_at": 1797767315
+            },
+            {
+              "answer": "1155339",
+              "round_id": "18446744073709555378",
+              "updated_at": 1797770951
+            },
+            {
+              "answer": "1155353",
+              "round_id": "18446744073709555379",
+              "updated_at": 1797774575
+            },
+            {
+              "answer": "1155362",
+              "round_id": "18446744073709555380",
+              "updated_at": 1797778211
+            },
+            {
+              "answer": "1155373",
+              "round_id": "18446744073709555381",
+              "updated_at": 1797781847
+            },
+            {
+              "answer": "1155382",
+              "round_id": "18446744073709555382",
+              "updated_at": 1797785471
+            },
+            {
+              "answer": "1155394",
+              "round_id": "18446744073709555383",
+              "updated_at": 1797789107
+            },
+            {
+              "answer": "1155394",
+              "round_id": "18446744073709555384",
+              "updated_at": 1797792731
+            },
+            {
+              "answer": "1155414",
+              "round_id": "18446744073709555385",
+              "updated_at": 1797796331
+            },
+            {
+              "answer": "1155422",
+              "round_id": "18446744073709555386",
+              "updated_at": 1797799967
+            },
+            {
+              "answer": "1155434",
+              "round_id": "18446744073709555387",
+              "updated_at": 1797803603
+            },
+            {
+              "answer": "1155438",
+              "round_id": "18446744073709555388",
+              "updated_at": 1797807227
+            },
+            {
+              "answer": "1155455",
+              "round_id": "18446744073709555389",
+              "updated_at": 1797810863
+            },
+            {
+              "answer": "1155461",
+              "round_id": "18446744073709555390",
+              "updated_at": 1797814487
+            },
+            {
+              "answer": "1155476",
+              "round_id": "18446744073709555391",
+              "updated_at": 1797818111
+            },
+            {
+              "answer": "1155483",
+              "round_id": "18446744073709555392",
+              "updated_at": 1797821783
+            },
+            {
+              "answer": "1155495",
+              "round_id": "18446744073709555393",
+              "updated_at": 1797825407
+            },
+            {
+              "answer": "1155495",
+              "round_id": "18446744073709555394",
+              "updated_at": 1797829031
+            },
+            {
+              "answer": "1155516",
+              "round_id": "18446744073709555395",
+              "updated_at": 1797832643
+            },
+            {
+              "answer": "1155527",
+              "round_id": "18446744073709555396",
+              "updated_at": 1797836267
+            },
+            {
+              "answer": "1155537",
+              "round_id": "18446744073709555397",
+              "updated_at": 1797839903
+            },
+            {
+              "answer": "1155547",
+              "round_id": "18446744073709555398",
+              "updated_at": 1797843527
+            },
+            {
+              "answer": "1155556",
+              "round_id": "18446744073709555399",
+              "updated_at": 1797847127
+            }
+          ]
+        },
+        "schema_version": "1.10.0",
+        "window_seconds": 1209600
+      },
+      "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1": {
+        "block": 26678090,
+        "block_timestamp": 1797848051,
+        "chain_id": 1,
+        "complete": true,
+        "description": {
+          "evidence": [
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [],
+              "call": "description()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b5059555344202f20555344000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PYUSD / USD"
+        },
+        "feed": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+        "kind": "feed_history",
+        "latest_round": {
+          "evidence": [
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000002000000000000039f0000000000000000000000000000000000000000000000000000000005f5c78b000000000000000000000000000000000000000000000000000000006b283935000000000000000000000000000000000000000000000000000000006b283947000000000000000000000000000000000000000000000002000000000000039f"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "answer": "99993483",
+            "answered_in_round": "36893488147419104159",
+            "round_id": "36893488147419104159",
+            "started_at": 1797798197,
+            "updated_at": 1797798215
+          }
+        },
+        "missing_rounds": 0,
+        "rounds": {
+          "evidence": [
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104146",
+                "36893488147419104159"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000002000000000000039f0000000000000000000000000000000000000000000000000000000005f5c78b000000000000000000000000000000000000000000000000000000006b283935000000000000000000000000000000000000000000000000000000006b283947000000000000000000000000000000000000000000000002000000000000039f"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104158"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000002000000000000039e0000000000000000000000000000000000000000000000000000000005f5f264000000000000000000000000000000000000000000000000000000006b26e7b0000000000000000000000000000000000000000000000000000000006b26e7bb000000000000000000000000000000000000000000000002000000000000039e"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419103233"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000000010000000000000000000000000000000000000000000000000000000005f53908000000000000000000000000000000000000000000000000000000006616c066000000000000000000000000000000000000000000000000000000006616c0730000000000000000000000000000000000000000000000020000000000000001"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419103696"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000001d00000000000000000000000000000000000000000000000000000000005f5e4e80000000000000000000000000000000000000000000000000000000068c9d12d0000000000000000000000000000000000000000000000000000000068c9d14300000000000000000000000000000000000000000000000200000000000001d0"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419103927"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000002b70000000000000000000000000000000000000000000000000000000005f608c50000000000000000000000000000000000000000000000000000000069f680a00000000000000000000000000000000000000000000000000000000069f680b700000000000000000000000000000000000000000000000200000000000002b7"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104043"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000002000000000000032b0000000000000000000000000000000000000000000000000000000005f5e6dc000000000000000000000000000000000000000000000000000000006a8f4038000000000000000000000000000000000000000000000000000000006a8f404f000000000000000000000000000000000000000000000002000000000000032b"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104101"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003650000000000000000000000000000000000000000000000000000000005f60398000000000000000000000000000000000000000000000000000000006adbbc33000000000000000000000000000000000000000000000000000000006adbbc470000000000000000000000000000000000000000000000020000000000000365"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104130"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003820000000000000000000000000000000000000000000000000000000005f5da29000000000000000000000000000000000000000000000000000000006b01fa54000000000000000000000000000000000000000000000000000000006b01fa670000000000000000000000000000000000000000000000020000000000000382"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104144"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003900000000000000000000000000000000000000000000000000000000005f61737000000000000000000000000000000000000000000000000000000006b147161000000000000000000000000000000000000000000000000000000006b14716b0000000000000000000000000000000000000000000000020000000000000390"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104151"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003970000000000000000000000000000000000000000000000000000000005f5df8e000000000000000000000000000000000000000000000000000000006b1dac4e000000000000000000000000000000000000000000000000000000006b1dac630000000000000000000000000000000000000000000000020000000000000397"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104147"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003930000000000000000000000000000000000000000000000000000000005f61b90000000000000000000000000000000000000000000000000000000006b18661a000000000000000000000000000000000000000000000000000000006b1866270000000000000000000000000000000000000000000000020000000000000393"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104145"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003910000000000000000000000000000000000000000000000000000000005f5e95c000000000000000000000000000000000000000000000000000000006b15c2ea000000000000000000000000000000000000000000000000000000006b15c3030000000000000000000000000000000000000000000000020000000000000391"
+            },
+            {
+              "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+              "args": [
+                "36893488147419104146"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000200000000000003920000000000000000000000000000000000000000000000000000000005f60447000000000000000000000000000000000000000000000000000000006b17148f000000000000000000000000000000000000000000000000000000006b17149b0000000000000000000000000000000000000000000000020000000000000392"
+            }
+          ],
+          "reason": "every round id from 36893488147419104146 to 36893488147419104159, read with getRoundData(uint80)",
+          "status": "ok",
+          "value": [
+            {
+              "answer": "100009031",
+              "round_id": "36893488147419104146",
+              "updated_at": 1796674715
+            },
+            {
+              "answer": "100014992",
+              "round_id": "36893488147419104147",
+              "updated_at": 1796761127
+            },
+            {
+              "answer": "100024700",
+              "round_id": "36893488147419104148",
+              "updated_at": 1796847551
+            },
+            {
+              "answer": "100010084",
+              "round_id": "36893488147419104149",
+              "updated_at": 1796933975
+            },
+            {
+              "answer": "99997800",
+              "round_id": "36893488147419104150",
+              "updated_at": 1797020375
+            },
+            {
+              "answer": "99999630",
+              "round_id": "36893488147419104151",
+              "updated_at": 1797106787
+            },
+            {
+              "answer": "100004461",
+              "round_id": "36893488147419104152",
+              "updated_at": 1797193199
+            },
+            {
+              "answer": "99994356",
+              "round_id": "36893488147419104153",
+              "updated_at": 1797279623
+            },
+            {
+              "answer": "100002142",
+              "round_id": "36893488147419104154",
+              "updated_at": 1797366023
+            },
+            {
+              "answer": "100012857",
+              "round_id": "36893488147419104155",
+              "updated_at": 1797452519
+            },
+            {
+              "answer": "99996843",
+              "round_id": "36893488147419104156",
+              "updated_at": 1797538955
+            },
+            {
+              "answer": "100005868",
+              "round_id": "36893488147419104157",
+              "updated_at": 1797625391
+            },
+            {
+              "answer": "100004452",
+              "round_id": "36893488147419104158",
+              "updated_at": 1797711803
+            },
+            {
+              "answer": "99993483",
+              "round_id": "36893488147419104159",
+              "updated_at": 1797798215
+            }
+          ]
+        },
+        "schema_version": "1.10.0",
+        "window_seconds": 1209600
+      },
+      "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6": {
+        "block": 26678090,
+        "block_timestamp": 1797848051,
+        "chain_id": 1,
+        "complete": true,
+        "description": {
+          "evidence": [
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [],
+              "call": "description()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a55534443202f2055534400000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "USDC / USD"
+        },
+        "feed": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+        "kind": "feed_history",
+        "latest_round": {
+          "evidence": [
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000660000000000000000000000000000000000000000000000000000000005f5ae38000000000000000000000000000000000000000000000000000000006b27c5b4000000000000000000000000000000000000000000000000000000006b27c5c70000000000000000000000000000000000000000000000040000000000000066"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "answer": "99987000",
+            "answered_in_round": "73786976294838206566",
+            "round_id": "73786976294838206566",
+            "started_at": 1797768628,
+            "updated_at": 1797768647
+          }
+        },
+        "missing_rounds": 0,
+        "rounds": {
+          "evidence": [
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206553",
+                "73786976294838206566"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000660000000000000000000000000000000000000000000000000000000005f5ae38000000000000000000000000000000000000000000000000000000006b27c5b4000000000000000000000000000000000000000000000000000000006b27c5c70000000000000000000000000000000000000000000000040000000000000066"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206565"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000650000000000000000000000000000000000000000000000000000000005f5ba93000000000000000000000000000000000000000000000000000000006b26823f000000000000000000000000000000000000000000000000000000006b26824b0000000000000000000000000000000000000000000000040000000000000065"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206465"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000010000000000000000000000000000000000000000000000000000000005f5b334000000000000000000000000000000000000000000000000000000006aa863d4000000000000000000000000000000000000000000000000000000006aa863eb0000000000000000000000000000000000000000000000040000000000000001"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206515"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000330000000000000000000000000000000000000000000000000000000005f55df4000000000000000000000000000000000000000000000000000000006ae75145000000000000000000000000000000000000000000000000000000006ae7515b0000000000000000000000000000000000000000000000040000000000000033"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206540"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000004000000000000004c0000000000000000000000000000000000000000000000000000000005f5b0b8000000000000000000000000000000000000000000000000000000006b06e99a000000000000000000000000000000000000000000000000000000006b06e9af000000000000000000000000000000000000000000000004000000000000004c"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206553"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000590000000000000000000000000000000000000000000000000000000005f5ab85000000000000000000000000000000000000000000000000000000006b1757a3000000000000000000000000000000000000000000000000000000006b1757af0000000000000000000000000000000000000000000000040000000000000059"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206546"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000520000000000000000000000000000000000000000000000000000000005f56bd0000000000000000000000000000000000000000000000000000000006b0e7eee000000000000000000000000000000000000000000000000000000006b0e7f030000000000000000000000000000000000000000000000040000000000000052"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206549"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000550000000000000000000000000000000000000000000000000000000005f57730000000000000000000000000000000000000000000000000000000006b12499b000000000000000000000000000000000000000000000000000000006b1249b30000000000000000000000000000000000000000000000040000000000000055"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206551"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000570000000000000000000000000000000000000000000000000000000005f585d3000000000000000000000000000000000000000000000000000000006b14d0b7000000000000000000000000000000000000000000000000000000006b14d0c30000000000000000000000000000000000000000000000040000000000000057"
+            },
+            {
+              "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+              "args": [
+                "73786976294838206552"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000400000000000000580000000000000000000000000000000000000000000000000000000005f59f19000000000000000000000000000000000000000000000000000000006b16142d000000000000000000000000000000000000000000000000000000006b16143f0000000000000000000000000000000000000000000000040000000000000058"
+            }
+          ],
+          "reason": "every round id from 73786976294838206553 to 73786976294838206566, read with getRoundData(uint80)",
+          "status": "ok",
+          "value": [
+            {
+              "answer": "99986309",
+              "round_id": "73786976294838206553",
+              "updated_at": 1796691887
+            },
+            {
+              "answer": "99989000",
+              "round_id": "73786976294838206554",
+              "updated_at": 1796774723
+            },
+            {
+              "answer": "99993544",
+              "round_id": "73786976294838206555",
+              "updated_at": 1796857547
+            },
+            {
+              "answer": "99984206",
+              "round_id": "73786976294838206556",
+              "updated_at": 1796940383
+            },
+            {
+              "answer": "99987170",
+              "round_id": "73786976294838206557",
+              "updated_at": 1797023219
+            },
+            {
+              "answer": "99987810",
+              "round_id": "73786976294838206558",
+              "updated_at": 1797106067
+            },
+            {
+              "answer": "99989281",
+              "round_id": "73786976294838206559",
+              "updated_at": 1797188891
+            },
+            {
+              "answer": "99987782",
+              "round_id": "73786976294838206560",
+              "updated_at": 1797271715
+            },
+            {
+              "answer": "99981703",
+              "round_id": "73786976294838206561",
+              "updated_at": 1797354527
+            },
+            {
+              "answer": "99985000",
+              "round_id": "73786976294838206562",
+              "updated_at": 1797437363
+            },
+            {
+              "answer": "99980645",
+              "round_id": "73786976294838206563",
+              "updated_at": 1797520187
+            },
+            {
+              "answer": "99977259",
+              "round_id": "73786976294838206564",
+              "updated_at": 1797603011
+            },
+            {
+              "answer": "99990163",
+              "round_id": "73786976294838206565",
+              "updated_at": 1797685835
+            },
+            {
+              "answer": "99987000",
+              "round_id": "73786976294838206566",
+              "updated_at": 1797768647
+            }
+          ]
+        },
+        "schema_version": "1.10.0",
+        "window_seconds": 1209600
+      }
+    },
+    "market": {
+      "block": 26678090,
+      "chain_id": 1,
+      "collateral_token": {
+        "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+        "blacklist": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlacklisted(address)",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlackListed(address)",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "reason": "no known blacklist getter answered; the token may still restrict transfers",
+          "status": "unknown",
+          "value": null
+        },
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0xc91c79f8c922a0c3a31f130aa8199c2f9ae03027ac49f2ad759dde9cb8b1dd61"
+        },
+        "decimals": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 6
+        },
+        "name": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "name()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000014506179466920537472617465677920546f6b656e000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PayFi Strategy Token"
+        },
+        "owner": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "owner()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "reason": "reverted: eth_call: execution reverted",
+          "status": "unknown",
+          "value": null
+        },
+        "pausable": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "paused()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "reason": "paused() did not answer a bool: no standard pause flag found",
+          "status": "unknown",
+          "value": null
+        },
+        "paused": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "paused()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "reason": "reverted: eth_call: execution reverted",
+          "status": "unknown",
+          "value": null
+        },
+        "proxy": {
+          "admin": {
+            "evidence": [
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+            "status": "unknown",
+            "value": null
+          },
+          "implementation": {
+            "evidence": [
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              },
+              {
+                "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+                "args": [],
+                "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "reason": "no EIP-1967 or ZeppelinOS implementation slot is set; other proxy patterns (beacons, diamonds, custom slots) are not checked",
+            "status": "unknown",
+            "value": null
+          },
+          "kind": "not_detected"
+        },
+        "symbol": {
+          "evidence": [
+            {
+              "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+              "args": [],
+              "call": "symbol()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000035053540000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PST"
+        }
+      },
+      "irm": {
+        "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x73b578a0cd95d0d6e77f85a3945a670a9b8679670f8fc190ca97e89a1f07f6cd"
+        },
+        "kind": "adaptive_curve",
+        "rate_at_target": {
+          "evidence": [
+            {
+              "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "rateAtTarget(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000008c19e24a"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "2350506570"
+        }
+      },
+      "lltv": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+            ],
+            "call": "idToMarketParams(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000006c3ea9036406852006290770bedfcaba0e23a0e800000000000000000000000022ae3d9a738471f405169af055d31c687087d4c700000000000000000000000039228d120b999e6f6918df162cef928beb954448000000000000000000000000870ac11d48b15db9a138cf899d20f13f79ba00bc0000000000000000000000000000000000000000000000000bef55718ad60000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "860000000000000000"
+      },
+      "loan_token": {
+        "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+        "blacklist": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlacklisted(address)",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlackListed(address)",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "reason": "no known blacklist getter answered; the token may still restrict transfers",
+          "status": "unknown",
+          "value": null
+        },
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0xbc22d0b1173d9ff26383e64a50a807afa931a2809a7b6bae3b051723a1a9ebe1"
+        },
+        "decimals": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 6
+        },
+        "name": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "name()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a50617950616c2055534400000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PayPal USD"
+        },
+        "owner": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "owner()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000003af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+        },
+        "pausable": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "paused() answers a bool",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": true
+        },
+        "paused": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": false
+        },
+        "proxy": {
+          "admin": {
+            "evidence": [
+              {
+                "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+                "args": [],
+                "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x000000000000000000000000c94bcf6e1d8b3558e3b62e743630d50497e3851c"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0xc94bcf6e1d8b3558e3b62e743630d50497e3851c"
+          },
+          "implementation": {
+            "evidence": [
+              {
+                "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+                "args": [],
+                "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000008c35caa5fd5bdc64b6b11344ad57594a3676256a"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0x8c35caa5fd5bdc64b6b11344ad57594a3676256a"
+          },
+          "kind": "zeppelinos"
+        },
+        "symbol": {
+          "evidence": [
+            {
+              "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+              "args": [],
+              "call": "symbol()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000055059555344000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "PYUSD"
+        }
+      },
+      "market_id": "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512",
+      "morpho": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "oracle": {
+        "address": "0x39228d120b999e6f6918df162cef928beb954448",
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x40c48605c21c7cdbff3b37a1185dc9a6d846b32d740e0a6b377943dec0af123f"
+        },
+        "feeds": [
+          {
+            "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+            "aggregator": {
+              "evidence": [
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [],
+                  "call": "aggregator()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000007842fe224a835f5587ac33d321cb054a7dd65c98"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "0x7842fe224a835f5587ac33d321cb054a7dd65c98"
+            },
+            "decimals": {
+              "evidence": [
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [],
+                  "call": "decimals()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": 6
+            },
+            "description": {
+              "evidence": [
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [],
+                  "call": "description()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000235053542d555344432045786368616e67652052617465202843616c63756c61746564290000000000000000000000000000000000000000000000000000000000"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "PST-USDC Exchange Rate (Calculated)"
+            },
+            "deviation_bps": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "heartbeat_seconds": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "kind": "chainlink_proxy",
+            "latest_round": {
+              "evidence": [
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec7000000000000000000000000000000000000000000000000000000000011a1e4000000000000000000000000000000000000000000000000000000006b28f84b000000000000000000000000000000000000000000000000000000006b28f8570000000000000000000000000000000000000000000000010000000000000ec7"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "answer": "1155556",
+                "answered_in_round": "18446744073709555399",
+                "round_id": "18446744073709555399",
+                "started_at": 1797847115,
+                "updated_at": 1797847127
+              }
+            },
+            "pool": {
+              "evidence": [],
+              "reason": "description() does not name a Pendle oracle: no pool looked for",
+              "status": "unknown",
+              "value": null
+            },
+            "role": "base_feed_1",
+            "update_gaps": {
+              "evidence": [
+                {
+                  "address": null,
+                  "args": [],
+                  "call": "differences of updatedAt between consecutive rounds, newest first",
+                  "error": null,
+                  "kind": "derived",
+                  "raw": null
+                },
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec7000000000000000000000000000000000000000000000000000000000011a1e4000000000000000000000000000000000000000000000000000000006b28f84b000000000000000000000000000000000000000000000000000000006b28f8570000000000000000000000000000000000000000000000010000000000000ec7"
+                },
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [
+                    "18446744073709555398"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec6000000000000000000000000000000000000000000000000000000000011a1db000000000000000000000000000000000000000000000000000000006b28ea3a000000000000000000000000000000000000000000000000000000006b28ea470000000000000000000000000000000000000000000000010000000000000ec6"
+                },
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [
+                    "18446744073709555397"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec5000000000000000000000000000000000000000000000000000000000011a1d1000000000000000000000000000000000000000000000000000000006b28dc0a000000000000000000000000000000000000000000000000000000006b28dc1f0000000000000000000000000000000000000000000000010000000000000ec5"
+                },
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [
+                    "18446744073709555396"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec4000000000000000000000000000000000000000000000000000000000011a1c7000000000000000000000000000000000000000000000000000000006b28cddb000000000000000000000000000000000000000000000000000000006b28cdeb0000000000000000000000000000000000000000000000010000000000000ec4"
+                },
+                {
+                  "address": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+                  "args": [
+                    "18446744073709555395"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000010000000000000ec3000000000000000000000000000000000000000000000000000000000011a1bc000000000000000000000000000000000000000000000000000000006b28bfab000000000000000000000000000000000000000000000000000000006b28bfc30000000000000000000000000000000000000000000000010000000000000ec3"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "gaps_seconds": [
+                  3600,
+                  3624,
+                  3636,
+                  3624
+                ],
+                "max_seconds": 3636
+              }
+            }
+          },
+          {
+            "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+            "aggregator": {
+              "evidence": [
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [],
+                  "call": "aggregator()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000054bcc589d9743e521c64233706fc8cb36d275b07"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "0x54bcc589d9743e521c64233706fc8cb36d275b07"
+            },
+            "decimals": {
+              "evidence": [
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [],
+                  "call": "decimals()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": 8
+            },
+            "description": {
+              "evidence": [
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [],
+                  "call": "description()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a55534443202f2055534400000000000000000000000000000000000000000000"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "USDC / USD"
+            },
+            "deviation_bps": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "heartbeat_seconds": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "kind": "chainlink_proxy",
+            "latest_round": {
+              "evidence": [
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000660000000000000000000000000000000000000000000000000000000005f5ae38000000000000000000000000000000000000000000000000000000006b27c5b4000000000000000000000000000000000000000000000000000000006b27c5c70000000000000000000000000000000000000000000000040000000000000066"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "answer": "99987000",
+                "answered_in_round": "73786976294838206566",
+                "round_id": "73786976294838206566",
+                "started_at": 1797768628,
+                "updated_at": 1797768647
+              }
+            },
+            "pool": {
+              "evidence": [],
+              "reason": "description() does not name a Pendle oracle: no pool looked for",
+              "status": "unknown",
+              "value": null
+            },
+            "role": "base_feed_2",
+            "update_gaps": {
+              "evidence": [
+                {
+                  "address": null,
+                  "args": [],
+                  "call": "differences of updatedAt between consecutive rounds, newest first",
+                  "error": null,
+                  "kind": "derived",
+                  "raw": null
+                },
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000660000000000000000000000000000000000000000000000000000000005f5ae38000000000000000000000000000000000000000000000000000000006b27c5b4000000000000000000000000000000000000000000000000000000006b27c5c70000000000000000000000000000000000000000000000040000000000000066"
+                },
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [
+                    "73786976294838206565"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000650000000000000000000000000000000000000000000000000000000005f5ba93000000000000000000000000000000000000000000000000000000006b26823f000000000000000000000000000000000000000000000000000000006b26824b0000000000000000000000000000000000000000000000040000000000000065"
+                },
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [
+                    "73786976294838206564"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000640000000000000000000000000000000000000000000000000000000005f5882b000000000000000000000000000000000000000000000000000000006b253eac000000000000000000000000000000000000000000000000000000006b253ec30000000000000000000000000000000000000000000000040000000000000064"
+                },
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [
+                    "73786976294838206563"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000630000000000000000000000000000000000000000000000000000000005f59565000000000000000000000000000000000000000000000000000000006b23fb26000000000000000000000000000000000000000000000000000000006b23fb3b0000000000000000000000000000000000000000000000040000000000000063"
+                },
+                {
+                  "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+                  "args": [
+                    "73786976294838206562"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000400000000000000620000000000000000000000000000000000000000000000000000000005f5a668000000000000000000000000000000000000000000000000000000006b22b79e000000000000000000000000000000000000000000000000000000006b22b7b30000000000000000000000000000000000000000000000040000000000000062"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "gaps_seconds": [
+                  82812,
+                  82824,
+                  82824,
+                  82824
+                ],
+                "max_seconds": 82824
+              }
+            }
+          },
+          {
+            "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+            "aggregator": {
+              "evidence": [
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [],
+                  "call": "aggregator()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000039e31761911b9aabaef5fb81b18fd1c24a60e884"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "0x39e31761911b9aabaef5fb81b18fd1c24a60e884"
+            },
+            "decimals": {
+              "evidence": [
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [],
+                  "call": "decimals()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": 8
+            },
+            "description": {
+              "evidence": [
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [],
+                  "call": "description()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b5059555344202f20555344000000000000000000000000000000000000000000"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "PYUSD / USD"
+            },
+            "deviation_bps": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "heartbeat_seconds": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "kind": "chainlink_proxy",
+            "latest_round": {
+              "evidence": [
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039f0000000000000000000000000000000000000000000000000000000005f5c78b000000000000000000000000000000000000000000000000000000006b283935000000000000000000000000000000000000000000000000000000006b283947000000000000000000000000000000000000000000000002000000000000039f"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "answer": "99993483",
+                "answered_in_round": "36893488147419104159",
+                "round_id": "36893488147419104159",
+                "started_at": 1797798197,
+                "updated_at": 1797798215
+              }
+            },
+            "pool": {
+              "evidence": [],
+              "reason": "description() does not name a Pendle oracle: no pool looked for",
+              "status": "unknown",
+              "value": null
+            },
+            "role": "quote_feed_1",
+            "update_gaps": {
+              "evidence": [
+                {
+                  "address": null,
+                  "args": [],
+                  "call": "differences of updatedAt between consecutive rounds, newest first",
+                  "error": null,
+                  "kind": "derived",
+                  "raw": null
+                },
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039f0000000000000000000000000000000000000000000000000000000005f5c78b000000000000000000000000000000000000000000000000000000006b283935000000000000000000000000000000000000000000000000000000006b283947000000000000000000000000000000000000000000000002000000000000039f"
+                },
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [
+                    "36893488147419104158"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039e0000000000000000000000000000000000000000000000000000000005f5f264000000000000000000000000000000000000000000000000000000006b26e7b0000000000000000000000000000000000000000000000000000000006b26e7bb000000000000000000000000000000000000000000000002000000000000039e"
+                },
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [
+                    "36893488147419104157"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039d0000000000000000000000000000000000000000000000000000000005f5f7ec000000000000000000000000000000000000000000000000000000006b25961c000000000000000000000000000000000000000000000000000000006b25962f000000000000000000000000000000000000000000000002000000000000039d"
+                },
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [
+                    "36893488147419104156"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039c0000000000000000000000000000000000000000000000000000000005f5d4ab000000000000000000000000000000000000000000000000000000006b244478000000000000000000000000000000000000000000000000000000006b24448b000000000000000000000000000000000000000000000002000000000000039c"
+                },
+                {
+                  "address": "0x8f1df6d7f2db73eece86a18b4381f4707b918fb1",
+                  "args": [
+                    "36893488147419104155"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000002000000000000039b0000000000000000000000000000000000000000000000000000000005f61339000000000000000000000000000000000000000000000000000000006b22f298000000000000000000000000000000000000000000000000000000006b22f2e7000000000000000000000000000000000000000000000002000000000000039b"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "gaps_seconds": [
+                  86412,
+                  86412,
+                  86436,
+                  86436
+                ],
+                "max_seconds": 86436
+              }
+            }
+          }
+        ],
+        "fixed_price": {
+          "evidence": [
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "SCALE_FACTOR()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000c9f2c9cd04674edea40000000"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "BASE_FEED_1()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000004be50be32db1510240d542f77c5b36ca0d0965e6"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "BASE_FEED_2()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000008fffffd4afb6115b954bd326cbe7b4ba576818f6"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "QUOTE_FEED_1()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000008f1df6d7f2db73eece86a18b4381f4707b918fb1"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "QUOTE_FEED_2()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "BASE_VAULT()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "BASE_VAULT_CONVERSION_SAMPLE()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "QUOTE_VAULT()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "QUOTE_VAULT_CONVERSION_SAMPLE()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": false
+        },
+        "kind": "morpho_chainlink_v2",
+        "price": {
+          "evidence": [
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "price()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000de899d9df8e9d317c0c31fb2d6b3c9"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "1155481080422011102463547549393793993"
+        },
+        "scale_factor": {
+          "evidence": [
+            {
+              "address": "0x39228d120b999e6f6918df162cef928beb954448",
+              "args": [],
+              "call": "SCALE_FACTOR()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000c9f2c9cd04674edea40000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "1000000000000000000000000000000"
+        },
+        "vaults": []
+      },
+      "protocol": "morpho_blue",
+      "schema_version": "1.10.0",
+      "state": {
+        "available_liquidity": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "totalSupplyAssets - totalBorrowAssets",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "7397986306394"
+        },
+        "fee": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0"
+        },
+        "last_update": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 1797760571
+        },
+        "total_borrow_assets": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "63489334510001"
+        },
+        "total_borrow_shares": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "61964105493509004934"
+        },
+        "total_supply_assets": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "70887320816395"
+        },
+        "total_supply_shares": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "69356548643444287662"
+        },
+        "utilization_wad": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "totalBorrowAssets * 1e18 / totalSupplyAssets",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "895637383086384400"
+        }
+      }
+    },
+    "quote": {
+      "block": 26678090,
+      "chain_id": 1,
+      "collateral_token": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+      "factory": "0x1f98431c8ad98523631ae4a59f267346ea31f984",
+      "hubs": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+      ],
+      "kind": "market_quote",
+      "loan_token": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+      "market_id": "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512",
+      "oracle_price": {
+        "evidence": [
+          {
+            "address": "0x39228d120b999e6f6918df162cef928beb954448",
+            "args": [],
+            "call": "price()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000de899d9df8e9d317c0c31fb2d6b3c9"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "1155481080422011102463547549393793993"
+      },
+      "pools": [
+        {
+          "address": "0xa8b1a6acc942b8266f987c4b0cdf625e3479a26b",
+          "fee": 500,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xf313d711d71eb9a607b4a61a827a9e32a7846621",
+          "fee": 3000,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0x643ea0885875a77bf8dc3e0f3ead866a125276b1",
+          "fee": 10000,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0x13394005c1012e708fce1eb974f1130fdc73a5ce",
+          "fee": 100,
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xaa4c9d6e5e349f319abb625aa8dca5f52abea757",
+          "fee": 500,
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xd3f5c377a8506af29aeafbc90d1e5c6534f197b4",
+          "fee": 3000,
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xebda64772f41478d054293c15cc40542ec17e29d",
+          "fee": 10000,
+          "token_in": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xc30c8b862f7de6ba5d7eaeb113c78ec6b5ded04b",
+          "fee": 100,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0x2cfc37c3a9fdc103374c2c343c48fef27c646b0a",
+          "fee": 500,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0xdd2e0d86a45e4ef9bd490c2809e6405720cc357c",
+          "fee": 3000,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        },
+        {
+          "address": "0x101be3e574872d271f6426bbd1839700fed12c9f",
+          "fee": 500,
+          "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "token_out": "0x6c3ea9036406852006290770bedfcaba0e23a0e8"
+        }
+      ],
+      "quoter": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+      "quotes": [
+        {
+          "amount_in": "54946234590",
+          "amount_out": null,
+          "oracle_value": "63489334510",
+          "route": [],
+          "size_bps": 10
+        },
+        {
+          "amount_in": "549462345907",
+          "amount_out": null,
+          "oracle_value": "634893345100",
+          "route": [],
+          "size_bps": 100
+        },
+        {
+          "amount_in": "5494623459071",
+          "amount_out": null,
+          "oracle_value": "6348933451000",
+          "route": [],
+          "size_bps": 1000
+        }
+      ],
+      "schema_version": "1.10.0",
+      "total_borrow_assets": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x00000000000000000000000000000000000000000000000000004078bd938b0b000000000000000000000000000000000000000000000003c283f5864398e8ae000000000000000000000000000000000000000000000000000039be433b01b10000000000000000000000000000000000000000000000035becb9a57d6f5e86000000000000000000000000000000000000000000000000000000006b27a63b0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "63489334510001"
+      },
+      "venue": "uniswap_v3"
+    },
+    "supply": {
+      "block": 26678090,
+      "block_timestamp": 1797848051,
+      "burns": {
+        "count": 0,
+        "largest": [],
+        "total": "0"
+      },
+      "chain_id": 1,
+      "decimals": {
+        "evidence": [
+          {
+            "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+            "args": [],
+            "call": "decimals()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 6
+      },
+      "from_block": 26670933,
+      "from_timestamp": 1797761771,
+      "kind": "token_supply",
+      "mints": {
+        "count": 0,
+        "largest": [],
+        "total": "0"
+      },
+      "schema_version": "1.10.0",
+      "symbol": {
+        "evidence": [
+          {
+            "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+            "args": [],
+            "call": "symbol()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000035053540000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "PST"
+      },
+      "token": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+      "total_supply": {
+        "evidence": [
+          {
+            "address": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+            "args": [],
+            "call": "totalSupply()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000ed3b40e60013"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "260838747668499"
+      }
+    }
+  },
+  "explanation": null,
+  "findings": [
+    {
+      "check": "oracle_source",
+      "evidence": [
+        "/documents/market/oracle/feeds/0/description"
+      ],
+      "explanation": "base_feed_1 0x4be50be32db1510240d542f77c5b36ca0d0965e6 reports what the issuer says PST is worth (PST-USDC Exchange Rate (Calculated)), not what it trades for. If PST trades below that value, the market does not see it.",
+      "question": "price",
+      "rule": "oracle.exchange_rate",
+      "severity": "medium",
+      "subject": "0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+      "values": {
+        "asset": "PST",
+        "leg": "base_feed_1 0x4be50be32db1510240d542f77c5b36ca0d0965e6",
+        "source": "PST-USDC Exchange Rate (Calculated)"
+      }
+    },
+    {
+      "check": "collateral_backing",
+      "evidence": [
+        "/documents/backing/layers/0/bridges"
+      ],
+      "explanation": "PST: 0x22ae3d9a738471f405169af055d31c687087d4c7 (PST) names 1 bridge(s): CCIP admin 0x44835bbba9d40deda9b64858095ecfb2693c9449. Its supply on this chain depends on messages from another chain being honest (read at block 26678090).",
+      "question": "control",
+      "rule": "backing.bridge_dependency",
+      "severity": "low",
+      "subject": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+      "values": {
+        "block": "26678090",
+        "bridges": "CCIP admin 0x44835bbba9d40deda9b64858095ecfb2693c9449",
+        "count": "1",
+        "layer": "0x22ae3d9a738471f405169af055d31c687087d4c7",
+        "layer_symbol": "PST",
+        "symbol": "PST"
+      }
+    },
+    {
+      "check": "feed_liveness",
+      "evidence": [
+        "/documents/market/oracle/kind",
+        "/documents/market/oracle/feeds"
+      ],
+      "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 3 feeds stops, the market keeps lending and liquidating on the last value.",
+      "question": "price",
+      "rule": "liveness.no_staleness_guard",
+      "severity": "info",
+      "subject": "0x39228d120b999e6f6918df162cef928beb954448",
+      "values": {
+        "feeds": "3",
+        "kind": "morpho_chainlink_v2"
+      }
+    }
+  ],
+  "generated_at": "2026-12-21T10:14:19Z",
+  "kind": "market_report",
+  "loan": "PYUSD",
+  "market_id": "0xb4977179610abfecfc8b76255a002c16b33f46d077beb86e5911e1fe9ee6e512",
+  "report_version": "1.1.0",
+  "schema_version": "1.10.0",
+  "severity": "medium",
+  "status": "draft",
+  "stress": [],
+  "unevaluated": [
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/not_found"
+      ],
+      "question": "control",
+      "reason": "none of the role getters the reader knows answered: the token has no such role, or keeps its roles behind another interface",
+      "rule": "control.single_key_freeze"
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/role_events"
+      ],
+      "question": "control",
+      "reason": "the token's role events were not read, so the contracts that hold a role on it, and who holds a role on those, are not known",
+      "rule": "control.single_key_on_mint_contract"
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/not_found"
+      ],
+      "question": "control",
+      "reason": "none of the role getters the reader knows answered: the token has no such role, or keeps its roles behind another interface",
+      "rule": "control.single_key_role"
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/not_found"
+      ],
+      "question": "control",
+      "reason": "none of the role getters the reader knows answered: the token has no such role, or keeps its roles behind another interface",
+      "rule": "control.unshown_signer_role"
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/quote/pools"
+      ],
+      "question": "exit",
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_borrow_limit"
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/quote/pools"
+      ],
+      "question": "exit",
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.sale_below_debt"
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/quote/pools"
+      ],
+      "question": "exit",
+      "reason": "no Uniswap v3 route sells the collateral for the loan token; other venues and redemption are not read",
+      "rule": "exit.thin_sale_liquidity"
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/market/market_id"
+      ],
+      "question": "exit",
+      "reason": "no vault document on this chain was supplied",
+      "rule": "exit.vault_concentration"
+    },
+    {
+      "check": "feed_liveness",
+      "evidence": [
+        "/documents/histories/0x8fffffd4afb6115b954bd326cbe7b4ba576818f6/rounds"
+      ],
+      "question": "price",
+      "reason": "the history read covers 12.5 days: fewer than 2 whole weekends, too few to tell a schedule from chance",
+      "rule": "liveness.market_hours"
+    },
+    {
+      "check": "feed_liveness",
+      "evidence": [
+        "/documents/histories/0x8f1df6d7f2db73eece86a18b4381f4707b918fb1/rounds"
+      ],
+      "question": "price",
+      "reason": "the history read covers 13.0 days: fewer than 2 whole weekends, too few to tell a schedule from chance",
+      "rule": "liveness.market_hours"
+    },
+    {
+      "check": "oracle_source",
+      "evidence": [
+        "/documents/market/collateral_token/symbol",
+        "/documents/market/loan_token/symbol",
+        "/documents/market/oracle/feeds"
+      ],
+      "question": "price",
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.implicit_peg"
+    },
+    {
+      "check": "oracle_source",
+      "evidence": [
+        "/documents/market/collateral_token/symbol",
+        "/documents/market/loan_token/symbol",
+        "/documents/market/oracle/feeds"
+      ],
+      "question": "price",
+      "reason": "the description of base_feed_1 does not name a pair",
+      "rule": "oracle.inverted_feed"
+    }
+  ]
+}
