@@ -1,0 +1,7 @@
+{
+  "filter_paths": "lib|test|script|src/(?!lending)",
+  "detectors_to_exclude": "timestamp,incorrect-equality",
+  "exclude_informational": true,
+  "exclude_optimization": true,
+  "fail_on": "low"
+}
