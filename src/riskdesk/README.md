@@ -239,13 +239,16 @@ record format and what the command cannot show are in the
 ### Build, approve and publish a report
 
 ```bash
-uv run riskdesk report documents/1 <market id> --out reports/1/<market id>/<block>.json
+uv run riskdesk collect <market id> --chain-id 1 --out documents/1 \
+  --report "reports/1/<market id>/{block}.json"
 uv run riskdesk approve reports/1/<market id>/<block>.json --reviewer "<name>"
 make site                                    # site/ from the approved reports
 ```
 
-`report` is offline: it runs every check on the documents in one directory and writes a
-draft with the documents inside it. `approve` records the reviewer and a hash of the
+`collect` reads every document of the market at one block from an archive node (about
+850 requests) and, with `--report`, writes the draft. A read that fails exits 3 and writes
+nothing. `report` does the second half alone, offline: it runs every check on the
+documents in one directory and writes a draft with the documents inside it. `approve` records the reviewer and a hash of the
 content. `site` publishes only approved, unchanged reports and names the files it leaves
 out. `report` and `approve` exit 3 on unreadable input; `site` exits 3 when a file under
 the reports directory is not a report. See
