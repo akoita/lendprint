@@ -3,8 +3,8 @@
 For someone who writes, approves or consumes a market report. A report is one JSON file
 per market and block. A person approves it, and `make site` turns the approved reports
 into a static site and a JSON tree. Status: built and tested. Five approved
-reports are stored under `reports/`; **the site is not deployed**: the deploy workflow is
-off until the repository opens. `riskdesk mcp` serves the same reports to an agent
+reports are stored under `reports/` and published at
+<https://akoita.github.io/lendprint/>. `riskdesk mcp` serves the same reports to an agent
 ([MCP server](mcp-server.md)).
 
 ```bash
@@ -130,11 +130,11 @@ with the axe extension, or script it with Playwright and `axe-core`.
 ## Publishing from CI
 
 `.github/workflows/site.yml` builds the site and deploys it to GitHub Pages weekly or on a
-manual run. It is **off**: the job runs only when the repository variable `PUBLISH_SITE`
-is `true`, and a trigger that starts no job bills nothing. It reads committed files only,
+manual run. It is **on**: the job runs only when the repository variable `PUBLISH_SITE`
+is `true`. It reads committed files only,
 with no chain access, no secret and no model call.
 
-To turn it on, the owner:
+To turn it on in a fork, the owner:
 
 1. Enables Pages for the repository with the source set to GitHub Actions.
 2. Sets the repository variable `PUBLISH_SITE` to `true`.

@@ -2,8 +2,8 @@
 
 `riskdesk` is a read-only Python package and CLI that answers three questions about a
 lending market, with the chain reads behind every answer. Status: `partial`. It covers
-Morpho markets and vaults on Ethereum and Base, five approved reports are stored, and
-the report site is not deployed.
+Morpho markets and vaults on Ethereum and Base, and five approved reports are stored and published on the
+[report site](https://akoita.github.io/lendprint/).
 
 | Question | Method page | Checks |
 | --- | --- | --- |
@@ -79,7 +79,8 @@ flowchart LR
 - **Reports and the site.** `riskdesk report` runs every check on one market's documents
   and writes one self-contained JSON report. A person approves it with `riskdesk approve`,
   and `make site` publishes the approved reports as static pages and a JSON tree. Five
-  approved reports are stored under `reports/`; the site is not deployed. See
+  approved reports are stored under `reports/` and published on the
+  [report site](https://akoita.github.io/lendprint/). See
   [published reports](risk-monitoring/published-reports.md).
 - **MCP server.** `riskdesk mcp` serves the approved reports to an agent: list markets,
   get a report, list findings by question and severity, and get the reads behind a claim
