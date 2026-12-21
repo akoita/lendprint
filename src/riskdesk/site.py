@@ -27,6 +27,7 @@ from riskdesk.report import (
     why_not_publishable,
 )
 from riskdesk.schema.market_config import dumps
+from riskdesk.verification import record_for, sentence
 
 API = "api/v1"
 CHAINS = {1: "Ethereum", 8453: "Base"}
@@ -354,7 +355,9 @@ def _history(history: list[MarketReport], root: str) -> str:
     return _table("Published reports", ["Report", "Generated", "Severity", "Change"], rows[::-1])
 
 
-def _market_page(history: list[MarketReport], generated_at: datetime) -> str:
+def _market_page(
+    history: list[MarketReport], generated_at: datetime, verification: Path | None = None
+) -> str:
     report, root = history[-1], "../../"
     approval = report.approval
     assert approval is not None
@@ -374,6 +377,7 @@ def _market_page(history: list[MarketReport], generated_at: datetime) -> str:
             ("Rule set", _e(rule_set)),
             ("Approved by", f"{_e(approval.reviewer)}, {_e(_when(approval.approved_at))}"),
             ("Highest severity", _sev(report.severity)),
+            ("Checked against the chain", _e(sentence(record_for(verification, report)))),
             ("Report as JSON", f'<a href="{_e(latest)}">{_e(report.market_id[:10])}….json</a>'),
         ]
     )
@@ -495,9 +499,16 @@ def load_reports(directory: Path) -> tuple[list[MarketReport], dict[str, str]]:
 
 
 def build_site(
-    reports: Path, out: Path, generated_at: datetime, scoreboard: Path | None = None
+    reports: Path,
+    out: Path,
+    generated_at: datetime,
+    scoreboard: Path | None = None,
+    verification: Path | None = None,
 ) -> Built:
-    """Write the site for the approved reports under ``reports`` into ``out``."""
+    """Write the site for the approved reports under ``reports`` into ``out``.
+
+    ``verification`` is a directory of records written by ``riskdesk verify-reports``.
+    """
     published, skipped = load_reports(reports)
     built = Built(out=out, skipped=skipped, reports=len(published))
     by_market: dict[tuple[int, str], list[MarketReport]] = {}
@@ -520,7 +531,10 @@ def build_site(
     write("index.html", _index_page(latest, generated_at, len(skipped)))
     for history in by_market.values():
         current = history[-1]
-        write(f"markets/{_slug(current)}/index.html", _market_page(history, generated_at))
+        write(
+            f"markets/{_slug(current)}/index.html",
+            _market_page(history, generated_at, verification),
+        )
         base = f"{API}/markets/{current.chain_id}/{current.market_id}"
         write(f"{base}.json", dumps(current))
         for report in history:
@@ -545,6 +559,7 @@ def build_site(
                 "block": r.block,
                 "generated_at": r.generated_at.isoformat(),
                 "block_time": mined.isoformat() if (mined := block_time(r)) else None,
+                "verification": record_for(verification, r),
                 "severity": r.severity,
                 "findings": len(r.findings),
                 "check_versions": r.check_versions,

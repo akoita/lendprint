@@ -1,15 +1,17 @@
-# Read every published market again, once a week, and open a pull request with the drafts.
+# Once a week: read every published market again and open a pull request with the drafts,
+# and re-execute every read of the approved reports and keep the result for the site.
 #
 # The job runs only when the repository variable REFRESH_REPORTS is 'true'. Without it a
 # scheduled or manual trigger starts no job.
 # It reads public chain state through the archive node in the secret
 # RISKDESK_ARCHIVE_RPC_URL_1 and writes draft reports. It approves nothing and publishes
 # nothing: a draft reaches the site only after a person approves it.
+# The verification records go to the branch `verification`, which the site workflow reads.
 name: Refresh reports
 
 on:
   schedule:
-    - cron: '17 5 * * 1' # Mondays 05:17 UTC
+    - cron: '17 3 * * 1' # Mondays 03:17 UTC, before the site is built at 04:41
   workflow_dispatch:
 
 permissions:
@@ -102,4 +104,76 @@ jobs:
         if: steps.read.outputs.status == '1'
         run: |
           echo "::error::some markets were not read; see the step above"
+          exit 1
+
+  verify:
+    name: Verify the approved reports
+    if: vars.REFRESH_REPORTS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write # push the branch that holds the records; main is protected
+    env:
+      RECORD_BRANCH: verification
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      - name: Fetch the records kept so far
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin "$RECORD_BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$RECORD_BRANCH"
+            git worktree add "$RUNNER_TEMP/verification" FETCH_HEAD
+            git -C "$RUNNER_TEMP/verification" checkout -B "$RECORD_BRANCH"
+          else
+            git worktree add --detach "$RUNNER_TEMP/verification"
+            git -C "$RUNNER_TEMP/verification" checkout --orphan "$RECORD_BRANCH"
+            git -C "$RUNNER_TEMP/verification" rm -rfq .
+          fi
+
+      - name: Re-execute every read of every approved report
+        id: verify
+        shell: bash
+        env:
+          RISKDESK_RPC_URL_1: ${{ secrets.RISKDESK_ARCHIVE_RPC_URL_1 }}
+        run: |
+          uv sync --locked --no-dev
+          status=0
+          uv run riskdesk verify-reports reports --out "$RUNNER_TEMP/verification" \
+            --pace 0.4 2> >(tee verify-output.txt >&2) || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Verification"
+            echo "$(grep -c '^verified' verify-output.txt || true) verified,"
+            echo "$(grep -c '^different' verify-output.txt || true) different,"
+            echo "$(grep -c '^not_verified' verify-output.txt || true) not verified"
+          } >> "$GITHUB_STEP_SUMMARY"
+          rm -f verify-output.txt
+          # A missing secret gives not_verified records: they are kept, and the job fails below.
+          if [ "$status" -eq 2 ]; then exit 2; fi
+
+      - name: Keep the records
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/verification"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "verification of $(date -u +%Y-%m-%d)"
+          git push origin "HEAD:refs/heads/$RECORD_BRANCH"
+
+      - name: Fail when a report differs or was not verified
+        if: steps.verify.outputs.status != '0'
+        run: |
+          echo "::error::a report differs from the chain or could not be verified"
           exit 1
