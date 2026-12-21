@@ -68,6 +68,8 @@ BATCH_BACKOFF = (1.0, 3.0, 9.0)
 
 #: JSON-RPC error codes nodes use for "too many requests".
 RATE_LIMIT_CODES = (429, -32005)
+#: How many requests of a batch are sent again in one request after a rate limit.
+RETRY_BATCH = 2
 
 
 def _rate_limited(answer: object) -> bool:
@@ -177,21 +179,26 @@ class JsonRpc:
         ]
         by_id: dict[object, dict] = {}
         # A metered node sometimes answers part of a batch and rate-limits the rest: the
-        # requests without an answer are sent again after each wait in ``backoff``.
+        # requests without an answer are sent again after each wait in ``backoff``. They
+        # go a few per request, because such a node budgets by the work a request holds
+        # and refuses a large batch again however long the wait was.
+        pieces = [body]
         for wait in (*self._backoff, None):
-            payload = self._post(body, f"batch of {len(calls)}")
-            if not isinstance(payload, list):
-                if wait is None or not _rate_limited(payload):
-                    raise RpcError(
-                        f"batch of {len(calls)}: the node did not answer a list: {payload!r}"
-                    )
-                payload = []
-            for item in payload:
-                if isinstance(item, dict) and not _rate_limited(item):
-                    by_id[item.get("id")] = item
+            for piece in pieces:
+                payload = self._post(piece, f"batch of {len(calls)}")
+                if not isinstance(payload, list):
+                    if wait is None or not _rate_limited(payload):
+                        raise RpcError(
+                            f"batch of {len(calls)}: the node did not answer a list: {payload!r}"
+                        )
+                    payload = []
+                for item in payload:
+                    if isinstance(item, dict) and not _rate_limited(item):
+                        by_id[item.get("id")] = item
             body = [request for request in body if request["id"] not in by_id]
             if not body or wait is None:
                 break
+            pieces = [body[i : i + RETRY_BATCH] for i in range(0, len(body), RETRY_BATCH)]
             self._sleep(wait)
         answers: list[object] = []
         for i, (method, _params) in zip(ids, calls, strict=True):
