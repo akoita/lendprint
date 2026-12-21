@@ -8,6 +8,8 @@ questions, and every answer can be checked again against the chain.**
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+**[Read the published reports](https://akoita.github.io/lendprint/)**
+
 ![The report page for the cbBTC/USDC market on Morpho: chain, block, rule set, approver and the first finding](docs/assets/report-cbbtc-usdc.png)
 
 ## The three questions
@@ -131,7 +133,8 @@ cd contracts/cross-chain && forge test
 - **Reports are automated analysis, not advice.** The desk holds no key and reads Morpho
   markets on Ethereum and Base only. Each [method page](docs/features/risk-monitoring.md)
   lists what it cannot see.
-- **The report site is not deployed.** It builds locally with `make site`.
+- **The [report site](https://akoita.github.io/lendprint/) is static.** It shows the five approved reports and is
+  rebuilt from the repository weekly, with no chain access.
 - **Analyst agent:** measured on 11 stored cases with a model as grader; no person has
   spot-checked the grades.
 - Every feature and its status: [docs/features/README.md](docs/features/README.md).

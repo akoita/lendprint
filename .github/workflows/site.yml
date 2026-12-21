@@ -1,7 +1,7 @@
 # Publish the approved risk reports as a static site on GitHub Pages.
 #
-# Off by default: the job runs only when the repository variable PUBLISH_SITE is 'true'.
-# Until then a scheduled or manual trigger starts no job and bills no minutes.
+# The job runs only when the repository variable PUBLISH_SITE is 'true' (set in this repository).
+# Without it a scheduled or manual trigger starts no job.
 # The site is built from committed files only (reports/ and the backtest scoreboard):
 # no chain read, no secret, no model call.
 name: Site
