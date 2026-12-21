@@ -23,17 +23,15 @@ flowchart LR
     CRON --> SITE["site.yml, when PUBLISH_SITE is true"]
 ```
 
-## Keep Actions minutes low
+## Keep runs few
 
-The repository is private, so every job bills minutes, each rounded up to a whole minute.
-Hold these rules when you change a workflow:
+The repository is public, so standard GitHub-hosted runners are free. Fewer runs still
+mean faster feedback. Hold these rules when you change a workflow:
 
 - **No `push` trigger.** Every change lands through a pull request, and its run already tested it.
-- **Merge jobs that share a trigger and a setup.** A 5-second job still bills a full minute.
+- **Merge jobs that share a trigger and a setup.** Each job pays its own setup time.
 - **Path-filter every suite.** Only repo standards and `status` run on a docs-only change.
 - **Schedule deep runs weekly**, and dispatch them by hand when a change needs them sooner.
-
-Once the repository is public, standard GitHub-hosted runners are free and these limits can relax.
 
 ## Run CI locally
 

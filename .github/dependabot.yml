@@ -1,20 +1,9 @@
 # Dependabot configuration for Lendprint
 # =========================================
 #
-# HISTORY / WHY THIS FILE IS DELIBERATELY MINIMAL
-# -----------------------------------------------
-# Every config from April to June 2026 was SILENTLY REJECTED by
-# GitHub: the running config remained the earlier one for 2.5 months, proven
-# by the update-job names (`pip in /services/settlement`, weekly) matching the
-# old entries exactly, and by config pushes triggering no Dependabot run.
-# The rejected versions all used newer schema keys (`directories:` plural,
-# `cooldown:`, `applies-to:`). This file therefore uses ONLY the vocabulary
-# this repository has demonstrably accepted (`directory:`, `schedule`,
-# `open-pull-requests-limit`, `labels`) plus `groups`/`ignore`, which are
-# long-established.
-#
-# DO NOT reintroduce `cooldown:`/`directories:` without verifying that a
-# Dependabot run actually fires afterwards — silence means rejection.
+# Uses only long-established keys (`directory:`, `schedule`, `groups`, `ignore`): GitHub
+# rejects a config with keys it does not know without any message. After a change here,
+# check that a Dependabot run actually fires.
 #
 # POLICY (personal training repo, solo maintainer, minimal attention)
 # -------------------------------------------------------------------

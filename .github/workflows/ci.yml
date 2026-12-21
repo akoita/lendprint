@@ -2,18 +2,12 @@ name: CI
 
 # CI for Lendprint: pull requests and manual dispatch.
 #
-# COST: the repository is private, so every job bills Actions minutes, and each job is
-# rounded UP to a whole minute. The layout keeps the job count low on purpose:
+# The layout keeps the number of runs and jobs low on purpose:
 # - No push trigger. Every change reaches main through a pull request whose run is the
 #   required check, so a second run on the merge commit tested the same code twice.
 #   The weekly contracts run and `workflow_dispatch` cover main itself.
 # - Jobs that share a trigger and a setup run as one job (lint, types, Bandit, tests and
 #   guards in Risk Desk; Forge and Slither in Smart Contracts; docs policy in Repo Standards).
-#
-# NOTE: GitHub Actions is the active CI (USE_GITHUB_ACTIONS_CI=true since
-# 2026-06-10). The legacy Cloud Build pipeline was retired and archived in
-# akoita/fusion-prime-iac legacy/cloudbuild (see ADR-001 there). All cloud
-# infrastructure lives in akoita/fusion-prime-iac.
 
 on:
   pull_request:
@@ -47,7 +41,6 @@ jobs:
     name: Repo Standards
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: vars.USE_GITHUB_ACTIONS_CI == 'true' || github.event_name == 'workflow_dispatch'
     # paths-filter lists a pull request's files through the API
     permissions:
       contents: read
@@ -216,7 +209,7 @@ jobs:
           grep -E '\[(PASS|FAIL)[^]]*\] test_KnownFlaw_|KNOWN FLAW' test-output.txt >> $GITHUB_STEP_SUMMARY || echo "no known-flaw tests ran" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
-      - name: Cross-chain example on two chains (WF-01)
+      - name: Cross-chain example on two chains
         # Two local Anvil chains with distinct chain ids; the test forks both and delivers
         # a CCIP message between them. Without these RPC URLs the test skips loudly.
         shell: bash
@@ -231,9 +224,9 @@ jobs:
             done
           done
           CCIP_FORK_A_RPC=http://127.0.0.1:8545 CCIP_FORK_B_RPC=http://127.0.0.1:8546 \
-            forge test --match-contract CreditMessengerForkTest -vv 2>&1 | tee wf01-output.txt
-          grep -q "SKIP" wf01-output.txt && { echo "::error::WF-01 skipped despite RPC URLs"; exit 1; }
-          grep -q "Suite result: ok" wf01-output.txt
+            forge test --match-contract CreditMessengerForkTest -vv 2>&1 | tee ccip-fork-output.txt
+          grep -q "SKIP" ccip-fork-output.txt && { echo "::error::the two-chain test skipped despite RPC URLs"; exit 1; }
+          grep -q "Suite result: ok" ccip-fork-output.txt
 
       - name: Check formatting
         run: forge fmt --check
@@ -385,7 +378,7 @@ jobs:
   status:
     name: CI Status (GitHub Actions)
     runs-on: ubuntu-latest
-    if: always() && (vars.USE_GITHUB_ACTIONS_CI == 'true' || github.event_name == 'workflow_dispatch')
+    if: always()
     timeout-minutes: 5
     needs: [changes, contracts, riskdesk, stack]
 
