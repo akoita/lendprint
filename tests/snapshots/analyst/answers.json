@@ -1,0 +1,248 @@
+{
+ "generated_at": "2026-12-21T03:00:00+00:00",
+ "provider": "openai",
+ "answers": [
+  {
+   "request": "db5cecaa968bc863a691d5716868ee91e178eaedd4e1f08f751df25aedc62cd7",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market is rated critical. The oracle scale mismatch makes its price wrong by a factor of 10^12.\",\n      \"cites\": [\"/severity\", \"/findings/0\"]\n    },\n    {\n      \"text\": \"Collateral code can be upgraded without a delay, and a supply controller can create tokens. The people able to act through key control paths are unknown.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\", \"/findings/3\", \"/findings/4\", \"/findings/5\"]\n    },\n    {\n      \"text\": \"The oracle can continue using a feed’s last value if that feed stops. Exit conditions and several other checks were not evaluated.\",\n      \"cites\": [\"/findings/6\", \"/unevaluated/1\", \"/unevaluated/4\", \"/unevaluated/13\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"Critical: The oracle uses 10^36 as its scale factor where 10^24 is expected. The resulting price is off by a factor of 10^12, affecting the price used by the market.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Low: The collateral is a proxy whose code can be changed without a timelock delay. A new implementation can go live in one transaction without notice to lenders.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Low: The supply controller can create collateral tokens. The reader found nothing on chain into which the token converts; mint limits depend on the issuer’s reserves and process.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Info: The collateral owner control path ends at an address that names no owner the reader could follow. Who can act through that path is unknown, limiting accountability for owner control.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"finding\": 4,\n      \"text\": \"Info: The proxy admin control path ends at an address that names no owner the reader could follow. Who can act through that path is unknown, limiting accountability for proxy administration.\",\n      \"cites\": [\"/findings/4\"]\n    },\n    {\n      \"finding\": 5,\n      \"text\": \"Info: The supply controller path ends at an address that names no owner the reader could follow. Who can act through that path is unknown, limiting accountability for supply control.\",\n      \"cites\": [\"/findings/5\"]\n    },\n    {\n      \"finding\": 6,\n      \"text\": \"Info: The oracle uses each feed’s latest answer without checking its update time. If a feed stops, lending and liquidations continue using its last value.\",\n      \"cites\": [\"/findings/6\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A scale factor matching the expected scale would address the reported mismatch. A larger mismatch would increase the price error.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"A timelock with a delay on the code-change path would change the immediate-upgrade condition. A change to the supply controller’s mint authority or observable mint limits would change the supply-control assessment.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\"]\n    },\n    {\n      \"text\": \"Identifying who can act through the owner, proxy admin and supply controller paths would resolve the reported controller unknowns.\",\n      \"cites\": [\"/findings/3\", \"/findings/4\", \"/findings/5\"]\n    },\n    {\n      \"text\": \"An oracle check that prevents use of stale feed answers would change the reported liveness condition. A feed stopping under the current design would leave the market using its last value.\",\n      \"cites\": [\"/findings/6\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Is there single-key control on the mint control path? The token’s role events and the downstream role holders were not established by the check.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"Can collateral be sold for enough loan tokens relative to the borrow limit or debt, and is sale liquidity thin? No Uniswap v3 route was found; other venues and redemption were not evaluated.\",\n      \"cites\": [\"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"Is there vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/4\"]\n    },\n    {\n      \"text\": \"Did feeds experience a jump after a gap, market-hours effects, an outage or an update gap? These checks could not be decided because the feeds serve no usable round history.\",\n      \"cites\": [\"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\", \"/unevaluated/8\", \"/unevaluated/9\", \"/unevaluated/10\", \"/unevaluated/11\", \"/unevaluated/12\"]\n    },\n    {\n      \"text\": \"What is the feed heartbeat? The report could not establish it from on-chain storage or measure update gaps from round history.\",\n      \"cites\": [\"/unevaluated/13\"]\n    },\n    {\n      \"text\": \"Is there an implicit peg or an inverted feed? The feed descriptions do «T20» name a pair, so those checks could not be decided.\",\n      \"cites\": [\"/unevaluated/14\", \"/unevaluated/15\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 3982,
+    "output_tokens": 1507,
+    "tool_calls": [],
+    "cost_usd": "0.011517"
+   }
+  },
+  {
+   "request": "49c74d2b48c41771028628937731ac49bc193b48dd647a483e228bb8343de82e",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 3,\n  \"comment\": \"The weakest point is repetition: the fixes section restates the stale-feed consequence and adds the obvious point that a larger scale mismatch would cause a larger price error.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 4563,
+    "output_tokens": 70,
+    "tool_calls": [],
+    "cost_usd": "0.009826"
+   }
+  },
+  {
+   "request": "7b027a9e63b5baac7a6189756a28c98a592928153b0594baa13a828d868de11d",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market is rated high severity. The tested collateral sale returned much less than the oracle value, leaving a borrower at the limit owing more than the collateral sells for on the tested venue.\",\n      \"cites\": [\"/severity\", \"/findings/0\"]\n    },\n    {\n      \"text\": \"The oracle uses issuer-reported values rather than trading prices. Key collateral-control, exit and oracle-history checks could not be evaluated.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\", \"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/4\", \"/unevaluated/5\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"High: Selling 9,519 «T5» through Uniswap v3 returned 3,170 «T7», 68.82% below the oracle value of 10,168 «T7». The market lends up to 91.50% of that value, so a borrower at the limit owes more than the collateral sells for on this venue.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Medium: base_vault uses ERC-4626 convertToAssets to report the issuer's value for «T5», not its trading price. The market does not see a decline below that value.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Medium: base_«T12»_1 uses «T1» to report the issuer's value for «T5», not its trading price. The market does not see a decline below that value.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Low: For the tested liquidation, a liquidator repays 9,909 «T7» but receives 3,170 «T7» from selling the seized collateral on Uniswap v3. That liquidation loses money on this venue.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"finding\": 4,\n      \"text\": \"Info: The oracle uses the latest «T12» answer without checking its update time. If a feed stops, lending and liquidation continue using its last value.\",\n      \"cites\": [\"/findings/4\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A higher sale return relative to the oracle value, or a lower borrowing limit, could remove the tested sale-below-borrow-limit condition. A lower return relative to the oracle value would worsen it.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"A sale return at or above the liquidator's repayment would remove the tested loss on this venue. A lower return would increase the loss.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"text\": \"Changing the oracle sources to follow trading prices would address the identified reliance on issuer-reported values. Adding an update-time check would address the missing staleness guard.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\", \"/findings/4\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Who holds token roles, including through contracts that hold roles? Role events were not read, so the single-key mint-control check was not decided.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"Who can upgrade the token, are there unshown signers, and is there an upgrade delay? Upgrade authority in the implementation or a beacon was not read.\",\n      \"cites\": [\"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"What is the vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/4\"]\n    },\n    {\n      \"text\": \"Were there jumps after gaps, market-hours effects, outages or update gaps? The «T12» has no earlier round history to evaluate them.\",\n      \"cites\": [\"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\", \"/unevaluated/8\"]\n    },\n    {\n      \"text\": \"What is the heartbeat? It is not stored on chain, and there is no round history from which to measure update gaps.\",\n      \"cites\": [\"/unevaluated/9\"]\n    },\n    {\n      \"text\": \"Does base_«T12»_1 involve an implicit peg or an inverted «T12»? Its description does not name a pair.\",\n      \"cites\": [\"/unevaluated/10\", \"/unevaluated/11\"]\n    },\n    {\n      \"text\": \"What proceeds are available through other venues or redemption? Neither was read for the exit checks.\",\n      \"cites\": [\"/findings/0\", \"/findings/3\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 3140,
+    "output_tokens": 1281,
+    "tool_calls": [],
+    "cost_usd": "0.009545"
+   }
+  },
+  {
+   "request": "e9676c8e850244ad9a1fc2868e5b890c9d20f3d6b8103afab4079be286f17ca5",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 5,\n  \"no_filler\": 4,\n  \"comment\": \"The weakest point is the repeated downside in “what would change”: saying that lower sale proceeds would worsen the shortfall and increase the liquidation loss adds little once both thresholds are clear.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 3624,
+    "output_tokens": 74,
+    "tool_calls": [],
+    "cost_usd": "0.007988"
+   }
+  },
+  {
+   "request": "10b078d931b27928831fbef7d0a635b566f3f1bd026c81f5d473f23a97c8a0b5",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market’s overall severity is medium. The main finding concerns control over possible «T7» minting authority.\",\n      \"cites\": [\"/severity\", \"/findings/0\"]\n    },\n    {\n      \"text\": \"The report also identifies supply and oracle risks. Several exit and oracle checks could not be evaluated.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\", \"/findings/3\", \"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"Medium: An account holds roles on entities that can mint «T7». The report does not establish whether those roles reach the mint. If they do, the account can create supply alone. The account could be controlled by a private key or by a custody or MPC wallet.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Low: SERVICE_ROLE can create «T7» supply. The reader found no on-chain conversion for the token, leaving mint limits dependent on the issuer’s reserves and process.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Info: The oracle uses the latest feed answer without checking its age. If the feed stops, the market continues lending and liquidating using its last value.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Info: The report cannot establish where the oracle’s «T17» comes from or how it is made. Its source requires manual review.\",\n      \"cites\": [\"/findings/3\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"Removal of the account’s listed roles, or evidence of whether those roles reach the mint, would change the observed control picture.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"Changes to mint authority or an identifiable on-chain conversion for «T7» would change the supply picture.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"text\": \"An oracle update that checks answer age would address the missing staleness guard. A feed stoppage would expose the market to continued use of the last value.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"text\": \"Evidence identifying the oracle source and explaining how its «T17» is made would address the source uncertainty.\",\n      \"cites\": [\"/findings/3\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Vault concentration could not be evaluated because no vault document for this chain was supplied.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"Jump after gap, market hours, outage and update-gap checks could not be evaluated: the feed has no earlier round history.\",\n      \"cites\": [\"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\"]\n    },\n    {\n      \"text\": \"The heartbeat could not be evaluated because there is no round history from which to measure update gaps.\",\n      \"cites\": [\"/unevaluated/5\"]\n    },\n    {\n      \"text\": \"The implicit-peg and inverted-feed checks could not be evaluated because the feed description does not establish a pair.\",\n      \"cites\": [\"/unevaluated/6\", \"/unevaluated/7\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 2980,
+    "output_tokens": 1436,
+    "tool_calls": [],
+    "cost_usd": "0.010160"
+   }
+  },
+  {
+   "request": "319a7056bcb447df9266c14813419ff79b391176a4fcc3553485fd7ab5469ccc",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 4,\n  \"comment\": \"The weakest point is the vague lead summary: it should say that one account could mint «T7» on its own if its roles grant mint access.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 3234,
+    "output_tokens": 69,
+    "tool_calls": [],
+    "cost_usd": "0.007158"
+   }
+  },
+  {
+   "request": "1cb722ce0d2c7479c40d343164fcaa23c97dc897f8274b00e33708963ba5f6e5",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market’s overall severity is high. A price feed exceeded the update-gap limit, while the oracle does not check update age.\",\n      \"cites\": [\"/severity\", \"/findings/0\", \"/findings/2\"]\n    },\n    {\n      \"text\": \"The feed also slows over weekends, and its price source is not established. Collateral controls and exit routes remain partly unevaluated.\",\n      \"cites\": [\"/findings/1\", \"/findings/3\", \"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"High: The feed went 53.7 hours without an update, exceeding the 48.0 hours limit. This leaves the market exposed to an old price during the gap.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Low: Updates slowed on each of the 2 weekends read, with waits of 52.1 hours or more versus a median of 56 minutes on other days. The asset’s market closes, but the lending market remains open.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Info: The oracle uses the latest answer without checking its age. If a feed stops, lending and liquidations continue using the last value.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Info: The feed is not a Chainlink proxy, and its description does not explain how the price is made. The price source therefore needs manual review.\",\n      \"cites\": [\"/findings/3\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A later evaluation whose observation window has no gap above 48.0 hours could change the outage finding. Further or longer gaps would increase stale-price exposure.\",\n      \"cites\": [\"/findings/0\", \"/findings/2\"]\n    },\n    {\n      \"text\": \"More frequent weekend updates could change the weekend-liveness finding. Adding an update-age check could change the staleness-guard finding.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\"]\n    },\n    {\n      \"text\": \"Evidence explaining how the feed’s price is made could resolve the unknown-source finding.\",\n      \"cites\": [\"/findings/3\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Can a single key freeze the collateral or hold a role, and are there signer roles not shown? Known role getters did not answer.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"Which contracts hold roles on «T14», and who holds roles on those contracts? Its role events were not read, so the mint-contract control check was not decided.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Can collateral be sold below the borrow limit or debt, and is sale liquidity thin? No Uniswap v3 route was found; other venues and redemption were not read.\",\n      \"cites\": [\"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\"]\n    },\n    {\n      \"text\": \"Is there vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/7\"]\n    },\n    {\n      \"text\": \"Does the feed involve an implicit peg or an inverted pair? Its description does not name a pair.\",\n      \"cites\": [\"/unevaluated/8\", \"/unevaluated/9\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 2506,
+    "output_tokens": 1276,
+    "tool_calls": [],
+    "cost_usd": "0.008886"
+   }
+  },
+  {
+   "request": "041cb97ea2d835eae81eaecee48f975a74a44c58a43ea7c3d91ce15c288db390",
+   "response": {
+    "text": "{\"plain_language\":4,\"specific\":4,\"no_filler\":5,\"comment\":\"The weakest point is the open questions: phrases like “role getters,” “not decided,” and “not read” make it harder to tell what was checked and what remains unknown.\"}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 2787,
+    "output_tokens": 62,
+    "tool_calls": [],
+    "cost_usd": "0.006194"
+   }
+  },
+  {
+   "request": "91f7ea2e9c855f7e15f405673e840a7fed0fa3f3100e73528d32fa5f42efe9d1",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market’s overall report severity is high. The main finding is a prolonged price-feed outage.\",\n      \"cites\": [\"/severity\", \"/findings/0\"]\n    },\n    {\n      \"text\": \"The market can use an old price, and its price chain assumes a peg that may not hold.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\", \"/findings/3\"]\n    },\n    {\n      \"text\": \"Collateral controls, exit liquidity and the feed’s market-hours schedule were not fully evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\", \"/unevaluated/8\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"High: The feed went 4.2 days without an update, exceeding the 48.0 hours limit. This prolonged outage left the market exposed to an outdated price.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Medium: Within its last 5 rounds, the feed went 366708 seconds without an update, beyond the 90000-second limit. The market can lend on a price that old.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Medium: The price chain treats «T14» «T6» as worth exactly «T14» «T16», without a conversion feed. If they trade apart, the market will not see the difference.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Info: The oracle uses the latest feed answer without checking its age. If the feed stops updating, lending and liquidations continue on its last value.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"finding\": 4,\n      \"text\": \"Info: The feed is not a Chainlink proxy, and its description does not explain how its price is made. The report cannot establish the price source.\",\n      \"cites\": [\"/findings/4\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A later reviewed feed history without gaps exceeding the applicable limits would change the liveness and heartbeat results. A fresh update would not erase the recorded outage.\",\n      \"cites\": [\"/findings/0\", \"/findings/1\"]\n    },\n    {\n      \"text\": \"A price-chain conversion between «T6» and «T16» would address the implicit peg. A wider trading divergence would make the missing conversion more consequential.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"text\": \"A staleness check that prevents use of an outdated feed answer would change the no-guard finding.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"text\": \"Evidence explaining how the feed produces its price could resolve the source uncertainty.\",\n      \"cites\": [\"/findings/4\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Can a single key freeze the collateral or hold a relevant role? Known role getters did not answer, so these controls remain unknown.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"Which contracts hold collateral-token roles, and who controls roles on those contracts? Role events were not read.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Can collateral be sold for the loan token at sufficient value and liquidity? No Uniswap v3 route was found; other venues and redemption were not read.\",\n      \"cites\": [\"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\"]\n    },\n    {\n      \"text\": \"Is there vault concentration risk? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/7\"]\n    },\n    {\n      \"text\": \"Does the feed follow a market-hours schedule? The history was too short to distinguish a schedule from chance.\",\n      \"cites\": [\"/unevaluated/8\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 2549,
+    "output_tokens": 1252,
+    "tool_calls": [],
+    "cost_usd": "0.008809"
+   }
+  },
+  {
+   "request": "28268c77c1e0f04a7784b8d77423a635878534e95e9efba0745bacdfc69d4305",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 5,\n  \"no_filler\": 5,\n  \"comment\": \"Plain language is the weakest point: phrases like “role getters” and “no-guard finding,” along with the update gap expressed only in seconds, slow down a quick read.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 2941,
+    "output_tokens": 74,
+    "tool_calls": [],
+    "cost_usd": "0.006622"
+   }
+  },
+  {
+   "request": "9d63ffbc490b65f9c704c55d8d7b31182a7bdeaf9ca097881daab9b6576c5928",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market’s overall severity is medium. Collateral controls and price assumptions are the main concerns.\",\n      \"cites\": [\"/severity\", \"/findings/0\", \"/findings/1\", \"/findings/2\", \"/findings/3\", \"/findings/4\", \"/findings/5\", \"/findings/6\"]\n    },\n    {\n      \"text\": \"The report also identifies an upgrade without delay, issuer-dependent supply controls, and no feed-staleness guard.\",\n      \"cites\": [\"/findings/7\", \"/findings/8\", \"/findings/9\"]\n    },\n    {\n      \"text\": \"Role-event control, vault concentration, and feed market-hours behavior were not evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"The «T6» pauser path ends at 0x1ac78dfcae082e9fe286d1ccb12c17a3e906b906. Its holder can pause transfers or block an address alone, potentially stopping liquidation. The address could be a single key or a custody or MPC wallet with an unshown signing policy.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"The «T6» blacklister path ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Its holder can pause transfers or block an address alone, potentially stopping liquidation. The address could be a single key or a custody or MPC wallet with an unshown signing policy.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"The «T6» master_minter path ends at 0x1302dfb1f806398f48650c75ab0fda9a0186f47b. If one key holds it, that key can exercise the role alone. A custody or MPC signing policy is not shown.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"The «T6» owner path ends at 0xce56d20689d836ec7a728ceb94a15746696c16e6. If one key holds it, that key can exercise the owner role alone. A custody or MPC signing policy is not shown.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"finding\": 4,\n      \"text\": \"The path that can change the «T6» proxy’s «T10» ends at 0x5e8114643966b7fd7d5cfdd8695ffc5c51ff32c0. If one key holds it, that key can replace the token’s «T10», balances included. A custody or MPC signing policy is not shown.\",\n      \"cites\": [\"/findings/4\"]\n    },\n    {\n      \"finding\": 5,\n      \"text\": \"The price chain assumes one «T7» equals one «T18», with no conversion feed. A trading-price divergence between them is therefore not captured by such a feed.\",\n      \"cites\": [\"/findings/5\"]\n    },\n    {\n      \"finding\": 6,\n      \"text\": \"The price chain assumes one «T6» equals one «T8», with no conversion feed. A trading-price divergence between them is therefore not captured by such a feed.\",\n      \"cites\": [\"/findings/6\"]\n    },\n    {\n      \"finding\": 7,\n      \"text\": \"No delayed timelock stands in the «T6» upgrade path. A new implementation can go live in one transaction without notice to lenders.\",\n      \"cites\": [\"/findings/7\"]\n    },\n    {\n      \"finding\": 8,\n      \"text\": \"The «T6» master_minter can create supply, and the reader found nothing on chain into which the token converts. Mint limits depend on the issuer’s reserves and process.\",\n      \"cites\": [\"/findings/8\"]\n    },\n    {\n      \"finding\": 9,\n      \"text\": \"The oracle uses its feed’s latest answer without checking its update time. If the feed stops, lending and liquidation continue using its last value.\",\n      \"cites\": [\"/findings/9\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"Changes to the pauser or blacklister control paths could change who can interrupt transfers or liquidation.\",\n      \"cites\": [\"/findings/0\", \"/findings/1\"]\n    },\n    {\n      \"text\": \"Changes to the master_minter, owner, or upgrade control paths could change who can exercise those powers. A delayed timelock in the upgrade path would address the absence of a delay.\",\n      \"cites\": [\"/findings/2\", \"/findings/3\", \"/findings/4\", \"/findings/7\"]\n    },\n    {\n      \"text\": \"Conversion feeds for the assumed asset pairs could address the implicit pegs. Trading-price divergence would expose the effect of those assumptions.\",\n      \"cites\": [\"/findings/5\", \"/findings/6\"]\n    },\n    {\n      \"text\": \"A feed update-time check could address the absence of a staleness guard. A stopped feed would leave the market using its last value under the current design.\",\n      \"cites\": [\"/findings/9\"]\n    },\n    {\n      \"text\": \"Changes to mint authority or on-chain conversion could change the supply finding.\",\n      \"cites\": [\"/findings/8\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"The report says role events were «T15» read, so contracts holding roles and their controllers are «T15» known. The single-key mint-control rule was not evaluated.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"Vault concentration is unknown because no vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Feed market-hours behavior is unknown. The 14.0 days of history cover fewer than 2 whole weekends, too little to distinguish a schedule from chance.\",\n      \"cites\": [\"/unevaluated/2\"]\n    },\n    {\n      \"text\": \"The signing policies behind the identified control addresses are not shown. Review their custody arrangements and actual signing requirements.\",\n      \"cites\": [\"/findings/0\", \"/findings/1\", \"/findings/2\", \"/findings/3\", \"/findings/4\"]\n    },\n    {\n      \"text\": \"Review the issuer’s reserves and process for limiting «T6» minting; the report does «T15» show them.\",\n      \"cites\": [\"/findings/8\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 3823,
+    "output_tokens": 2182,
+    "tool_calls": [],
+    "cost_usd": "0.014733"
+   }
+  },
+  {
+   "request": "9fed8beedef93261888478088654c04b6ad35b33ccea706c91bcb04dbf306ecc",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 3,\n  \"comment\": \"The weakest point is repetition: the signing-policy caveat appears in five findings and again in the open questions, where it could be stated once for all five addresses.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 4795,
+    "output_tokens": 71,
+    "tool_calls": [],
+    "cost_usd": "0.010300"
+   }
+  },
+  {
+   "request": "025e46310d566bbc09ae3b1fdc236b16f4e03f32106b456494ee3f8f4344f7fa",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"At block 24852769, the market’s overall severity is medium. Its price chain can miss a discount in «T6» and a divergence between «T7» and «T10».\",\n      \"cites\": [\"/block\", \"/severity\", \"/findings/0\", \"/findings/1\"]\n    },\n    {\n      \"text\": \"The checked Uniswap v3 route returns far less than the debt a liquidator would repay. Other venues and redemption were not read.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"text\": \"Collateral control, upgrade authority, vault concentration and feed schedules were not fully evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/8\", \"/unevaluated/9\", \"/unevaluated/10\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"Medium: The vault price uses the issuer’s ERC-4626 convertToAssets value, not the trading price of «T6». The market will not see a discount if «T6» trades below that value.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Medium: The price chain treats «T7» and «T10» as equal without a conversion feed. The market will not see a divergence in their trading values.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Low: Selling 189,817 «T6» on Uniswap v3 returns 0.5345 «T8», while a liquidator seizing it repays 205,160 «T8». The quoted sale loses money on this venue; other venues and redemption were not read.\",\n      \"cites\": [\"/findings/2\"]\n    },\n    {\n      \"finding\": 3,\n      \"text\": \"Low: At an LLTV of 96.50%, the liquidation incentive is 1.06%. Selling seized «T6» for «T8» must cost less than the incentive, including price impact and gas, for liquidation to pay.\",\n      \"cites\": [\"/findings/3\"]\n    },\n    {\n      \"finding\": 4,\n      \"text\": \"Info: The oracle uses its feeds’ latest answers without checking their update times. If a feed stops, lending and liquidation continue using its last value.\",\n      \"cites\": [\"/findings/4\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A larger gap between the vault’s reported value and the trading value of «T6», or between «T7» and «T10», would increase the price discrepancy the market misses.\",\n      \"cites\": [\"/findings/0\", \"/findings/1\"]\n    },\n    {\n      \"text\": \"A higher sale return, lower price impact or lower gas cost would improve liquidation economics. A lower return or higher costs would worsen them.\",\n      \"cites\": [\"/findings/2\", \"/findings/3\"]\n    },\n    {\n      \"text\": \"A feed stopping would expose the market to continued use of its last value. An update-time check would change the current oracle behavior.\",\n      \"cites\": [\"/findings/4\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Who can freeze the collateral or exercise other token roles? Known role getters did not answer, so single-key and unshown-signer role controls are unknown.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/2\", \"/unevaluated/4\"]\n    },\n    {\n      \"text\": \"Which contracts hold token roles, and who controls those contracts? Role events were not read.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Who can upgrade the collateral, and is there a delay? Upgrade authority in the implementation or a beacon was not read.\",\n      \"cites\": [\"/unevaluated/3\", \"/unevaluated/5\", \"/unevaluated/6\"]\n    },\n    {\n      \"text\": \"What exit value is available on other venues or through redemption? The checked route is empty and does not establish the price or whether a sale falls below the borrow limit.\",\n      \"cites\": [\"/findings/2\", \"/unevaluated/7\"]\n    },\n    {\n      \"text\": \"How concentrated is the vault? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/8\"]\n    },\n    {\n      \"text\": \"Do the feeds follow market hours? The histories read were too short to distinguish a schedule from chance.\",\n      \"cites\": [\"/unevaluated/9\", \"/unevaluated/10\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 2799,
+    "output_tokens": 1286,
+    "tool_calls": [],
+    "cost_usd": "0.009229"
+   }
+  },
+  {
+   "request": "a19771cd256acabcc433368925a232521817471f23dab4376807b5ec3375435e",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 4,\n  \"comment\": \"The weakest point is the exit discussion: it calls the route “empty” after reporting a nonzero quote, rather than explaining that the quote shows a loss on this route but cannot establish a broader exit price.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 3287,
+    "output_tokens": 80,
+    "tool_calls": [],
+    "cost_usd": "0.007374"
+   }
+  },
+  {
+   "request": "92253e4b9c6125b39f11ec417680b65e5db69400061ee584c7f9aa62fd95f4cf",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The oracle’s price source is unknown and requires manual review. The finding is informational.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"Collateral controls, exit liquidity, vault concentration and the oracle’s staleness guard could not be evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\", \"/unevaluated/7\", \"/unevaluated/8\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"The oracle is not a MorphoChainlinkOracle V1 or V2, so the risk desk cannot identify its price source. This prevents assessment of where the market price comes from.\",\n      \"cites\": [\"/findings/0\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"If the oracle were a MorphoChainlinkOracle V1 or V2, the stated reason for the unknown-source finding would no longer apply.\",\n      \"cites\": [\"/findings/0\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Can a single key freeze the collateral, hold another role, or act through a signer that was not shown? The known role getters did not answer; the roles may not exist or may use another interface.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"Can a single key control a mint contract? Role events were not read, so role-holding contracts and their role holders are unknown.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Can collateral be sold for the loan token below the borrow limit or debt, and is sale liquidity thin? No Uniswap v3 route was found; other venues and redemption were not read.\",\n      \"cites\": [\"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\"]\n    },\n    {\n      \"text\": \"Is there vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/7\"]\n    },\n    {\n      \"text\": \"Does the oracle have a staleness guard? Its code is not known.\",\n      \"cites\": [\"/unevaluated/8\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 1646,
+    "output_tokens": 748,
+    "tool_calls": [],
+    "cost_usd": "0.005386"
+   }
+  },
+  {
+   "request": "4eae2d29896963996274e55502aba7b6184b21f2674831a9dc7103a009c0fc60",
+   "response": {
+    "text": "{\"plain_language\":4,\"specific\":4,\"no_filler\":4,\"comment\":\"The weakest point is the ‘what would change’ section: it repeats the oracle type criterion instead of naming what manual review needs to verify—the source of the price.\"}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1633,
+    "output_tokens": 59,
+    "tool_calls": [],
+    "cost_usd": "0.003856"
+   }
+  },
+  {
+   "request": "af24396bfd5088a1ed3397c6c50c359630205e88e0e65bb6e62d9cf0f07ad3ad",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The report’s overall severity is info at block 24852769.\",\n      \"cites\": [\"/severity\", \"/block\"]\n    },\n    {\n      \"text\": \"The collateral owner’s controller is unknown, and the oracle does not check feed update times.\",\n      \"cites\": [\"/findings/0\", \"/findings/1\"]\n    },\n    {\n      \"text\": \"Role control, vault concentration and feed market-hours patterns were not evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"The «T9» owner control path ends at an entity whose actors are unknown. This prevents attribution of who can exercise the collateral owner’s authority.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"The oracle uses each feed’s latest answer without checking its update time. If a feed stops, the market continues lending and liquidating using its last value.\",\n      \"cites\": [\"/findings/1\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A traceable owner at the control-path endpoint would allow the owner path to be followed further.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"A guard that checks feed update times would address the missing staleness check. A stopped feed would leave the market using its last answer.\",\n      \"cites\": [\"/findings/1\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Which contracts hold token roles, and who controls roles on those contracts? The role events were not resolved.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"What is the vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Do the feeds follow market-hours schedules? The available histories cover too few whole weekends to distinguish a schedule from chance.\",\n      \"cites\": [\"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 1734,
+    "output_tokens": 1004,
+    "tool_calls": [],
+    "cost_usd": "0.006754"
+   }
+  },
+  {
+   "request": "0309c4e04870708ca26b65f870532524e9ea4de91f58243f84e54ade09b6643d",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 5,\n  \"no_filler\": 4,\n  \"comment\": \"The weakest point is the oracle recommendation: it repeats what happens when a feed stops instead of explaining what the market should do when a price is too old.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1716,
+    "output_tokens": 69,
+    "tool_calls": [],
+    "cost_usd": "0.004122"
+   }
+  },
+  {
+   "request": "455648dbe4525428f08f33f179f0edabbf4e0e2705d0a1175f9336ed792197cd",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market has an informational finding: the oracle's price source is unknown.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"Collateral control, vault concentration and oracle staleness protection were not evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"The oracle is not a MorphoChainlinkOracle V1 or V2, so the risk desk cannot tell where its price comes from. This prevents assessment of the price source without a manual review.\",\n      \"cites\": [\"/findings/0\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"The finding's stated basis would no longer apply if the oracle were a MorphoChainlinkOracle V1 or V2.\",\n      \"cites\": [\"/findings/0\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Which contracts hold roles on the collateral token, and who holds roles on those contracts? The token's role events were not read.\",\n      \"cites\": [\"/unevaluated/0\"]\n    },\n    {\n      \"text\": \"What is the vault concentration? No vault document on this chain was supplied.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"Does the oracle have a staleness guard? Its code is not known.\",\n      \"cites\": [\"/unevaluated/2\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 1184,
+    "output_tokens": 623,
+    "tool_calls": [],
+    "cost_usd": "0.004299"
+   }
+  },
+  {
+   "request": "33806699dc7e241bc025a3bed247181cd5ccefbea62422298feaa4ff70b74660",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 5,\n  \"comment\": \"The weakest point is that the collateral-control question asks who holds roles without saying what the check is meant to establish: whether a single key controls a minting contract.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1019,
+    "output_tokens": 71,
+    "tool_calls": [],
+    "cost_usd": "0.002748"
+   }
+  },
+  {
+   "request": "17c6f8c4eb32959206c84d5f3bc9d22f1b171560736608f4610ce440d271c312",
+   "response": {
+    "text": "{\n  \"summary\": [\n    {\n      \"text\": \"The market’s overall severity is medium. Its price chain assumes «T1» and «T16» have equal value without a conversion feed.\",\n      \"cites\": [\"/severity\", \"/findings/0\"]\n    },\n    {\n      \"text\": \"The tested Uniswap v3 collateral sale returned less than the liquidator’s repayment. The oracle also does not check feed update times.\",\n      \"cites\": [\"/findings/1\", \"/findings/2\"]\n    },\n    {\n      \"text\": \"Collateral controls, vault concentration and feed schedules were not fully evaluated.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/1\", \"/unevaluated/2\", \"/unevaluated/3\", \"/unevaluated/4\", \"/unevaluated/5\", \"/unevaluated/6\"]\n    }\n  ],\n  \"findings\": [\n    {\n      \"finding\": 0,\n      \"text\": \"Medium: The price chain treats one «T1» as exactly one «T16», with no feed converting between them. A difference in their trading prices is therefore not captured by a conversion feed.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"finding\": 1,\n      \"text\": \"Info: At block 24852769, a Uniswap v3 sale worth 1.00% of the borrow returned 1,898 «T8», below the liquidator’s repayment of 11,627 «T8». That can prevent repayment from sale proceeds at the tested size. A sale worth 0.10% of the borrow still repays its debt.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"finding\": 2,\n      \"text\": \"Info: The oracle uses the latest answer from each of its 2 feeds without checking its update time. If a feed stops, its last value can continue to be used.\",\n      \"cites\": [\"/findings/2\"]\n    }\n  ],\n  \"what_would_change\": [\n    {\n      \"text\": \"A feed converting between «T1» and «T16» would change the implicit-peg assumption. A wider trading-price gap would make that assumption more consequential.\",\n      \"cites\": [\"/findings/0\"]\n    },\n    {\n      \"text\": \"Higher Uniswap v3 proceeds sufficient to repay the debt at the tested 1.00% size would change the observed repayment shortfall. Lower proceeds would worsen it.\",\n      \"cites\": [\"/findings/1\"]\n    },\n    {\n      \"text\": \"An oracle check that rejects stale feed answers would change the liveness finding. A feed stopping would expose the risk of continued use of its last answer.\",\n      \"cites\": [\"/findings/2\"]\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"text\": \"Can a single key freeze collateral or hold a relevant role, and does an unshown signer hold a role? The known role getters did not answer.\",\n      \"cites\": [\"/unevaluated/0\", \"/unevaluated/2\", \"/unevaluated/3\"]\n    },\n    {\n      \"text\": \"Which contracts hold token roles, and who holds roles on those contracts? The role-event check could not establish this.\",\n      \"cites\": [\"/unevaluated/1\"]\n    },\n    {\n      \"text\": \"What is the vault concentration? No vault document on «T33» chain was supplied.\",\n      \"cites\": [\"/unevaluated/4\"]\n    },\n    {\n      \"text\": \"What are the feed operating schedules? The histories cover 12.5 days and 14.0 days, each with fewer than 2 whole weekends.\",\n      \"cites\": [\"/unevaluated/5\", \"/unevaluated/6\"]\n    },\n    {\n      \"text\": \"Can other exit routes provide enough proceeds for liquidation repayment at the tested size?\",\n      \"cites\": [\"/findings/1\"]\n    }\n  ]\n}",
+    "model": "gpt-6.1-terra",
+    "input_tokens": 2073,
+    "output_tokens": 1549,
+    "tool_calls": [],
+    "cost_usd": "0.009818"
+   }
+  },
+  {
+   "request": "f37eda63684431deb2e2a30d3c2646838597e0b7038f14a0e92550fb452167e2",
+   "response": {
+    "text": "{\n  \"plain_language\": 4,\n  \"specific\": 4,\n  \"no_filler\": 4,\n  \"comment\": \"The weakest point is the stale-feed finding: it says the last value can still be used but doesn't spell out that the market can keep lending and liquidating at that outdated price.\"\n}",
+    "model": "gpt-6.2-sol",
+    "input_tokens": 2375,
+    "output_tokens": 74,
+    "tool_calls": [],
+    "cost_usd": "0.005490"
+   }
+  }
+ ]
+}
