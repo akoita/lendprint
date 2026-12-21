@@ -176,11 +176,11 @@ flowchart LR
   use with real funds.
 - **Feature by feature:** [docs/features/README.md](docs/features/README.md).
 
-### Contributing
+### Feedback
 
-Read [AGENTS.md](AGENTS.md) first: branch from `main`, write the failing test, run
-`make check`, and open a pull request with real output as evidence. Report vulnerabilities
-privately as described in [SECURITY.md](SECURITY.md).
+This is a personal project and it does not take pull requests. Questions, corrections
+and ideas are welcome as [issues](https://github.com/akoita/lendprint/issues). Report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## Earlier work
 

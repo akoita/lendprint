@@ -1,6 +1,6 @@
 # Testing
 
-For a contributor who needs to run the tests before a pull request. Where each kind of test
+For anyone who needs to run the tests before a change. Where each kind of test
 belongs is in the [testing strategy](docs/05_Processes/testing/README.md).
 
 ## Run everything CI runs
