@@ -1,0 +1,156 @@
+# =============================================================================
+# Python
+# =============================================================================
+**/__pycache__/
+*.pyc
+*.pyo
+*.db
+*.egg-info/
+.eggs/
+*.egg
+
+# The built site (`make site`); published from CI, never committed
+/site/
+
+# =============================================================================
+# Node / TypeScript
+# =============================================================================
+node_modules/
+**/dist/
+
+# =============================================================================
+# Foundry / Solidity
+# =============================================================================
+# Build artifacts
+contracts/**/out/
+contracts/**/cache/
+contracts/out-proofs/
+contracts/cache-proofs/
+/cache/
+out/
+
+# Dependencies (installed via forge install — submodules are tracked separately)
+contracts/**/lib/
+
+# Deployment artifacts — all broadcast logs
+contracts/**/broadcast/
+**/broadcast/
+deploy_log.txt
+
+# Foundry deployment records
+contracts/deployments/*.json
+
+# Development notes and diagnostic files in contracts
+contracts/**/*_FIX*.md
+contracts/**/*DIAGNOSTIC*.md
+contracts/**/*DEPLOYMENT*.md
+contracts/**/*REQUIREMENTS*.md
+contracts/**/*GUIDE*.md
+contracts/**/*ROADMAP*.md
+contracts/**/*SPEC*.md
+contracts/**/*SYNC*.md
+contracts/**/*SAFETY*.md
+contracts/**/*BUSINESS_CASE*.md
+contracts/**/*CROSS_CHAIN_FIXES*.md
+
+# =============================================================================
+# Environment files
+# =============================================================================
+.env
+.env.*
+*.env
+!*.env.example
+!env.example
+!env.*.example
+.env.local.*
+.env.test
+.env.production
+.env.dev
+contracts/.env
+
+# Local configuration and risk desk state
+config/local-multichain.json
+.riskdesk/
+
+# =============================================================================
+# Poetry / Virtualenv
+# =============================================================================
+*.venv/
+.venv/
+venv/
+
+# =============================================================================
+# Terraform
+# =============================================================================
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+!terraform.tfvars.example
+infra/terraform/**/terraform-plan-output.txt
+infra/terraform/**/tfplan*
+infra/terraform/**/infra-plan
+
+# =============================================================================
+# Testing
+# =============================================================================
+test-reports/
+tests/*.log
+tests/.env.local
+*.coverage
+.coverage
+htmlcov/
+test_*.db
+
+# =============================================================================
+# Services
+# =============================================================================
+bandit-report.json
+*.debug.txt
+
+# =============================================================================
+# Anvil (local blockchain)
+# =============================================================================
+.anvil-pids
+.anvil-state/
+.anvil-state-*/
+
+# =============================================================================
+# IDE / OS / AI Agents
+# =============================================================================
+.DS_Store
+.python-version
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+# Agent config: machine-local settings stay out; project-level config is shared.
+# .claude/settings.json is committed and holds ONLY the agent-toolkit marketplace
+# and its enabled plugins. Permission grants and hooks stay an explicit owner
+# decision: put machine-specific ones in settings.local.json.
+.claude/*
+!.claude/skills
+!.claude/settings.json
+.claude/settings.local.json
+.cursor/
+*.iml
+
+# =============================================================================
+# Caches
+# =============================================================================
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.benchmarks/
+
+# =============================================================================
+# Misc
+# =============================================================================
+slither-report.json
+.factory_address
+vault_bytecode.txt
+bash_debug.txt
+collection_log.txt

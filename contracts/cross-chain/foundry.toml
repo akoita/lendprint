@@ -1,0 +1,67 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+libs = ["../lib"]
+out = "../out"
+cache_path = "../cache"
+
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+remappings = [
+    "forge-std/=../lib/forge-std/src/",
+    "cross-chain/=src/",
+    "@openzeppelin/contracts/=../lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=../lib/openzeppelin-contracts-upgradeable/contracts/"
+]
+
+fs_permissions = [
+    { access = "read-write", path = "../deployments" },
+    { access = "read", path = "../" }
+]
+
+[invariant]
+runs = 256
+depth = 100
+fail_on_revert = false
+
+# Deeper run for the nightly workflow: FOUNDRY_PROFILE=nightly forge test
+[profile.nightly.invariant]
+runs = 1024
+depth = 250
+
+[profile.nightly.fuzz]
+runs = 10000
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+amoy = "${AMOY_RPC_URL}"
+
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155111 }
+amoy = { key = "${POLYGONSCAN_API_KEY}", chain = 80002 }
+
+# Proofs-only build: `mulDiv` is a free function (test/lending/proofs/summary/Math.sol).
+[profile.proofs]
+src = "src"
+test = "test/lending/proofs"
+script = "test/lending/proofs"
+libs = ["../lib"]
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+out = "../out-proofs"
+cache_path = "../cache-proofs"
+remappings = [
+    "src/:@openzeppelin/contracts/utils/math/=test/lending/proofs/summary/",
+    "forge-std/=../lib/forge-std/src/",
+    "cross-chain/=src/",
+    "@openzeppelin/contracts/=../lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=../lib/openzeppelin-contracts-upgradeable/contracts/"
+]
