@@ -1,0 +1,133 @@
+# Read every published market once a day and open an issue when something changed.
+#
+# The job runs only when the repository variable DAILY_WATCH is 'true'. Without it a
+# scheduled or manual trigger starts no job.
+# Each reading is kept as a snapshot on the branch watch-snapshots, append-only, and
+# compared with the snapshot before it. An alert is sent once: the ledger on that branch
+# records it. A reading that fails fails the job, so silence never means "no change".
+name: Change watch
+
+on:
+  schedule:
+    - cron: '23 6 * * *' # every day, 06:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: change-watch
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.13'
+  UV_VERSION: '0.11.32'
+  SNAPSHOT_BRANCH: watch-snapshots
+
+jobs:
+  watch:
+    name: Read the markets and compare
+    if: vars.DAILY_WATCH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # push the snapshots branch; main is protected
+      issues: write # open an issue per alert
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      - name: Fetch the snapshots kept so far
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin "$SNAPSHOT_BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$SNAPSHOT_BRANCH"
+            git worktree add "$RUNNER_TEMP/snapshots" FETCH_HEAD
+            git -C "$RUNNER_TEMP/snapshots" checkout -B "$SNAPSHOT_BRANCH"
+          else
+            git worktree add --detach "$RUNNER_TEMP/snapshots"
+            git -C "$RUNNER_TEMP/snapshots" checkout --orphan "$SNAPSHOT_BRANCH"
+            git -C "$RUNNER_TEMP/snapshots" rm -rfq .
+          fi
+
+      - name: Read every market
+        id: read
+        shell: bash
+        env:
+          RISKDESK_RPC_URL_1: ${{ secrets.RISKDESK_ARCHIVE_RPC_URL_1 }}
+          RISKDESK_RPC_PACE: '0.4'
+        run: |
+          if [ -z "$RISKDESK_RPC_URL_1" ]; then
+            echo "::error::the secret RISKDESK_ARCHIVE_RPC_URL_1 is not set"
+            exit 2
+          fi
+          uv sync --locked --no-dev
+          cp -r reports "$RUNNER_TEMP/reports"
+          touch "$RUNNER_TEMP/before"
+          status=0
+          uv run riskdesk refresh "$RUNNER_TEMP/reports" \
+            --documents "$RUNNER_TEMP/documents" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # 1 means some markets were not read: the others are still compared.
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+
+      - name: Compare with the snapshots before
+        id: compare
+        shell: bash
+        env:
+          RISKDESK_OUTBOX: ${{ runner.temp }}/snapshots/outbox.jsonl
+        run: |
+          mapfile -t drafts < <(find "$RUNNER_TEMP/reports" -name '*.json' -newer "$RUNNER_TEMP/before" | sort)
+          if [ "${#drafts[@]}" -eq 0 ]; then
+            echo "::error::no market was read"
+            exit 3
+          fi
+          status=0
+          uv run riskdesk watch "${drafts[@]}" \
+            --snapshots "$RUNNER_TEMP/snapshots" \
+            --issues "$RUNNER_TEMP/issues" \
+            --snapshots-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$SNAPSHOT_BRANCH" \
+            > "$RUNNER_TEMP/watch.json" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Change watch"
+            echo "${#drafts[@]} markets read, exit status $status (0 no new alert, 1 alerts sent, 3 not finished)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the snapshots
+        if: always() && steps.compare.outcome != 'skipped'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/snapshots"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "snapshots of $(date -u +%Y-%m-%d)"
+          git push origin "HEAD:refs/heads/$SNAPSHOT_BRANCH"
+
+      - name: Open an issue per alert
+        if: steps.compare.outputs.status == '1'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for file in "$RUNNER_TEMP"/issues/*.md; do
+            head -n 1 "$file" > "$RUNNER_TEMP/title"
+            tail -n +2 "$file" > "$RUNNER_TEMP/body"
+            gh issue create --title "$(cat "$RUNNER_TEMP/title")" --body-file "$RUNNER_TEMP/body"
+          done
+
+      - name: Fail when the watch did not cover every market
+        if: steps.read.outputs.status == '1' || steps.compare.outputs.status == '3'
+        run: |
+          echo "::error::a market was not read or the comparison did not finish"
+          exit 1

@@ -477,6 +477,47 @@ class RunResult:
         }
 
 
+def issue_text(alert: Alert, snapshots_url: str = "") -> tuple[str, str]:
+    """A title and a Markdown body for one alert, for a tracker.
+
+    The title holds no text read from the chain. In the body such text stays inside code
+    blocks, so a token name cannot add a link or a mention.
+    """
+    fence = "`" * 3
+
+    def code(text: str) -> str:
+        return "`" + text.replace("`", "'") + "`"
+
+    title = (
+        f"Change watch: {alert.rule} on {alert.market_id[:10]} "
+        f"(chain {alert.chain_id}, block {alert.current_block})"
+    )
+    lines = [
+        f"**Severity:** {alert.severity}",
+        f"**Market:** `{alert.market_id}` on chain {alert.chain_id}",
+        f"**Compared:** block {alert.previous_block} and block {alert.current_block}",
+        "",
+        f"{fence}text",
+        alert.message.replace(fence, "'''"),
+        fence,
+        "",
+        "| What | Before | After |",
+        "|---|---|---|",
+    ]
+    for change in alert.changes:
+        cells = (change.label, change.before, change.after)
+        lines.append("| " + " | ".join(code(c.replace("|", "/")) for c in cells) + " |")
+    if snapshots_url:
+        where = f"{snapshots_url.rstrip('/')}/{alert.chain_id}/{alert.market_id}"
+        lines += [
+            "",
+            f"Snapshots: [before]({where}/{alert.previous_block}.json), "
+            f"[after]({where}/{alert.current_block}.json).",
+        ]
+    lines += ["", f"Alert id `{alert.id}`. Opened by the scheduled change watch."]
+    return title, "\n".join(lines) + "\n"
+
+
 def load(path: Path) -> tuple[str, dict[str, Any]]:
     """The text and content of a report file. Raises ``NotAReport`` for anything else."""
     try:
