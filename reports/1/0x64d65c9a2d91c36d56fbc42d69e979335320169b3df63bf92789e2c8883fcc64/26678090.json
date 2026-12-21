@@ -1,5 +1,11 @@
 {
-  "approval": null,
+  "approval": {
+    "approved_at": "2026-12-21T11:19:03Z",
+    "content_sha256": "56a91b8cdac43739a5e5e2165b752bfd42cc140ca1b42d62afc8bac3161a3d92",
+    "explanation_edits": null,
+    "note": null,
+    "reviewer": "akoita"
+  },
   "block": 26678090,
   "chain_id": 1,
   "check_versions": {
@@ -5517,7 +5523,7 @@
   "report_version": "1.1.0",
   "schema_version": "1.10.0",
   "severity": "medium",
-  "status": "draft",
+  "status": "approved",
   "stress": [],
   "unevaluated": [
     {
