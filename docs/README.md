@@ -13,7 +13,7 @@ repository is. The original contracts, which this code replaces, are on the
 | Run the stack locally | [Local development](04_Operations/local-development/README.md) and the `running-local-stack` skill |
 | Cut a release | [Release runbook](04_Operations/operations/RELEASING.md) |
 | Decide where a test goes | [Testing strategy](05_Processes/testing/README.md) |
-| Contribute | [../AGENTS.md](../AGENTS.md), the [documentation standards](05_Processes/DOCUMENTATION_STANDARDS.md) and the [coding guidelines](05_Processes/standards/coding-guidelines.md) |
+| Work on the code | [../AGENTS.md](../AGENTS.md), the [documentation standards](05_Processes/DOCUMENTATION_STANDARDS.md) and the [coding guidelines](05_Processes/standards/coding-guidelines.md) |
 
 ## Contents
 
