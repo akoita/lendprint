@@ -220,6 +220,10 @@ records to the branch `verification`, which the site workflow reads. Status: **w
 not yet run.** It uses the same variable and secret as the refresh. Five reports cost
 about 3,200 requests.
 
+Run by hand on 2026-12-21 against a metered archive node at pace 0.4: the cbBTC / USDC
+report gave `verified`, 750 of 750 reads, in 135 seconds. That node refuses a large batch
+outright, so the client sends refused requests again two at a time.
+
 ## What it does not do
 
 - **No report is approved by CI.** The weekly job writes drafts; approving stays with a person.

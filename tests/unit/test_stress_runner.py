@@ -249,6 +249,32 @@ def test_requests_a_metered_node_leaves_out_of_a_batch_are_sent_again():
     assert len(posts) == 2 and posts[1] == posts[0][1:] and waits == [2.0]
 
 
+def test_a_large_batch_a_metered_node_refuses_is_sent_again_two_requests_at_a_time():
+    """Seen on a metered archive node: a batch over its per-second budget gets no answer
+    at all, however often it is sent whole, while two requests at a time pass."""
+    posts: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        posts.append(len(body))
+        if len(body) > 2:
+            refused = {"code": -32005, "message": "Too Many Requests"}
+            return httpx.Response(200, json=[refused for _ in body])
+        return httpx.Response(
+            200, json=[{"jsonrpc": "2.0", "id": item["id"], "result": "0xb"} for item in body]
+        )
+
+    waits: list[float] = []
+    rpc = JsonRpc(
+        "https://node.example/v3/key",
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+        sleep=waits.append,
+        backoff=(2.0,),
+    )
+    assert rpc.batch([("eth_chainId", [])] * 7) == ["0xb"] * 7
+    assert posts == [7, 2, 2, 2, 1] and waits == [2.0]
+
+
 # ---------------------------------------------------------------------- CLI
 
 RUN = ["stress", MARKET, "--chain-id", "1", "--block", "5", "--out"]
