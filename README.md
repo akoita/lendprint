@@ -1,21 +1,16 @@
 # Lendprint
 
-**A read-only risk desk for on-chain lending markets, and the lending market it was
-built on. For each market it answers three questions, and every answer can be checked
-again against the chain.**
+**A read-only risk desk for on-chain lending markets. For each market it answers three
+questions, and every answer can be checked again against the chain.**
 
 [![CI](https://github.com/akoita/lendprint/actions/workflows/ci.yml/badge.svg)](https://github.com/akoita/lendprint/actions/workflows/ci.yml)
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.30-363636?logo=solidity&logoColor=white)
-![Tested with Foundry](https://img.shields.io/badge/tested%20with-Foundry-FFDB1C)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> **Status (December 2026):** the desk reads Morpho markets on Ethereum and Base and
-> holds no key. Its reports are automated analysis, not advice, and the report site is
-> not deployed yet. The contracts have had **no external security audit** and must not
-> hold real funds. See [SECURITY.md](SECURITY.md).
+![The report page for the cbBTC/USDC market on Morpho: chain, block, rule set, approver and the first finding](docs/assets/report-cbbtc-usdc.png)
 
-## What the desk answers
+## The three questions
 
 | Question | What it reads | Method, and what it cannot see |
 |---|---|---|
@@ -23,18 +18,7 @@ again against the chain.**
 | **Control:** who can change it? | Who can upgrade, mint or freeze the collateral, what it converts into, how its supply moved | [Control](docs/features/risk-monitoring/control.md) |
 | **Exit:** can you get out? | What can be withdrawn, who supplies the market, whether selling the collateral repays the debt | [Exit](docs/features/risk-monitoring/exit.md) |
 
-```mermaid
-flowchart LR
-    chain["Ethereum, Base<br/>(read-only JSON-RPC)"] --> docs["Documents:<br/>every field cites its read"]
-    docs --> checks["Six offline checks"]
-    checks --> report["Market report (JSON)"]
-    report --> person["A person approves it"]
-    person --> site["Static site and JSON"]
-    person --> mcp["MCP server for agents"]
-    report -. "riskdesk verify" .-> chain
-```
-
-### One finding, with its evidence
+## One finding, with its evidence
 
 From the approved report on the cbBTC/USDC market on Morpho (Ethereum, block 26,675,140),
 stored in [`reports/`](reports/README.md):
@@ -63,7 +47,35 @@ uv run riskdesk verify reports/1/0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63
 The finding is medium, not high, because the chain cannot show whether that address is
 one key or a custody wallet. The desk says what it read and where its sight ends.
 
-### Does it work?
+## Try it in one minute
+
+No key, no node and no network: the five approved reports are in the repository. You
+need Python 3.13 with [uv](https://docs.astral.sh/uv/) and `make`.
+
+```bash
+git clone https://github.com/akoita/lendprint.git && cd lendprint
+uv sync --locked
+make site                       # builds the report pages and JSON into site/
+python3 -m http.server -d site  # then open http://localhost:8000
+```
+
+`uv run riskdesk --help` lists every command. The
+[risk desk README](src/riskdesk/README.md) covers reading a live market.
+
+## How it works
+
+```mermaid
+flowchart LR
+    chain["Ethereum, Base<br/>(read-only JSON-RPC)"] --> docs["Documents:<br/>every field cites its read"]
+    docs --> checks["Six offline checks"]
+    checks --> report["Market report (JSON)"]
+    report --> person["A person approves it"]
+    person --> site["Static site and JSON"]
+    person --> mcp["MCP server for agents"]
+    report -. "riskdesk verify" .-> chain
+```
+
+## Does it work?
 
 - **Backtest:** every check runs on five past incidents, a week before each, and on 50
   markets with no known incident. The
@@ -76,61 +88,7 @@ one key or a custody wallet. The desk says what it read and where its sight ends
   deployed code and six on a summarised build; the ones not proved are
   [listed](docs/02_Architecture/security/FORMAL_SPECIFICATION.md).
 
-## Start here
-
-| You are… | Read this first | Time |
-|---|---|---|
-| Reading a market report | [Published reports](docs/features/risk-monitoring/published-reports.md), then the three method pages above | 10 min |
-| Connecting an agent | [MCP server](docs/features/risk-monitoring/mcp-server.md) | 5 min |
-| A software or smart-contract engineer | [For engineers](#for-engineers) | 10 min |
-| Looking for a security issue to report | [SECURITY.md](SECURITY.md) | 1 min |
-
-## Direction
-
-The [vision](docs/01_Foundation/VISION.md), [strategy](docs/01_Foundation/STRATEGY.md)
-and [roadmap](docs/01_Foundation/ROADMAP.md) set the direction, and every change is
-checked against them. The four roadmap milestones are built. Opening the repository and
-deploying the report site are the owner's remaining steps.
-
-## What the project covers
-
-Lendprint is a solo project by [Aboubakar Koïta](https://github.com/akoita).
-It covers:
-
-- **Smart-contract engineering:** share-based lending accounting, oracle checks,
-  liquidations with explicit bad debt, and stateful invariants in Solidity and Foundry.
-- **Security thinking:** a [self-audit of the original vault](docs/02_Architecture/security/SELF_AUDIT_ORIGINAL_VAULT.md)
-  with a test for every finding, and a public list of what is still unaudited.
-- **Off-chain risk tooling:** a Python risk desk with a pure domain core, evidence on
-  every field, tests against a real Anvil chain, and a published false-positive rate.
-- **Guarded use of language models:** an [analyst agent](docs/features/risk-monitoring/analyst-agent.md)
-  that words findings and never creates them, with a citation check, an eval set and a
-  [threat model](docs/02_Architecture/security/THREAT_MODEL.md).
-- **Engineering judgment:** an honest audit of what worked, then a deliberate decision to cut
-  scope instead of adding features. The hard rules in [AGENTS.md](AGENTS.md) record why.
-- **AI-assisted delivery:** coding agents work this repository under written standards,
-  quality gates and reviewable pull requests.
-
-## For engineers
-
-### Quick start
-
-You need [Foundry](https://getfoundry.sh), Python 3.13 with [uv](https://docs.astral.sh/uv/) and `make`. Docker is optional.
-
-```bash
-git clone https://github.com/akoita/lendprint.git && cd lendprint
-git submodule update --init --recursive
-
-cd contracts/cross-chain && forge test && cd -   # contract suite, no Docker needed
-make check                                       # the pre-PR gate (what CI runs)
-uv sync --locked && uv run riskdesk --help        # the risk desk CLI
-make local-full                                  # Anvil + risk desk via Docker Compose
-```
-
-[QUICKSTART.md](QUICKSTART.md) covers the local stack and its common problems.
-[TESTING.md](TESTING.md) explains the test strategy.
-
-### The lending market
+## The lending market
 
 An isolated market in Solidity: suppliers lend a loan token, borrowers post collateral, and
 unsafe positions are liquidated. Prices come from Chainlink feeds behind checks for
@@ -147,7 +105,14 @@ flowchart LR
     M -->|borrow rate| R["KinkRateModel"]
 ```
 
-### Where to look
+Run its tests with [Foundry](https://getfoundry.sh):
+
+```bash
+git submodule update --init --recursive
+cd contracts/cross-chain && forge test
+```
+
+## Where to look
 
 | Path | What you will find |
 |---|---|
@@ -156,31 +121,27 @@ flowchart LR
 | [`reports/`](reports/README.md) | Five approved market reports as JSON |
 | [`docs/features/`](docs/features/README.md) | Every feature with its status, where it runs and how to test it |
 | [`AGENTS.md`](AGENTS.md) | Coding standards, architecture boundaries and quality gates |
+| [Vision](docs/01_Foundation/VISION.md), [strategy](docs/01_Foundation/STRATEGY.md), [roadmap](docs/01_Foundation/ROADMAP.md) | The direction every change is checked against |
+| [QUICKSTART.md](QUICKSTART.md), [TESTING.md](TESTING.md) | The local stack and the test strategy |
 
-### Honest status
+## Status and limits
 
-- **Contracts:** one isolated lending market, tested locally and in CI; not deployed to any
-  public network. The original vault it replaces had design flaws, written up with a test for
-  each in the [self-audit](docs/02_Architecture/security/SELF_AUDIT_ORIGINAL_VAULT.md).
-- **Cross-chain:** out of the core by decision ([ADR](docs/02_Architecture/architecture/ADR-CROSS-CHAIN-SCOPE.md)).
-  A small CCIP example runs on two local chains in CI.
-- **Risk desk:** Morpho only. It reads the 50 largest markets and their vaults on
-  Ethereum and Base; five reports are approved and stored. Each
-  [method page](docs/features/risk-monitoring.md) lists what the desk cannot see.
-- **Published reports:** the static site builds locally with `make site`; it is not
-  deployed.
+- **No external security audit.** The contracts are not deployed to any public network
+  and must not hold real funds. See [SECURITY.md](SECURITY.md).
+- **Reports are automated analysis, not advice.** The desk holds no key and reads Morpho
+  markets on Ethereum and Base only. Each [method page](docs/features/risk-monitoring.md)
+  lists what it cannot see.
+- **The report site is not deployed.** It builds locally with `make site`.
 - **Analyst agent:** measured on 11 stored cases with a model as grader; no person has
   spot-checked the grades.
-- **No web app and no off-chain liquidation bot.**
-- **Security:** no external audit; the self-audit above is the author's own review. Do not
-  use with real funds.
-- **Feature by feature:** [docs/features/README.md](docs/features/README.md).
+- Every feature and its status: [docs/features/README.md](docs/features/README.md).
 
-### Feedback
+## Feedback
 
-This is a personal project and it does not take pull requests. Questions, corrections
-and ideas are welcome as [issues](https://github.com/akoita/lendprint/issues). Report
-vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Lendprint is a personal project by [Aboubakar Koïta](https://github.com/akoita). It does
+not take pull requests. Questions, corrections and ideas are welcome as
+[issues](https://github.com/akoita/lendprint/issues). Report vulnerabilities privately as
+described in [SECURITY.md](SECURITY.md).
 
 ## Earlier work
 
@@ -194,4 +155,4 @@ branch. The first design as a whole is public at
 
 ## License
 
-[MIT](LICENSE). Cloud infrastructure lives in a separate private repository.
+[MIT](LICENSE).
