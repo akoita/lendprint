@@ -84,8 +84,8 @@ flowchart LR
   [published reports](risk-monitoring/published-reports.md).
 - **Change watch.** `riskdesk watch` keeps each report as a snapshot, compares it with the
   one before and sends one alert per kind of change: a replaced oracle or feed, upgraded
-  token code, a new role holder, a large move in supply or borrow, a new finding. No
-  scheduled job runs it yet. See the [change watch](risk-monitoring/change-watch.md).
+  token code, a new role holder, a large move in supply or borrow, a new finding. A daily
+  job is written and not yet run. See the [change watch](risk-monitoring/change-watch.md).
 - **MCP server.** `riskdesk mcp` serves the approved reports to an agent: list markets,
   get a report, list findings by question and severity, and get the reads behind a claim
   with the request that repeats each. It is read-only, reads no chain and marks text that

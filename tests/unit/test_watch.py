@@ -9,7 +9,7 @@ import pytest
 
 from riskdesk.adapters.notifiers import OutboxNotifier
 from riskdesk.app.cli import main
-from riskdesk.watch import NotAReport, SnapshotStore, compare, run
+from riskdesk.watch import NotAReport, SnapshotStore, compare, issue_text, run
 
 pytestmark = pytest.mark.unit
 
@@ -235,3 +235,27 @@ def test_a_failed_run_is_itself_reported(tmp_path, monkeypatch, capsys):
     assert sent["rule"] == "watch.run_failed" and sent["severity"] == "high"
     assert "bad.json" in sent["message"]
     assert "bad.json" in capsys.readouterr().err
+
+
+def test_an_alert_becomes_an_issue_whose_title_holds_no_text_from_the_chain(tmp_path):
+    old = _report()
+    new = _later(oracle=NEW_ORACLE)
+    old["collateral"] = new["collateral"] = "[x](http://e) @all `|"
+    (alert,) = [a for a in compare(old, new) if a.rule == "watch.oracle_replaced"]
+
+    title, body = issue_text(alert, "https://example.org/tree/watch-snapshots/")
+
+    assert title == (
+        f"Change watch: watch.oracle_replaced on {old['market_id'][:10]} "
+        f"(chain 1, block {new['block']})"
+    )
+    outside, inside = body.split("```text")[0], body.split("```text")[1].split("```")[0]
+    assert "@all" in inside and "@all" not in outside + body.split("```")[-1]
+    assert f"/1/{old['market_id']}/{old['block']}.json" in body
+    assert f"Alert id `{alert.id}`" in body
+
+    paths = [_write(tmp_path, "old", old), _write(tmp_path, "new", new)]
+    argv = ["watch", *map(str, paths), "--snapshots", str(tmp_path / "s")]
+    assert main([*argv, "--issues", str(tmp_path / "issues")]) == 1
+    written = {p.name for p in (tmp_path / "issues").iterdir()}
+    assert f"{alert.id}.md" in written

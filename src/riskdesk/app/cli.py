@@ -227,6 +227,10 @@ def cmd_watch(args: argparse.Namespace, settings: Settings) -> int:
     print(json.dumps(result.to_json(), indent=2))
     for alert in result.alerts:
         print(f"{alert.severity}: {alert.rule}: {alert.message}", file=sys.stderr)
+        if args.issues:
+            title, body = watch.issue_text(alert, args.snapshots_url or "")
+            Path(args.issues).mkdir(parents=True, exist_ok=True)
+            (Path(args.issues) / f"{alert.id}.md").write_text(f"{title}\n{body}")
     return 1 if result.alerts else 0
 
 
@@ -1487,6 +1491,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="report supply or borrow that moved by more than this fraction (default: 0.25)",
     )
     watched.add_argument("--at", help="ISO time to record (default: now, UTC)")
+    watched.add_argument(
+        "--issues", help="write one Markdown file per alert sent here: a title line, then a body"
+    )
+    watched.add_argument("--snapshots-url", help="where the snapshots are published, for links")
     watched.set_defaults(func=cmd_watch)
 
     verify = sub.add_parser(
