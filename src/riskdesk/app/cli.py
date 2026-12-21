@@ -76,6 +76,8 @@ from riskdesk.stress.scenario import STANDARD as STANDARD_SCENARIOS
 from riskdesk.stress.scenario import Scenario, built_in
 from riskdesk.stress.scenario import load as load_scenario
 from riskdesk.stress.session import stress_market
+from riskdesk.verification import sentence as verification_sentence
+from riskdesk.verification import verify_reports
 from riskdesk.verify import plan as plan_verification
 from riskdesk.verify import verify as verify_documents
 
@@ -977,6 +979,40 @@ def cmd_eval_analyst(args: argparse.Namespace, settings: Settings) -> int:
     return 1 if missed else 0
 
 
+def cmd_verify_reports(args: argparse.Namespace, settings: Settings) -> int:
+    """Re-execute every read of every approved report; keep one record per report."""
+    clients: dict[int, JsonRpc | None] = {}
+
+    def rpc_for(chain_id: int) -> JsonRpc | None:
+        if chain_id not in clients:
+            url = args.rpc or settings.rpc_for(chain_id)
+            clients[chain_id] = (
+                JsonRpc(url, timeout=60, min_interval=args.pace, backoff=(1, 3, 9, 20, 40, 60))
+                if url
+                else None
+            )
+        return clients[chain_id]
+
+    return verify_stored_reports(args, rpc_for)
+
+
+def verify_stored_reports(args: argparse.Namespace, rpc_for: Callable[[int], Rpc | None]) -> int:
+    try:
+        records = verify_reports(Path(args.reports), Path(args.out), rpc_for, _instant(args.at))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot verify the reports: {exc}", file=sys.stderr)
+        return 2
+    for record in records:
+        where = f"{record['chain_id']}/{record['market_id']}/{record['block']}"
+        print(f"{record['result']:<12} {where}: {verification_sentence(record)}", file=sys.stderr)
+        for detail in record["details"]:
+            print(f"    {detail}", file=sys.stderr)
+    results = {record["result"] for record in records}
+    if "different" in results:
+        return 1
+    return 3 if "not_verified" in results else 0
+
+
 def cmd_site(args: argparse.Namespace, settings: Settings) -> int:
     """Write the static site and JSON tree for the approved reports. Offline."""
     try:
@@ -985,6 +1021,7 @@ def cmd_site(args: argparse.Namespace, settings: Settings) -> int:
             Path(args.out),
             _instant(args.generated_at),
             Path(args.scoreboard) if args.scoreboard else None,
+            Path(args.verification) if args.verification else None,
         )
     except (OSError, ValueError) as exc:
         print(f"error: cannot build the site: {exc}", file=sys.stderr)
@@ -1423,7 +1460,27 @@ def build_parser() -> argparse.ArgumentParser:
     site.add_argument("--out", required=True, help="the directory to write the site into")
     site.add_argument("--scoreboard", help="the backtest scoreboard.json to publish with it")
     site.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
+    site.add_argument("--verification", help="records from `verify-reports` to show per report")
     site.set_defaults(func=cmd_site)
+
+    checked = sub.add_parser(
+        "verify-reports",
+        help="re-execute every read of every approved report and keep one record per report",
+        description="Writes <out>/<chain>/<market>/<block>.json for each approved report: "
+        "verified, different, or not_verified when a read could not be made.",
+        epilog="exit status: 0 all verified, 1 a report differs, 2 unreadable input, "
+        "3 a report could not be verified",
+    )
+    checked.add_argument("reports", nargs="?", default="reports", help="the reports directory")
+    checked.add_argument("--out", required=True, help="directory for the records")
+    checked.add_argument(
+        "--rpc", help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)"
+    )
+    checked.add_argument(
+        "--pace", type=float, default=0.0, help="seconds to wait between requests (default 0)"
+    )
+    checked.add_argument("--at", help="ISO time to record (default: now, UTC)")
+    checked.set_defaults(func=cmd_verify_reports)
 
     mcp = sub.add_parser(
         "mcp",
