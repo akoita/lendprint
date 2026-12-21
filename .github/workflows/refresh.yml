@@ -1,0 +1,105 @@
+# Read every published market again, once a week, and open a pull request with the drafts.
+#
+# The job runs only when the repository variable REFRESH_REPORTS is 'true'. Without it a
+# scheduled or manual trigger starts no job.
+# It reads public chain state through the archive node in the secret
+# RISKDESK_ARCHIVE_RPC_URL_1 and writes draft reports. It approves nothing and publishes
+# nothing: a draft reaches the site only after a person approves it.
+name: Refresh reports
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-reports
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.13'
+  UV_VERSION: '0.11.32'
+
+jobs:
+  refresh:
+    name: Read the markets and open a pull request
+    if: vars.REFRESH_REPORTS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write # push the branch that holds the drafts
+      pull-requests: write # open the pull request
+      actions: write # start CI on the branch: a pull request opened by a workflow starts none
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      - name: Read every market and write the drafts
+        id: read
+        shell: bash
+        env:
+          RISKDESK_RPC_URL_1: ${{ secrets.RISKDESK_ARCHIVE_RPC_URL_1 }}
+          RISKDESK_RPC_PACE: '0.4'
+        run: |
+          if [ -z "$RISKDESK_RPC_URL_1" ]; then
+            echo "::error::the secret RISKDESK_ARCHIVE_RPC_URL_1 is not set"
+            exit 2
+          fi
+          uv sync --locked --no-dev
+          status=0
+          uv run riskdesk refresh reports --documents "$RUNNER_TEMP/documents" \
+            2> >(tee refresh-output.txt >&2) || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "## Refresh" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 refresh-output.txt >> "$GITHUB_STEP_SUMMARY"
+          rm -f refresh-output.txt
+          # 1 means some markets were not read: the drafts of the others still go out.
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+
+      - name: Open a pull request with the drafts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain reports)" ]; then
+            echo "no new draft" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="refresh/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add reports
+          git commit -m "chore(reports): weekly drafts, $(date -u +%Y-%m-%d)"
+          git push origin "$branch"
+          {
+            echo "Draft reports from the weekly reading of every published market."
+            echo
+            echo "A draft is not published. To publish one, read it, run"
+            echo '`uv run riskdesk approve <file> --reviewer "<name>"` on this branch, then merge.'
+            echo
+            echo '```'
+            git diff --name-only HEAD~1 HEAD
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" \
+            --title "Weekly report drafts, $(date -u +%Y-%m-%d)" \
+            --body-file "$RUNNER_TEMP/body.md"
+          gh workflow run ci.yml --ref "$branch"
+
+      - name: Fail when a market was not read
+        if: steps.read.outputs.status == '1'
+        run: |
+          echo "::error::some markets were not read; see the step above"
+          exit 1
