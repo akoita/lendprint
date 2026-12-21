@@ -46,7 +46,7 @@ contract LocalCCIPRouter is ICCIPRouter {
     }
 }
 
-/// @notice WF-01: a CCIP message from chain A credits chain B; wrong sender, wrong chain
+/// @notice A CCIP message from chain A credits chain B; wrong sender, wrong chain
 ///         and replay are rejected. Subclasses decide whether A and B are two real forks or two
 ///         simulated chains in one EVM.
 abstract contract CreditMessengerScenarios is Test {
@@ -167,7 +167,7 @@ contract CreditMessengerTest is CreditMessengerScenarios {
     function _onB() internal override {}
 }
 
-/// @notice The scenarios on two real chain forks, as WF-01 requires. Needs two RPC endpoints,
+/// @notice The scenarios on two real chain forks, as the example requires. Needs two RPC endpoints,
 ///         normally two local Anvil chains:
 ///
 ///         anvil --port 8545 --chain-id 11155111 & anvil --port 8546 --chain-id 84532 &
@@ -183,7 +183,7 @@ contract CreditMessengerForkTest is CreditMessengerScenarios {
         string memory a = vm.envOr("CCIP_FORK_A_RPC", string(""));
         string memory b = vm.envOr("CCIP_FORK_B_RPC", string(""));
         if (bytes(a).length == 0 || bytes(b).length == 0) {
-            vm.skip(true, "two-fork WF-01 test: set CCIP_FORK_A_RPC and CCIP_FORK_B_RPC to run it");
+            vm.skip(true, "two-fork test: set CCIP_FORK_A_RPC and CCIP_FORK_B_RPC to run it");
             return;
         }
         forkA = vm.createFork(a);

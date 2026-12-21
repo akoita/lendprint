@@ -159,6 +159,4 @@ version: ## Show versions of tools
 	@echo "$(BLUE)Tool Versions:$(NC)"
 	@echo "  Forge:      $$(forge --version 2>/dev/null | head -n1 || echo 'Not installed')"
 	@echo "  uv:         $$(uv --version 2>/dev/null || echo 'Not installed')"
-	@echo "  Terraform:  $$(terraform version -json 2>/dev/null | jq -r .terraform_version || echo 'Not installed')"
-	@echo "  gcloud:     $$(gcloud version --format='value(\"Google Cloud SDK\")' 2>/dev/null || echo 'Not installed')"
 	@echo "  Docker:     $$(docker --version 2>/dev/null || echo 'Not installed')"

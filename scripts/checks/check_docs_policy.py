@@ -32,13 +32,11 @@ ARCHIVE = "99_Archive"
 # else in a doc is legitimately not a repo path: branch names (feat/42-x), GitHub
 # repo refs (akoita/fusion-prime-iac), or paths relative to a service dir.
 TOP_LEVEL = (
-    "services/",
     "src/riskdesk/",
     "contracts/",
     "docs/",
     "tests/",
     "reports/",
-    "frontend/",
     "scripts/",
     ".agents/",
     ".github/",

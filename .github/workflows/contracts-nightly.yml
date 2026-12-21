@@ -3,8 +3,7 @@
 # then its Halmos proofs and their mutants (scripts/proofs/run.py, about 12 more minutes).
 # Pull requests run the default profile (256 runs at depth 100) in ci.yml.
 #
-# Weekly, not daily: the repository is private, so each run bills about 6 minutes, and
-# contracts change a few times a month. Run it by hand (workflow_dispatch) after a
+# Weekly, not daily: contracts change a few times a month. Run it by hand (workflow_dispatch) after a
 # contract change you want deep-checked before the weekly run.
 name: Contracts deep run (weekly)
 
