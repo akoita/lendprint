@@ -29,7 +29,11 @@ without trusting the author.
 - Not a rating agency. It states facts and the rules applied to them, and it
   publishes its misses.
 - Not a multi-agent system. Deterministic code produces every fact; one analyst
-  agent may only explain a finished report.
+  agent may only explain a finished report. Offline, a model may propose
+  candidate incidents, hypotheses and rules. Only deterministic code, confirmed
+  by a backtest or a simulation, becomes a rule or a fact.
+- Not a black-box score. Statistical anomaly flags go to a person's review
+  queue; they are never published as findings.
 
 ## Where the lending contract fits
 
