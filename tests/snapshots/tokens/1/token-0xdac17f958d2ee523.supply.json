@@ -1,0 +1,65 @@
+{
+  "block": 26669393,
+  "block_timestamp": 1797743267,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 6
+  },
+  "from_block": 26662222,
+  "from_timestamp": 1797656951,
+  "kind": "token_supply",
+  "mints": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553445400000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "USDT"
+  },
+  "token": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000011d3755ade58f1a"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "80281209491787546"
+  }
+}

@@ -1,0 +1,314 @@
+{
+ "block": 26669391,
+ "chain_id": 1,
+ "requests": [
+  {
+   "method": "eth_chainId",
+   "params": [],
+   "result": "0x1"
+  },
+  {
+   "method": "eth_blockNumber",
+   "params": [],
+   "result": "0x196f14f"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x313ce567",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000012"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x18160ddd",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000031cb2a600eb24cf577671"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xafd27bf5",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x76d5de85",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x38d52e0f",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xc1fe3e48",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000ae7ab96520de3a18e5e111b5eaab095312d7fe84"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x035faf82",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000001161cdf0128cdeeb"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x95d89b41",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000067773744554480000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x5e280f11",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x8fd6a6ac",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xe78cea92",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xd6c0b2c4",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x33f91ebb",
+     "to": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x313ce567",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000012"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x18160ddd",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x00000000000000000000000000000000000000000007f6b4e4f51ddc71ec48d0"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xafd27bf5",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x76d5de85",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x38d52e0f",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xc1fe3e48",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x0de371e2",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x6f307dc3",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x95d89b41",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000057374455448000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x5e280f11",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x8fd6a6ac",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xe78cea92",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xd6c0b2c4",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x33f91ebb",
+     "to": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted: NON_EMPTY_DATA"
+  }
+ ],
+ "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+}

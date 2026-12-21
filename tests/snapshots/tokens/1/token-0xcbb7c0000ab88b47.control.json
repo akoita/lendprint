@@ -1,0 +1,279 @@
+{
+  "block": 26669171,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000042d90b3faf2287475cdc863706bd7cc3e938c2af"
+        }
+      ],
+      "on": null,
+      "power": "upgrade",
+      "role": "proxy_admin"
+    },
+    {
+      "account": {
+        "address": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "owner()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x000000000000000000000000bbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "owner"
+    },
+    {
+      "account": {
+        "address": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "masterMinter()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000002b5b99d0096a1ae5641f5041f780a33d004fc1d3"
+        }
+      ],
+      "on": null,
+      "power": "mint",
+      "role": "master_minter"
+    },
+    {
+      "account": {
+        "address": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "pauser()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000007399168043b684b57f198c42fc31558467cf2d6a"
+        }
+      ],
+      "on": null,
+      "power": "freeze",
+      "role": "pauser"
+    },
+    {
+      "account": {
+        "address": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [
+          {
+            "address": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+            "args": [],
+            "call": "eth_getCode",
+            "error": "no code: not a contract",
+            "kind": "code",
+            "raw": null
+          }
+        ],
+        "kind": "eoa",
+        "modules": null,
+        "modules_complete": null,
+        "note": null,
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "blacklister()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000005130bf38bf5342aa06cc79b8cc198cce832b01af"
+        }
+      ],
+      "on": null,
+      "power": "freeze",
+      "role": "blacklister"
+    },
+    {
+      "account": {
+        "address": "0x0000000000000000000000000000000000000000",
+        "controlled_by": null,
+        "delay_seconds": null,
+        "evidence": [],
+        "kind": "zero",
+        "modules": null,
+        "modules_complete": null,
+        "note": "the zero address: nobody holds it",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "rescuer()",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "on": null,
+      "power": "other",
+      "role": "rescuer"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "defaultAdmin()",
+    "authority()",
+    "minter()",
+    "supplyController()",
+    "getRoleMemberCount(bytes32)"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000042d90b3faf2287475cdc863706bd7cc3e938c2af"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "args": [],
+          "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000007458bfdc30034eb860b265e6068121d18fa5aa72"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x7458bfdc30034eb860b265e6068121d18fa5aa72"
+    },
+    "kind": "zeppelinos"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "cbBTC"
+  },
+  "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+}

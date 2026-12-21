@@ -1,0 +1,144 @@
+{
+  "block": 26669171,
+  "chain_id": 1,
+  "controllers": [
+    {
+      "account": {
+        "address": "0x6cf256f6649999f4be43a462e4094b008ff9657f",
+        "controlled_by": null,
+        "delay_seconds": 129600,
+        "evidence": [
+          {
+            "address": "0x6cf256f6649999f4be43a462e4094b008ff9657f",
+            "args": [],
+            "call": "eth_getCode",
+            "error": null,
+            "kind": "code",
+            "raw": null
+          },
+          {
+            "address": "0x6cf256f6649999f4be43a462e4094b008ff9657f",
+            "args": [],
+            "call": "getThreshold()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x6cf256f6649999f4be43a462e4094b008ff9657f",
+            "args": [],
+            "call": "getOwners()",
+            "error": "reverted: eth_call: execution reverted",
+            "kind": "eth_call",
+            "raw": null
+          },
+          {
+            "address": "0x6cf256f6649999f4be43a462e4094b008ff9657f",
+            "args": [],
+            "call": "getMinDelay()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000001fa40"
+          }
+        ],
+        "kind": "timelock",
+        "modules": null,
+        "modules_complete": null,
+        "note": "who may propose and execute on the timelock is not read",
+        "owners": null,
+        "threshold": null,
+        "version": null
+      },
+      "evidence": [
+        {
+          "address": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+          "args": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "call": "getRoleMemberCount(bytes32)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "address": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+          "args": [
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0"
+          ],
+          "call": "getRoleMember(bytes32,uint256)",
+          "error": null,
+          "kind": "eth_call",
+          "raw": "0x0000000000000000000000006cf256f6649999f4be43a462e4094b008ff9657f"
+        }
+      ],
+      "on": null,
+      "power": "admin",
+      "role": "default_admin_role_member"
+    }
+  ],
+  "incomplete": [],
+  "kind": "token_control",
+  "not_found": [
+    "owner()",
+    "defaultAdmin()",
+    "authority()",
+    "masterMinter()",
+    "minter()",
+    "supplyController()",
+    "pauser()",
+    "blacklister()",
+    "rescuer()"
+  ],
+  "proxy": {
+    "admin": {
+      "evidence": [
+        {
+          "address": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+          "args": [],
+          "call": "storage[0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x0000000000000000000000000000000000000000"
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "address": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+          "args": [],
+          "call": "storage[0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc]",
+          "error": null,
+          "kind": "storage",
+          "raw": "0x00000000000000000000000029f6e3d70a63af223e011cb1e94388fd5261f938"
+        }
+      ],
+      "reason": null,
+      "status": "ok",
+      "value": "0x29f6e3d70a63af223e011cb1e94388fd5261f938"
+    },
+    "kind": "eip1967"
+  },
+  "role_events": null,
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553504300000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "USPC"
+  },
+  "token": "0xbf4e3fbe8b60062a00c7a6b1d97d0d49c2971a19"
+}

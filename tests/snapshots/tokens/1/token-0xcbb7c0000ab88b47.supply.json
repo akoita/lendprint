@@ -1,0 +1,72 @@
+{
+  "block": 26669393,
+  "block_timestamp": 1797743267,
+  "burns": {
+    "count": 0,
+    "largest": [],
+    "total": "0"
+  },
+  "chain_id": 1,
+  "decimals": {
+    "evidence": [
+      {
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "args": [],
+        "call": "decimals()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": 8
+  },
+  "from_block": 26662222,
+  "from_timestamp": 1797656951,
+  "kind": "token_supply",
+  "mints": {
+    "count": 1,
+    "largest": [
+      {
+        "account": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+        "amount": "10981624932",
+        "block": 26664183,
+        "transaction": "0xfda22d40462c95862b94d187887261d759f867c605992b68923251e6adeae38d"
+      }
+    ],
+    "total": "10981624932"
+  },
+  "schema_version": "1.10.0",
+  "symbol": {
+    "evidence": [
+      {
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "args": [],
+        "call": "symbol()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "cbBTC"
+  },
+  "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+  "total_supply": {
+    "evidence": [
+      {
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "args": [],
+        "call": "totalSupply()",
+        "error": null,
+        "kind": "eth_call",
+        "raw": "0x0000000000000000000000000000000000000000000000000000051234ffdcf8"
+      }
+    ],
+    "reason": null,
+    "status": "ok",
+    "value": "5575756733688"
+  }
+}

@@ -1,0 +1,166 @@
+{
+ "block": 26669391,
+ "chain_id": 1,
+ "requests": [
+  {
+   "method": "eth_chainId",
+   "params": [],
+   "result": "0x1"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x313ce567",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000008"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x18160ddd",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000000000051234ffdcf8"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xafd27bf5",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x76d5de85",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x38d52e0f",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xc1fe3e48",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x0de371e2",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x6f307dc3",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x95d89b41",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x5e280f11",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x8fd6a6ac",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xe78cea92",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xd6c0b2c4",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x33f91ebb",
+     "to": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  }
+ ],
+ "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+}

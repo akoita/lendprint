@@ -1,0 +1,177 @@
+{
+ "block": 26669391,
+ "chain_id": 1,
+ "requests": [
+  {
+   "method": "eth_chainId",
+   "params": [],
+   "result": "0x1"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x313ce567",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000000000000000000000000000000000000000000008"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x18160ddd",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000000000000000af4b2ca6e4"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xafd27bf5",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x76d5de85",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x38d52e0f",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xc1fe3e48",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x0de371e2",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x6f307dc3",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x95d89b41",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000046b42544300000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x5e280f11",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x0000000000000000000000001a44076050125825900e736c501f859c50fe728c"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xfc0c546a",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "result": "0x00000000000000000000000073e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x8fd6a6ac",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xe78cea92",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0xd6c0b2c4",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  },
+  {
+   "method": "eth_call",
+   "params": [
+    {
+     "data": "0x33f91ebb",
+     "to": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+    },
+    "0x196f14f"
+   ],
+   "revert": "eth_call: execution reverted"
+  }
+ ],
+ "token": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98"
+}
