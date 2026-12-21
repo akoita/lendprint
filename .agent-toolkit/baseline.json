@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decisions": {
+    "agent-access": {
+      "decision": "adopt",
+      "date": "2026-11-28"
+    },
+    "engineering-guides": {
+      "decision": "decline",
+      "reason": "Recurring-change recipes are the agent skills in .agents/skills/ (adding-a-contract, contract-testing, writing-tests, ...), linked from the 'When you are changing X, read Y' table in AGENTS.md. The docs policy keeps procedures in skills and knowledge in docs, so docs/engineering/ would duplicate them.",
+      "date": "2026-11-28"
+    },
+    "feature-catalog": {
+      "decision": "adopt",
+      "date": "2026-11-28"
+    }
+  }
+}

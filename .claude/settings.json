@@ -1,0 +1,17 @@
+{
+  "extraKnownMarketplaces": {
+    "agent-toolkit": {
+      "source": {
+        "source": "github",
+        "repo": "akoita/agent-toolkit",
+        "ref": "37ab94212c0471488ce504e2267891515a4d65a6"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "utilities@agent-toolkit": true,
+    "baseline@agent-toolkit": true,
+    "security@agent-toolkit": true,
+    "maestro@agent-toolkit": true
+  }
+}
