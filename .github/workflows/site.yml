@@ -1,0 +1,73 @@
+# Publish the approved risk reports as a static site on GitHub Pages.
+#
+# Off by default: the job runs only when the repository variable PUBLISH_SITE is 'true'.
+# Until then a scheduled or manual trigger starts no job and bills no minutes.
+# The site is built from committed files only (reports/ and the backtest scoreboard):
+# no chain read, no secret, no model call.
+name: Site
+
+on:
+  schedule:
+    - cron: '41 4 * * 1' # Mondays 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.13'
+  UV_VERSION: '0.11.32'
+
+jobs:
+  publish:
+    name: Build and publish
+    if: vars.PUBLISH_SITE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        run: pip install "uv==${{ env.UV_VERSION }}"
+
+      - name: Build the site
+        # Drafts and reports changed after approval are left out and named in the log.
+        shell: bash
+        run: |
+          uv sync --locked --no-dev
+          make site 2>&1 | tee site-output.txt
+          echo "## Site" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          tail -20 site-output.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+      - name: Deploy to Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,148 @@
+# Published reports: the report file, approval and the site
+
+For someone who writes, approves or consumes a market report. A report is one JSON file
+per market and block. A person approves it, and `make site` turns the approved reports
+into a static site and a JSON tree. Status: built and tested. Five approved
+reports are stored under `reports/`; **the site is not deployed**: the deploy workflow is
+off until the repository opens. `riskdesk mcp` serves the same reports to an agent
+([MCP server](mcp-server.md)).
+
+```bash
+# 1. Read the chain once (see the rule pages), all into one directory.
+# 2. Build a draft report from that directory. Offline.
+uv run riskdesk report documents/1 <market id> --out reports/1/<market id>/<block>.json
+# 3. A person reads it and approves it.
+uv run riskdesk approve reports/1/<market id>/<block>.json --reviewer "<name>"
+# 4. Build the site from every approved report.
+make site            # writes site/; open site/index.html
+```
+
+| Command | Exit status |
+|---|---|
+| `report` | 0 written; 3 no market document, or a document that does not parse |
+| `approve` | 0 approved; 3 a file that is not a report, or an empty reviewer |
+| `site` | 0 written, drafts named on standard error; 3 a file under `reports/` is not a report |
+
+## How it flows
+
+```mermaid
+flowchart LR
+    docs[Documents read from the chain] -->|riskdesk report| draft[Draft report]
+    draft -->|a person reads it| approve[riskdesk approve:<br/>reviewer, time, content hash]
+    approve --> approved[Approved report in reports/]
+    approved -->|make site| site[HTML pages and JSON tree]
+    draft -. never .-> site
+    changed[Approved, then edited] -. never .-> site
+```
+
+## The report file
+
+One file holds everything about one market at one block. It validates against
+[`src/riskdesk/schema/market-report.schema.json`](../../../src/riskdesk/schema/market-report.schema.json)
+(`uv run riskdesk report-schema` prints it).
+
+| Field | Meaning |
+|---|---|
+| `report_version` | Version of this format: `1.1.0`. A `1.0.0` file is still valid: `1.1.0` only added optional fields |
+| `chain_id`, `block`, `market_id` | What was read and when |
+| `generated_at` | When the report was built |
+| `check_versions` | The rule set: each check's version |
+| `severity` | The highest severity among the findings, or `none` |
+| `findings` | Each rule that fired: question, check, rule, severity, subject, explanation, values, evidence |
+| `unevaluated` | Each rule that applies but could not be decided, and why |
+| `checks` | What each check reports besides findings: oracle classification, sale quotes, utilization |
+| `stress` | Stress runner results for this market, when a run is stored |
+| `documents` | The documents the readers wrote, unchanged: market, feed histories, control, backing, supply, quote |
+| `disclaimer` | That this is automated analysis and not advice |
+| `explanation` | A model's wording of the findings, or `null`. Never a source of findings: see the [analyst agent](analyst-agent.md) |
+| `status`, `approval` | `draft`, or `approved` with the reviewer, the time, the content hash and the reviewer's edits to the explanation |
+
+Each finding belongs to one of three questions:
+
+| Question | Checks |
+|---|---|
+| `price` | Oracle source, feed liveness |
+| `control` | Collateral control, backing, supply |
+| `exit` | Exit liquidity and sale quotes |
+
+**Evidence is a JSON Pointer into the same file.** `/documents/market/oracle/feeds/0`
+resolves inside the report to the feed and the chain reads it cites. A consumer needs no
+second file, and `riskdesk verify report.json` re-executes every read: see the
+[evidence format](evidence-format.md).
+
+## Approval
+
+A report is a draft until `approve` records who read it. The approval stores a SHA-256 of
+the report's content, everything except `status` and `approval`.
+
+The site publishes a report only when all of these hold:
+
+- `status` is `approved` and an approval is recorded.
+- The content hash still equals the approved one.
+- If the report has an explanation, every statement in it still passes the citation
+  check.
+
+So a draft cannot be published, and neither can a report edited after approval or one
+whose `status` was set by hand. `tests/unit/test_site.py` builds a site from a draft, an
+edited report and approved ones, and checks that the first two appear nowhere in it.
+
+The approval records what the reviewer typed as a name. It is not a signature: the
+protection is that reports reach `main` only through a reviewed pull request.
+
+## The site
+
+`make site` writes plain HTML and JSON into `site/`. There is no server and no script.
+
+| Path | Content |
+|---|---|
+| `index.html` | Every covered market with its current severity |
+| `markets/<chain>-<market id>/index.html` | One market: the three questions, configuration, stress results, change history |
+| `backtest/index.html` | The backtest scoreboard |
+| `api/v1/index.json` | The list of markets, with the path of each report |
+| `api/v1/markets/<chain>/<market id>.json` | The latest approved report of a market |
+| `api/v1/markets/<chain>/<market id>/<block>.json` | Each approved report, by block |
+| `api/v1/schema/market-report.schema.json` | The JSON Schema of a report |
+| `api/v1/backtest.json` | The scoreboard as JSON |
+
+Every page states the block, the generation time, the rule set and the disclaimer. The
+change history of a market lists each approved report and which findings appeared or went
+away since the one before.
+
+Paths under `api/v1/` are stable. A change that breaks a consumer gets a new directory.
+
+### Text from the chain
+
+A token symbol or a feed description is written by whoever deployed the contract. The
+site escapes every such string, links only inside itself and loads nothing from another
+host. A test publishes a market whose symbol is a script tag and finds it only as text.
+
+### Accessibility
+
+| Check | How | Result |
+|---|---|---|
+| Structure on every page: language, viewport, one `h1`, heading order, table captions and header scopes, link text, links that resolve | `tests/unit/test_site.py`, every pull request | Passes |
+| Contrast of every text colour on both backgrounds, light and dark | Same test, WCAG AA 4.5:1 | Passes |
+| axe-core 4.14.1, WCAG 2.1 A and AA and best-practice rules, and no horizontal page scroll | Run by hand on 2026-12-21 on a trial site of five markets: 7 pages at 390 and 1280 pixels wide, light and dark | 28 page views, 0 violations |
+
+The axe run needs a browser, so it is not in CI. To repeat it, load each page in a browser
+with the axe extension, or script it with Playwright and `axe-core`.
+
+## Publishing from CI
+
+`.github/workflows/site.yml` builds the site and deploys it to GitHub Pages weekly or on a
+manual run. It is **off**: the job runs only when the repository variable `PUBLISH_SITE`
+is `true`, and a trigger that starts no job bills nothing. It reads committed files only,
+with no chain access, no secret and no model call.
+
+To turn it on, the owner:
+
+1. Enables Pages for the repository with the source set to GitHub Actions.
+2. Sets the repository variable `PUBLISH_SITE` to `true`.
+3. Runs the `Site` workflow once by hand and opens the address it prints.
+
+## What it does not do
+
+- **No report is generated by CI.** Reading the chain and approving stay with a person.
+- **No web app.** Pages are documents. Sorting and filtering are left to consumers of the JSON.
+- **Vault reports are not built.** A report covers one market.
+- **Stress results are not re-run.** The report carries what the stress runner stored.
