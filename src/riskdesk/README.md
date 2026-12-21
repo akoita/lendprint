@@ -248,8 +248,8 @@ make site                                    # site/ from the approved reports
 `collect` reads every document of the market at one block from an archive node (about
 850 requests) and, with `--report`, writes the draft. A read that fails exits 3 and writes
 nothing. `report` does the second half alone, offline: it runs every check on the
-documents in one directory and writes a draft with the documents inside it. `approve` records the reviewer and a hash of the
-content. `site` publishes only approved, unchanged reports and names the files it leaves
+documents in one directory and writes a draft with the documents inside it. `approve` prints what changed since the last approved report of the market, then records
+the reviewer and a hash of the content. `site` publishes only approved, unchanged reports and names the files it leaves
 out. `report` and `approve` exit 3 on unreadable input; `site` exits 3 when a file under
 the reports directory is not a report. `riskdesk refresh reports --documents DIR` reads
 every stored market again and writes a draft for each. See
