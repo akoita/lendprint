@@ -454,7 +454,9 @@ def test_no_report_with_an_unresolved_citation_can_be_published(cbbtc, tmp_path)
 def test_the_stored_reports_approved_before_explanations_existed_still_publish():
     published, skipped = load_reports(REPO / "reports")
 
-    assert skipped == {} and len(published) >= 5
+    # The weekly refresh stores drafts beside them: a draft is left out, nothing else is.
+    assert set(skipped.values()) <= {"it is a draft: no one has approved it"}
+    assert len(published) >= 5
     assert {report.report_version for report in published} >= {"1.0.0"}
 
 

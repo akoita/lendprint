@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from html import escape
 from pathlib import Path
@@ -27,6 +27,7 @@ from riskdesk.report import (
     why_not_publishable,
 )
 from riskdesk.schema.market_config import dumps
+from riskdesk.verification import record_for, sentence
 
 API = "api/v1"
 CHAINS = {1: "Ethereum", 8453: "Base"}
@@ -35,6 +36,8 @@ QUESTIONS = (
     ("control", "Control", "Who can change the collateral, and what backs it?"),
     ("exit", "Exit", "Can lenders leave, and does liquidation repay the debt?"),
 )
+#: A report whose block is older than this is marked on the index.
+STALE_DAYS = 14
 VERIFY_PAGE = "docs/features/risk-monitoring/evidence-format.md"
 
 CSS = """
@@ -99,6 +102,33 @@ def _chain(chain_id: int) -> str:
 
 def _when(instant: datetime) -> str:
     return instant.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def block_time(report: MarketReport) -> datetime | None:
+    """When the report's block was mined, from a document read at that block.
+
+    The feed histories and the supply document record the block's timestamp. A report
+    that holds neither has no block time: the site says so and guesses nothing.
+    """
+    documents = report.documents.model_dump()
+    candidates = [documents.get("supply"), *(documents.get("histories") or {}).values()]
+    for document in candidates:
+        if document and document.get("block") == report.block and document.get("block_timestamp"):
+            return datetime.fromtimestamp(int(document["block_timestamp"]), UTC)
+    return None
+
+
+def _age(report: MarketReport, now: datetime) -> tuple[str, bool]:
+    """The age of the report's block when the site is built, and whether it is stale."""
+    mined = block_time(report)
+    if mined is None:
+        return "Not recorded in the report", False
+    seconds = max(0, int((now - mined).total_seconds()))
+    days, hours = seconds // 86_400, seconds // 3_600
+    text = f"{days} days" if days >= 2 else f"{hours} hours"
+    if seconds > STALE_DAYS * 86_400:
+        return f"{text}, older than {STALE_DAYS} days", True
+    return text, False
 
 
 def _sev(severity: str) -> str:
@@ -325,7 +355,9 @@ def _history(history: list[MarketReport], root: str) -> str:
     return _table("Published reports", ["Report", "Generated", "Severity", "Change"], rows[::-1])
 
 
-def _market_page(history: list[MarketReport], generated_at: datetime) -> str:
+def _market_page(
+    history: list[MarketReport], generated_at: datetime, verification: Path | None = None
+) -> str:
     report, root = history[-1], "../../"
     approval = report.approval
     assert approval is not None
@@ -333,15 +365,19 @@ def _market_page(history: list[MarketReport], generated_at: datetime) -> str:
         f"{name} {version}" for name, version in sorted(report.check_versions.items())
     )
     latest = f"{root}{API}/markets/{report.chain_id}/{report.market_id}.json"
+    mined = block_time(report)
     facts = _facts(
         [
             ("Chain", _e(_chain(report.chain_id))),
             ("Market id", f"<code>{_e(report.market_id)}</code>"),
             ("Computed at block", _e(report.block)),
+            ("Block time", _e(_when(mined)) if mined else "Not recorded in the report"),
+            ("Age when this site was built", _e(_age(report, generated_at)[0])),
             ("Report generated", _e(_when(report.generated_at))),
             ("Rule set", _e(rule_set)),
             ("Approved by", f"{_e(approval.reviewer)}, {_e(_when(approval.approved_at))}"),
             ("Highest severity", _sev(report.severity)),
+            ("Checked against the chain", _e(sentence(record_for(verification, report)))),
             ("Report as JSON", f'<a href="{_e(latest)}">{_e(report.market_id[:10])}….json</a>'),
         ]
     )
@@ -373,11 +409,11 @@ def _index_page(latest: list[MarketReport], generated_at: datetime, skipped: int
             _sev(r.severity),
             _e(len(r.findings)),
             _e(r.block),
-            _e(_when(r.generated_at)),
+            _e(_age(r, generated_at)[0]),
         ]
         for r in latest
     ]
-    head = ["Market", "Chain", "Highest severity", "Findings", "Block", "Generated"]
+    head = ["Market", "Chain", "Highest severity", "Findings", "Block", "Age of the block"]
     table = (
         _table("Covered markets", head, rows)
         if rows
@@ -463,9 +499,16 @@ def load_reports(directory: Path) -> tuple[list[MarketReport], dict[str, str]]:
 
 
 def build_site(
-    reports: Path, out: Path, generated_at: datetime, scoreboard: Path | None = None
+    reports: Path,
+    out: Path,
+    generated_at: datetime,
+    scoreboard: Path | None = None,
+    verification: Path | None = None,
 ) -> Built:
-    """Write the site for the approved reports under ``reports`` into ``out``."""
+    """Write the site for the approved reports under ``reports`` into ``out``.
+
+    ``verification`` is a directory of records written by ``riskdesk verify-reports``.
+    """
     published, skipped = load_reports(reports)
     built = Built(out=out, skipped=skipped, reports=len(published))
     by_market: dict[tuple[int, str], list[MarketReport]] = {}
@@ -488,7 +531,10 @@ def build_site(
     write("index.html", _index_page(latest, generated_at, len(skipped)))
     for history in by_market.values():
         current = history[-1]
-        write(f"markets/{_slug(current)}/index.html", _market_page(history, generated_at))
+        write(
+            f"markets/{_slug(current)}/index.html",
+            _market_page(history, generated_at, verification),
+        )
         base = f"{API}/markets/{current.chain_id}/{current.market_id}"
         write(f"{base}.json", dumps(current))
         for report in history:
@@ -512,6 +558,8 @@ def build_site(
                 "loan": r.loan,
                 "block": r.block,
                 "generated_at": r.generated_at.isoformat(),
+                "block_time": mined.isoformat() if (mined := block_time(r)) else None,
+                "verification": record_for(verification, r),
                 "severity": r.severity,
                 "findings": len(r.findings),
                 "check_versions": r.check_versions,

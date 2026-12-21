@@ -22,7 +22,8 @@ make site            # writes site/; open site/index.html
 |---|---|
 | `collect` | 0 read (and the draft written with `--report`); 2 no RPC URL; 3 a read failed and nothing was written |
 | `report` | 0 written; 3 no market document, or a document that does not parse |
-| `approve` | 0 approved; 3 a file that is not a report, or an empty reviewer |
+| `approve` | 0 approved, or shown with `--dry-run`; 3 a file that is not a report, or no reviewer |
+| `verify-reports` | 0 all verified; 1 a report differs; 2 unreadable input; 3 a report could not be verified |
 | `site` | 0 written, drafts named on standard error; 3 a file under `reports/` is not a report |
 
 `collect` reads the market, each feed's 14 days of updates, the collateral token's
@@ -97,6 +98,19 @@ So a draft cannot be published, and neither can a report edited after approval o
 whose `status` was set by hand. `tests/unit/test_site.py` builds a site from a draft, an
 edited report and approved ones, and checks that the first two appear nowhere in it.
 
+### Approving several reports
+
+```bash
+uv run riskdesk approve reports/1/*/<block>.json --dry-run          # read what changed
+uv run riskdesk approve reports/1/*/<block>.json --reviewer "<name>"
+```
+
+Before approving, `approve` prints for each report what changed since the newest
+approved report of the same market stored beside it: findings that appeared or cleared,
+a replaced oracle or feed, a changed role holder, a large move. The comparison is the
+[change watch](change-watch.md)'s. A report with no change says so in one line.
+`--dry-run` prints and approves nothing. Each report still gets its own content hash.
+
 The approval records what the reviewer typed as a name. It is not a signature: the
 protection is that reports reach `main` only through a reviewed pull request.
 
@@ -117,7 +131,13 @@ protection is that reports reach `main` only through a reviewed pull request.
 
 Every page states the block, the generation time, the rule set and the disclaimer. The
 change history of a market lists each approved report and which findings appeared or went
-away since the one before.
+away since the one before, newest first.
+
+A market page also states the block's time and its age when the site was built. Both
+come from the block timestamp stored in the report, not from when the report was
+written. The index shows the age for every market and marks a block older than 14 days
+in words. A report with no document that records the block time says "Not recorded".
+`api/v1/index.json` carries the same time as `block_time`.
 
 Paths under `api/v1/` are stable. A change that breaks a consumer gets a new directory.
 
@@ -142,7 +162,7 @@ with the axe extension, or script it with Playwright and `axe-core`.
 
 `.github/workflows/site.yml` builds the site and deploys it to GitHub Pages weekly or on a
 manual run. It is **on**: the job runs only when the repository variable `PUBLISH_SITE`
-is `true`. It reads committed files only,
+is `true`. It reads committed files only, on `main` and on the branch `verification`,
 with no chain access, no secret and no model call.
 
 To turn it on in a fork, the owner:
@@ -172,6 +192,33 @@ only when the repository variable `REFRESH_REPORTS` is `true`, and it needs:
 
 The workflow approves nothing. To publish a draft, read it, run `riskdesk approve` on
 the pull request's branch, and merge.
+
+## Verifying every week
+
+```bash
+uv run riskdesk verify-reports reports --out verification --pace 0.4
+make site SITE_ARGS="--verification verification"
+```
+
+`verify-reports` re-executes every read of every approved report and writes one record
+per report, `<out>/<chain>/<market>/<block>.json`. Each market page then states one of:
+
+| Record | The page says |
+|---|---|
+| `verified` | Checked on a date: all reads gave the recorded answer |
+| `different` | Checked on a date: how many reads or values differ from the report |
+| `not_verified` | Not verified on a date: reads could not be made, so nothing is claimed |
+| none, or a record of other content | Not checked against the chain since it was published |
+
+A report that differs is shown as different, not removed. A record names the reads that
+differ; failed reads are a count only, because a node's error text is not published.
+Exit status: 0 all verified, 1 a report differs, 2 unreadable input, 3 a report could
+not be verified. `api/v1/index.json` carries the record as `verification`.
+
+The second job of `.github/workflows/refresh.yml` runs it on Mondays and pushes the
+records to the branch `verification`, which the site workflow reads. Status: **written,
+not yet run.** It uses the same variable and secret as the refresh. Five reports cost
+about 3,200 requests.
 
 ## What it does not do
 

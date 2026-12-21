@@ -2,8 +2,8 @@
 #
 # The job runs only when the repository variable PUBLISH_SITE is 'true' (set in this repository).
 # Without it a scheduled or manual trigger starts no job.
-# The site is built from committed files only (reports/ and the backtest scoreboard):
-# no chain read, no secret, no model call.
+# The site is built from committed files only (reports/, the backtest scoreboard and the
+# verification records on the branch `verification`): no chain read, no secret, no model call.
 name: Site
 
 on:
@@ -49,12 +49,23 @@ jobs:
       - name: Install uv
         run: pip install "uv==${{ env.UV_VERSION }}"
 
+      - name: Fetch the verification records
+        # Written weekly by refresh.yml. Without the branch every report says "not checked".
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin verification > /dev/null; then
+            git fetch --depth 1 origin verification
+            git worktree add "$RUNNER_TEMP/verification" FETCH_HEAD
+          else
+            mkdir -p "$RUNNER_TEMP/verification"
+          fi
+
       - name: Build the site
         # Drafts and reports changed after approval are left out and named in the log.
         shell: bash
         run: |
           uv sync --locked --no-dev
-          make site 2>&1 | tee site-output.txt
+          make site SITE_ARGS="--verification $RUNNER_TEMP/verification" 2>&1 | tee site-output.txt
           echo "## Site" >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
           tail -20 site-output.txt >> $GITHUB_STEP_SUMMARY

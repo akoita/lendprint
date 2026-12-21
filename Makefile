@@ -1,7 +1,7 @@
 # Lendprint - Makefile
 # Convenience shortcuts for common development tasks
 
-.PHONY: help build deploy test clean check check-all lint
+.PHONY: help build deploy test clean check check-all lint site
 
 # Colors for output
 BLUE := \033[0;34m
@@ -39,7 +39,7 @@ check-all: ## Run the quality gate with every suite, changed or not
 ## Published reports
 
 site: ## Build the static site and JSON tree from the approved reports in reports/ into site/
-	uv run riskdesk site reports --out site --scoreboard tests/snapshots/backtest/scoreboard.json
+	uv run riskdesk site reports --out site --scoreboard tests/snapshots/backtest/scoreboard.json $(SITE_ARGS)
 
 ## Test Commands
 

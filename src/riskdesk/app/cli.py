@@ -56,6 +56,7 @@ from riskdesk.report import MarketReport
 from riskdesk.report import approve as approve_report
 from riskdesk.report import build as build_report
 from riskdesk.report import json_schema as report_json_schema
+from riskdesk.report import why_not_publishable
 from riskdesk.schema.market_config import (
     FeedHistory,
 )
@@ -75,6 +76,8 @@ from riskdesk.stress.scenario import STANDARD as STANDARD_SCENARIOS
 from riskdesk.stress.scenario import Scenario, built_in
 from riskdesk.stress.scenario import load as load_scenario
 from riskdesk.stress.session import stress_market
+from riskdesk.verification import sentence as verification_sentence
+from riskdesk.verification import verify_reports
 from riskdesk.verify import plan as plan_verification
 from riskdesk.verify import verify as verify_documents
 
@@ -226,6 +229,10 @@ def cmd_watch(args: argparse.Namespace, settings: Settings) -> int:
     print(json.dumps(result.to_json(), indent=2))
     for alert in result.alerts:
         print(f"{alert.severity}: {alert.rule}: {alert.message}", file=sys.stderr)
+        if args.issues:
+            title, body = watch.issue_text(alert, args.snapshots_url or "")
+            Path(args.issues).mkdir(parents=True, exist_ok=True)
+            (Path(args.issues) / f"{alert.id}.md").write_text(f"{title}\n{body}")
     return 1 if result.alerts else 0
 
 
@@ -825,16 +832,66 @@ def cmd_refresh(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
-def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
-    """Record a person's approval of each report as it stands, in the file itself."""
-    for path in args.reports:
+def _last_approved(path: Path, report: MarketReport) -> MarketReport | None:
+    """The newest approved, unchanged report of the same market stored beside ``path``."""
+    best: MarketReport | None = None
+    for other in path.parent.glob("*.json"):
+        if other.resolve() == path.resolve():
+            continue
         try:
-            report = MarketReport.model_validate_json(Path(path).read_text())
-            approved = approve_report(report, args.reviewer, _instant(args.at), args.note)
+            candidate = MarketReport.model_validate_json(other.read_text())
+        except (OSError, ValueError):
+            continue
+        if (candidate.chain_id, candidate.market_id) != (report.chain_id, report.market_id):
+            continue
+        if why_not_publishable(candidate) is not None or candidate.block >= report.block:
+            continue
+        if best is None or candidate.block > best.block:
+            best = candidate
+    return best
+
+
+def what_changed(path: Path, report: MarketReport) -> list[str]:
+    """What a reviewer must know before approving: the changes since the last approved report."""
+    name = f"{report.collateral} / {report.loan}, block {report.block}"
+    before = _last_approved(path, report)
+    if before is None:
+        return [f"{path}: {name}: first report of this market, nothing to compare with"]
+    alerts = watch.compare(json.loads(dumps(before)), json.loads(dumps(report)))
+    if not alerts:
+        return [f"{path}: {name}: no change since the approved report of block {before.block}"]
+    lines = [f"{path}: {name}: {len(alerts)} changes since block {before.block}"]
+    lines += [f"  [{alert.severity}] {alert.rule}: {alert.message}" for alert in alerts]
+    return lines
+
+
+def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
+    """Show what changed in each report, then record a person's approval in the file itself."""
+    loaded: list[tuple[Path, MarketReport]] = []
+    for name in args.reports:
+        try:
+            loaded.append((Path(name), MarketReport.model_validate_json(Path(name).read_text())))
         except (OSError, ValueError) as exc:
-            print(f"error: cannot approve {path}: {exc}", file=sys.stderr)
+            print(f"error: cannot approve {name}: {exc}", file=sys.stderr)
             return 3
-        Path(path).write_text(dumps(approved))
+    for path, report in loaded:
+        print("\n".join(what_changed(path, report)))
+    if args.dry_run:
+        print(f"{len(loaded)} reports shown, none approved (--dry-run)", file=sys.stderr)
+        return 0
+    if not args.reviewer:
+        print("error: --reviewer is required to approve", file=sys.stderr)
+        return 3
+    try:
+        done = [
+            (path, approve_report(report, args.reviewer, _instant(args.at), args.note))
+            for path, report in loaded
+        ]
+    except ValueError as exc:
+        print(f"error: cannot approve: {exc}", file=sys.stderr)
+        return 3
+    for path, approved in done:
+        path.write_text(dumps(approved))
         assert approved.approval is not None
         print(f"{path}: approved by {approved.approval.reviewer}", file=sys.stderr)
     return 0
@@ -922,6 +979,40 @@ def cmd_eval_analyst(args: argparse.Namespace, settings: Settings) -> int:
     return 1 if missed else 0
 
 
+def cmd_verify_reports(args: argparse.Namespace, settings: Settings) -> int:
+    """Re-execute every read of every approved report; keep one record per report."""
+    clients: dict[int, JsonRpc | None] = {}
+
+    def rpc_for(chain_id: int) -> JsonRpc | None:
+        if chain_id not in clients:
+            url = args.rpc or settings.rpc_for(chain_id)
+            clients[chain_id] = (
+                JsonRpc(url, timeout=60, min_interval=args.pace, backoff=(1, 3, 9, 20, 40, 60))
+                if url
+                else None
+            )
+        return clients[chain_id]
+
+    return verify_stored_reports(args, rpc_for)
+
+
+def verify_stored_reports(args: argparse.Namespace, rpc_for: Callable[[int], Rpc | None]) -> int:
+    try:
+        records = verify_reports(Path(args.reports), Path(args.out), rpc_for, _instant(args.at))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot verify the reports: {exc}", file=sys.stderr)
+        return 2
+    for record in records:
+        where = f"{record['chain_id']}/{record['market_id']}/{record['block']}"
+        print(f"{record['result']:<12} {where}: {verification_sentence(record)}", file=sys.stderr)
+        for detail in record["details"]:
+            print(f"    {detail}", file=sys.stderr)
+    results = {record["result"] for record in records}
+    if "different" in results:
+        return 1
+    return 3 if "not_verified" in results else 0
+
+
 def cmd_site(args: argparse.Namespace, settings: Settings) -> int:
     """Write the static site and JSON tree for the approved reports. Offline."""
     try:
@@ -930,6 +1021,7 @@ def cmd_site(args: argparse.Namespace, settings: Settings) -> int:
             Path(args.out),
             _instant(args.generated_at),
             Path(args.scoreboard) if args.scoreboard else None,
+            Path(args.verification) if args.verification else None,
         )
     except (OSError, ValueError) as exc:
         print(f"error: cannot build the site: {exc}", file=sys.stderr)
@@ -1321,7 +1413,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="record a person's approval of a report; only approved reports are published",
     )
     approve.add_argument("reports", nargs="+", help="report files, rewritten in place")
-    approve.add_argument("--reviewer", required=True, help="who read and approves the reports")
+    approve.add_argument("--reviewer", help="who read and approves the reports")
+    approve.add_argument(
+        "--dry-run", action="store_true", help="show what changed and approve nothing"
+    )
     approve.add_argument("--note", help="a note to keep with the approval")
     approve.add_argument("--at", help="ISO time of the approval (default: now, UTC)")
     approve.set_defaults(func=cmd_approve)
@@ -1365,7 +1460,27 @@ def build_parser() -> argparse.ArgumentParser:
     site.add_argument("--out", required=True, help="the directory to write the site into")
     site.add_argument("--scoreboard", help="the backtest scoreboard.json to publish with it")
     site.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
+    site.add_argument("--verification", help="records from `verify-reports` to show per report")
     site.set_defaults(func=cmd_site)
+
+    checked = sub.add_parser(
+        "verify-reports",
+        help="re-execute every read of every approved report and keep one record per report",
+        description="Writes <out>/<chain>/<market>/<block>.json for each approved report: "
+        "verified, different, or not_verified when a read could not be made.",
+        epilog="exit status: 0 all verified, 1 a report differs, 2 unreadable input, "
+        "3 a report could not be verified",
+    )
+    checked.add_argument("reports", nargs="?", default="reports", help="the reports directory")
+    checked.add_argument("--out", required=True, help="directory for the records")
+    checked.add_argument(
+        "--rpc", help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)"
+    )
+    checked.add_argument(
+        "--pace", type=float, default=0.0, help="seconds to wait between requests (default 0)"
+    )
+    checked.add_argument("--at", help="ISO time to record (default: now, UTC)")
+    checked.set_defaults(func=cmd_verify_reports)
 
     mcp = sub.add_parser(
         "mcp",
@@ -1433,6 +1548,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="report supply or borrow that moved by more than this fraction (default: 0.25)",
     )
     watched.add_argument("--at", help="ISO time to record (default: now, UTC)")
+    watched.add_argument(
+        "--issues", help="write one Markdown file per alert sent here: a title line, then a body"
+    )
+    watched.add_argument("--snapshots-url", help="where the snapshots are published, for links")
     watched.set_defaults(func=cmd_watch)
 
     verify = sub.add_parser(
