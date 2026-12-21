@@ -56,6 +56,7 @@ from riskdesk.report import MarketReport
 from riskdesk.report import approve as approve_report
 from riskdesk.report import build as build_report
 from riskdesk.report import json_schema as report_json_schema
+from riskdesk.report import why_not_publishable
 from riskdesk.schema.market_config import (
     FeedHistory,
 )
@@ -825,16 +826,66 @@ def cmd_refresh(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
-def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
-    """Record a person's approval of each report as it stands, in the file itself."""
-    for path in args.reports:
+def _last_approved(path: Path, report: MarketReport) -> MarketReport | None:
+    """The newest approved, unchanged report of the same market stored beside ``path``."""
+    best: MarketReport | None = None
+    for other in path.parent.glob("*.json"):
+        if other.resolve() == path.resolve():
+            continue
         try:
-            report = MarketReport.model_validate_json(Path(path).read_text())
-            approved = approve_report(report, args.reviewer, _instant(args.at), args.note)
+            candidate = MarketReport.model_validate_json(other.read_text())
+        except (OSError, ValueError):
+            continue
+        if (candidate.chain_id, candidate.market_id) != (report.chain_id, report.market_id):
+            continue
+        if why_not_publishable(candidate) is not None or candidate.block >= report.block:
+            continue
+        if best is None or candidate.block > best.block:
+            best = candidate
+    return best
+
+
+def what_changed(path: Path, report: MarketReport) -> list[str]:
+    """What a reviewer must know before approving: the changes since the last approved report."""
+    name = f"{report.collateral} / {report.loan}, block {report.block}"
+    before = _last_approved(path, report)
+    if before is None:
+        return [f"{path}: {name}: first report of this market, nothing to compare with"]
+    alerts = watch.compare(json.loads(dumps(before)), json.loads(dumps(report)))
+    if not alerts:
+        return [f"{path}: {name}: no change since the approved report of block {before.block}"]
+    lines = [f"{path}: {name}: {len(alerts)} changes since block {before.block}"]
+    lines += [f"  [{alert.severity}] {alert.rule}: {alert.message}" for alert in alerts]
+    return lines
+
+
+def cmd_approve(args: argparse.Namespace, settings: Settings) -> int:
+    """Show what changed in each report, then record a person's approval in the file itself."""
+    loaded: list[tuple[Path, MarketReport]] = []
+    for name in args.reports:
+        try:
+            loaded.append((Path(name), MarketReport.model_validate_json(Path(name).read_text())))
         except (OSError, ValueError) as exc:
-            print(f"error: cannot approve {path}: {exc}", file=sys.stderr)
+            print(f"error: cannot approve {name}: {exc}", file=sys.stderr)
             return 3
-        Path(path).write_text(dumps(approved))
+    for path, report in loaded:
+        print("\n".join(what_changed(path, report)))
+    if args.dry_run:
+        print(f"{len(loaded)} reports shown, none approved (--dry-run)", file=sys.stderr)
+        return 0
+    if not args.reviewer:
+        print("error: --reviewer is required to approve", file=sys.stderr)
+        return 3
+    try:
+        done = [
+            (path, approve_report(report, args.reviewer, _instant(args.at), args.note))
+            for path, report in loaded
+        ]
+    except ValueError as exc:
+        print(f"error: cannot approve: {exc}", file=sys.stderr)
+        return 3
+    for path, approved in done:
+        path.write_text(dumps(approved))
         assert approved.approval is not None
         print(f"{path}: approved by {approved.approval.reviewer}", file=sys.stderr)
     return 0
@@ -1321,7 +1372,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="record a person's approval of a report; only approved reports are published",
     )
     approve.add_argument("reports", nargs="+", help="report files, rewritten in place")
-    approve.add_argument("--reviewer", required=True, help="who read and approves the reports")
+    approve.add_argument("--reviewer", help="who read and approves the reports")
+    approve.add_argument(
+        "--dry-run", action="store_true", help="show what changed and approve nothing"
+    )
     approve.add_argument("--note", help="a note to keep with the approval")
     approve.add_argument("--at", help="ISO time of the approval (default: now, UTC)")
     approve.set_defaults(func=cmd_approve)

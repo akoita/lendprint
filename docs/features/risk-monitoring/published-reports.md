@@ -22,7 +22,7 @@ make site            # writes site/; open site/index.html
 |---|---|
 | `collect` | 0 read (and the draft written with `--report`); 2 no RPC URL; 3 a read failed and nothing was written |
 | `report` | 0 written; 3 no market document, or a document that does not parse |
-| `approve` | 0 approved; 3 a file that is not a report, or an empty reviewer |
+| `approve` | 0 approved, or shown with `--dry-run`; 3 a file that is not a report, or no reviewer |
 | `site` | 0 written, drafts named on standard error; 3 a file under `reports/` is not a report |
 
 `collect` reads the market, each feed's 14 days of updates, the collateral token's
@@ -96,6 +96,19 @@ The site publishes a report only when all of these hold:
 So a draft cannot be published, and neither can a report edited after approval or one
 whose `status` was set by hand. `tests/unit/test_site.py` builds a site from a draft, an
 edited report and approved ones, and checks that the first two appear nowhere in it.
+
+### Approving several reports
+
+```bash
+uv run riskdesk approve reports/1/*/<block>.json --dry-run          # read what changed
+uv run riskdesk approve reports/1/*/<block>.json --reviewer "<name>"
+```
+
+Before approving, `approve` prints for each report what changed since the newest
+approved report of the same market stored beside it: findings that appeared or cleared,
+a replaced oracle or feed, a changed role holder, a large move. The comparison is the
+[change watch](change-watch.md)'s. A report with no change says so in one line.
+`--dry-run` prints and approves nothing. Each report still gets its own content hash.
 
 The approval records what the reviewer typed as a name. It is not a signature: the
 protection is that reports reach `main` only through a reviewed pull request.
