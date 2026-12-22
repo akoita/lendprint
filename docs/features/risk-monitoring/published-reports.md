@@ -184,7 +184,8 @@ fails gets no draft and is named on standard error. A report already stored for 
 block is never replaced. Exit status: 0 every market read, 1 some not read, 3 none read.
 
 `.github/workflows/refresh.yml` runs it on Mondays and opens a pull request with the
-drafts, then starts CI on that branch. Status: **written, not yet run.** The job starts
+drafts, then starts CI on that branch. Status: **run once by hand** (2026-12-21,
+five drafts); the Monday schedule has not started a run yet. The job starts
 only when the repository variable `REFRESH_REPORTS` is `true`, and it needs:
 
 1. The repository secret `RISKDESK_ARCHIVE_RPC_URL_1`: an archive node URL for Ethereum.
