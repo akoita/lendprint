@@ -19,6 +19,7 @@ direction: say so in the pull request summary, so the owner sees it.
 | **F: Close the misses, on real history** | 2027-04-18 | A batch history warehouse of Morpho, oracle and role events on Ethereum and Base, with laptop snapshots and RPC reconciliation. About 20 past incidents in the backtest, extracted with model help and reviewed by a person. Bridge escrows found through holders; roles outside AccessControl and timelock proposers, with model-proposed candidates confirmed by simulation; proof-of-reserve feeds. A second sale venue. New indicators: market size against the liquidity behind its price, liquidation capacity under shock, exit availability history. Rule hit rates with intervals | The backtest runs on about 20 incidents with no archive RPC for history, each rule shows its hit rate with an interval, and the result is published whatever it is | Planned |
 | **G: Trust you can check** | 2027-05-30 | Storage facts checked by proof against verified block headers, with local re-execution of calls. Approvals signed by the owner. On the site, an evidence drawer that re-runs a fact from the browser, oracle path and control maps, and each finding's history. Analyst explanations in published reports, after a person spot-checks the grades. About 15 published markets, Base included | A reader can re-run or check by proof any published fact without installing anything, and the share of proved facts is published | Planned |
 | **H: Vaults** | 2027-07-25 | Vault reports: allocation-weighted exposure, cap headroom against price-source depth, who can act and how fast, vault-in-vault and overlap graphs, curator reaction times. Borrower concentration and loops. Alerts on queued timelock and vault changes, each simulated on a fork. Anomaly flags for review. A timeline with pending changes and a shock explorer on the site. The history tables released as open data | The largest vaults have published reports, and a queued cap, timelock or guardian change raises an alert with its simulated effect before it can execute | Planned |
+| **I: Guard for agents that move money** | Not dated: built early, alongside E | The MCP server reads live chain state, not only stored reports. `check-move`: before an agent deposits or borrows, one call checks the move against the agent's own mandate and the market's findings, and answers go, ask a person, or stop, with evidence. The move simulated on a fork in-process (Rust on revm), with Anvil kept as the reference. An optional pay-per-check on a hosted endpoint over x402, testnet only. A backtest of the guard on past incidents | An agent gets a verdict it cannot talk its way out of, every finding in it re-runs against the chain, and the backtest shows the guard would have said stop before past incidents, misses counted | Open |
 
 ```mermaid
 flowchart LR
@@ -29,7 +30,15 @@ flowchart LR
     E --> F["F: Real history<br/>planned"]
     F --> G["G: Trust you can check<br/>planned"]
     G --> H["H: Vaults<br/>planned"]
+    D --> I["I: Guard for agents<br/>open"]
 ```
+
+## Milestone I and the order
+
+Milestone I builds on the MCP server of D and the change watch of E. It does not
+wait for F to H: its first issues read live state and check one proposed move, and
+the backtest (#50) runs on the incidents the backtest already holds. Queued change
+alerts (#41, in H) will feed it a second kind of alert when they exist.
 
 ## After milestone H
 
