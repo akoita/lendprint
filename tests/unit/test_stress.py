@@ -7,7 +7,7 @@ from riskdesk.domain.stress import apply_shock
 
 pytestmark = pytest.mark.unit
 
-MARKET = Market("m", "WETH", "USDC", lltv=D("0.86"), price=D("2000"))
+MARKET = Market("m", "WETH", "USDC", lltv=D("0.86"), price=D(2000))
 POSITIONS = [
     Position("safe", D(10), D(5000)),  # liquidation price 581.39...
     Position("tight", D(10), D(15000)),  # liquidation price 1744.18...

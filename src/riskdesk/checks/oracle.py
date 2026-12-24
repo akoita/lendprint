@@ -114,9 +114,11 @@ RULES: tuple[Rule, ...] = (
 ONE_FOR_ONE = {"WETH": "ETH"}
 
 _PAIR = re.compile(r"([A-Za-z][A-Za-z0-9.\-]*)\s*/\s*([A-Za-z][A-Za-z0-9.\-]*)")
-_EXCHANGE_RATE = re.compile(r"exchange rate|\bNAV\b|redemption|fundamental|conversion rate", re.I)
-_POOL = re.compile(r"\bpendle\b", re.I)
-_PYTH = re.compile(r"\bpyth\b", re.I)
+_EXCHANGE_RATE = re.compile(
+    r"exchange rate|\bNAV\b|redemption|fundamental|conversion rate", re.IGNORECASE
+)
+_POOL = re.compile(r"\bpendle\b", re.IGNORECASE)
+_PYTH = re.compile(r"\bpyth\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)

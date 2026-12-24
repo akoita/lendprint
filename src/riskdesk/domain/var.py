@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import math
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -22,7 +23,7 @@ def simple_returns(prices: Sequence[float]) -> list[float]:
     """Period-over-period returns. Raises on a non-positive price."""
     if any(p <= 0 for p in prices):
         raise ValueError("prices must be positive")
-    return [b / a - 1 for a, b in zip(prices, prices[1:], strict=False)]
+    return [b / a - 1 for a, b in itertools.pairwise(prices)]
 
 
 def historical_var(

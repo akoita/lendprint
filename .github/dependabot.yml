@@ -36,11 +36,6 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-      # ruff is 0.x, so 0.15 -> 0.17 counts as "minor", but 0.16 widened the
-      # default rule set (608 findings). pyproject.toml holds it below
-      # 0.16 until those rules are adopted deliberately.
-      - dependency-name: "ruff"
-        versions: [">=0.16"]
 
   # --------------------------------------------------------- GitHub Actions
   - package-ecosystem: "github-actions"

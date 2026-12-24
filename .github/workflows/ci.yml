@@ -26,9 +26,9 @@ permissions:
 
 env:
   PYTHON_VERSION: '3.13'
-  # Pinned, not `stable`: Foundry 1.10.1 fails this repo's build in its post-build
-  # lint step. Must match `foundry` in .tool-versions (check_toolchain_pins.py).
-  FOUNDRY_VERSION: 'v1.5.1'
+  # Pinned, not `stable`: a Foundry release can change the post-build lint step.
+  # Must match `foundry` in .tool-versions (check_toolchain_pins.py).
+  FOUNDRY_VERSION: 'v1.11.0'
   # Must match `uv` in .tool-versions (check_toolchain_pins.py).
   UV_VERSION: '0.11.32'
   # The fork simulator in sim/. Must match `rust` in .tool-versions (check_toolchain_pins.py).

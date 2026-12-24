@@ -35,7 +35,7 @@ contracts know nothing off-chain; the risk desk reads the chain, never the rever
 Cloud infrastructure is **not** in this repo → `fusion-prime-iac` (hard rule 6).
 
 ## Commands and quality gates
-Toolchain: Python 3.13, uv, Foundry 1.5.1 and Rust (for `sim/`), pinned in
+Toolchain: Python 3.13, uv, Foundry 1.11.0 and Rust (for `sim/`), pinned in
 `.tool-versions`; solc 0.8.30 (`contracts/cross-chain/foundry.toml`).
 
 **`make check` is the gate.** Run it before every pull request. It runs what CI runs: lint,

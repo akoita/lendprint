@@ -511,8 +511,10 @@ def issue_text(alert: Alert, snapshots_url: str = "") -> tuple[str, str]:
         where = f"{snapshots_url.rstrip('/')}/{alert.chain_id}/{alert.market_id}"
         lines += [
             "",
-            f"Snapshots: [before]({where}/{alert.previous_block}.json), "
-            f"[after]({where}/{alert.current_block}.json).",
+            (
+                f"Snapshots: [before]({where}/{alert.previous_block}.json), "
+                f"[after]({where}/{alert.current_block}.json)."
+            ),
         ]
     lines += ["", f"Alert id `{alert.id}`. Opened by the scheduled change watch."]
     return title, "\n".join(lines) + "\n"

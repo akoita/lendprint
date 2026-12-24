@@ -9,7 +9,7 @@ language read them exactly.
 from __future__ import annotations
 
 import json
-from typing import Any, Generic, Literal, TypeVar
+from typing import Any, Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict
 
@@ -33,7 +33,7 @@ class Evidence(_Model):
     error: str | None = None
 
 
-class Observed(_Model, Generic[T]):
+class Observed[T](_Model):
     """A value with its provenance. ``unknown`` carries a reason and the raw evidence."""
 
     status: Literal["ok", "unknown"]

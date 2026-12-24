@@ -57,8 +57,8 @@ MAX_STATEMENTS = 8
 _WORD = re.compile(r"[^\W_]+")
 _HEX = re.compile(r"0x[0-9a-fA-F]+")
 _NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
-_SEVERITY = re.compile(r"\b(info|low|medium|high|critical)[\s-]+(?:severity|risk)\b", re.I)
-_LINK = re.compile(r"https?://|www\.", re.I)
+_SEVERITY = re.compile(r"\b(info|low|medium|high|critical)[\s-]+(?:severity|risk)\b", re.IGNORECASE)
+_LINK = re.compile(r"https?://|www\.", re.IGNORECASE)
 _HEADER = ("chain_id", "block", "market_id", "collateral", "loan", "severity")
 
 
@@ -140,9 +140,13 @@ def chain_strings(report: dict[str, Any]) -> frozenset[str]:
         elif isinstance(node, list):
             for item in node:
                 walk(item, key)
-        elif isinstance(node, str) and node.strip() and key not in AUTHORED_KEYS:
-            if not PLAIN.fullmatch(node):
-                found.add(node)
+        elif (
+            isinstance(node, str)
+            and node.strip()
+            and key not in AUTHORED_KEYS
+            and not PLAIN.fullmatch(node)
+        ):
+            found.add(node)
 
     walk(report["documents"], "")
     for key in ("collateral", "loan"):

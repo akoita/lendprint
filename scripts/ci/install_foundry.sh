@@ -3,15 +3,15 @@
 #
 # Replaces foundry-rs/foundry-toolchain: its foundryup step kept failing to download the
 # release's attestation file on GitHub runners, even after a retry.
-# Usage: FOUNDRY_VERSION=v1.5.1 scripts/ci/install_foundry.sh
+# Usage: FOUNDRY_VERSION=v1.11.0 scripts/ci/install_foundry.sh
 set -euo pipefail
 
-version="${FOUNDRY_VERSION:?set FOUNDRY_VERSION, for example v1.5.1}"
+version="${FOUNDRY_VERSION:?set FOUNDRY_VERSION, for example v1.11.0}"
 
 # SHA-256 of foundry_<version>_linux_amd64.tar.gz. Add a line when the pin in
 # .tool-versions and the workflows moves.
 declare -A SHA256=(
-  [v1.5.1]=73640b01bd9ed29fdb4965085099371f8cf0dbbec3e2086cf54564efc4dcfe88
+  [v1.11.0]=efd0d8fedb6d8d07c33a66ce3743fe146b63d5f7f673f3e5b77538a0e9088b99
 )
 sha="${SHA256[$version]:-}"
 if [ -z "$sha" ]; then

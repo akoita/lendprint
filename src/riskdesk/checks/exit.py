@@ -19,7 +19,14 @@ from pydantic import BaseModel, ConfigDict
 
 from riskdesk.checks.oracle import check_oracle
 from riskdesk.checks.report import Finding, Rule, Unevaluated, fire
-from riskdesk.schema.market_config import Market, MarketQuote, Observed, Token, Vault, VaultV2
+from riskdesk.schema.market_config import (
+    Market,
+    MarketQuote,
+    Observed,
+    Token,
+    Vault,
+    VaultV2,
+)
 
 CHECK_VERSION = "1.2.0"
 

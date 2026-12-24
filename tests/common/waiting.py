@@ -17,7 +17,8 @@ Usage:
 
 import asyncio
 import time
-from typing import Callable, Optional, TypeVar
+from collections.abc import Callable
+from typing import TypeVar
 
 T = TypeVar("T")
 
@@ -28,7 +29,7 @@ class WaitTimeout(AssertionError):
     """Raised when a condition does not become truthy within the timeout."""
 
 
-def wait_until(
+def wait_until[T](
     condition: Callable[[], T],
     timeout: float,
     description: str,
@@ -54,7 +55,7 @@ def wait_until(
             so pytest reports it as a test failure, not an error).
     """
     deadline = time.monotonic() + timeout
-    last_error: Optional[BaseException] = None
+    last_error: BaseException | None = None
     while time.monotonic() < deadline:
         try:
             result = condition()
@@ -89,5 +90,5 @@ async def async_wait_seconds(seconds: float, description: str = "bounded async w
         raise ValueError("seconds must be non-negative")
     try:
         await asyncio.wait_for(asyncio.Event().wait(), timeout=seconds)
-    except asyncio.TimeoutError:
+    except TimeoutError:
         return

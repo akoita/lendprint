@@ -231,7 +231,8 @@ def cmd_watch(args: argparse.Namespace, settings: Settings) -> int:
             floor=args.min_severity,
             move_fraction=args.move,
         )
-    except Exception as exc:  # a run that stops must say so: silence would read as "no change"
+    # A run that stops must say so: silence would read as "no change".
+    except Exception as exc:  # noqa: BLE001
         print(f"error: the change watch did not finish: {exc}", file=sys.stderr)
         for notifier in notifiers:
             notifier.send([watch.failure(str(exc), now)])
@@ -1309,8 +1310,9 @@ def cmd_queued(args: argparse.Namespace, settings: Settings) -> int:
         Path(args.markdown).write_text(render(result))
     if args.outbox:
         with Path(args.outbox).open("a") as outbox:
-            for alert in result.alerts:
-                outbox.write(json.dumps(alert.to_json(), sort_keys=True) + "\n")
+            outbox.writelines(
+                json.dumps(alert.to_json(), sort_keys=True) + "\n" for alert in result.alerts
+            )
     print(json.dumps(result.to_json(), indent=2))
     print(
         f"{len(result.queued)} queued changes, {len(result.alerts)} alerts, "

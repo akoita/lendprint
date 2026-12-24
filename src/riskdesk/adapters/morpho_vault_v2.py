@@ -13,7 +13,14 @@ the Morpho Vault V1 adapter (deposits into one MetaMorpho vault). Any other adap
 from __future__ import annotations
 
 from riskdesk.adapters.evm import Read, keccak256, selector
-from riskdesk.adapters.morpho import MorphoReader, _str, derived, evidence, observed, unknown
+from riskdesk.adapters.morpho import (
+    MorphoReader,
+    _str,
+    derived,
+    evidence,
+    observed,
+    unknown,
+)
 from riskdesk.schema.market_config import (
     AdapterMarket,
     Cap,

@@ -10,6 +10,7 @@ on. The rules look at the shape of that chain. They do not value the assets at i
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass
 from typing import Literal
 
@@ -127,7 +128,7 @@ def _name(layer: Layer) -> str:
 
 def _chain_text(layers: list[Layer]) -> str:
     parts = [_name(layers[0])]
-    for upper, lower in zip(layers, layers[1:], strict=False):
+    for upper, lower in itertools.pairwise(layers):
         parts.append(f"{upper.via} {_name(lower)}")
     return "Chain: " + " -> ".join(parts)
 

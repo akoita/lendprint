@@ -199,6 +199,10 @@ Amounts are in base units of their token, as strings.
 - Transactions go to the fork on 127.0.0.1 only.
 - Anvil reads the chain through the relay, which forwards 13 read methods and refuses
   everything else, `eth_sendRawTransaction` included. A unit test checks this.
+- Anvil 1.11 names the fork block by hash and reads the EVM's four system accounts on
+  every mined block. The relay answers a hash it has seen as the block number. On a
+  recording made before that, a system account reads as empty and is counted
+  (`system_defaults`); a live node answers for real. The stored results are unchanged.
 
 ## Cost, measured
 

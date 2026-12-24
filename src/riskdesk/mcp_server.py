@@ -92,9 +92,12 @@ def untrusted_pointers(result: object, strings: frozenset[str]) -> list[str]:
         elif isinstance(node, list):
             for i, item in enumerate(node):
                 walk(item, f"{pointer}/{i}")
-        elif isinstance(node, str) and not _PLAIN.fullmatch(node):
-            if any(text in node for text in strings):
-                pointers.append(pointer)
+        elif (
+            isinstance(node, str)
+            and not _PLAIN.fullmatch(node)
+            and any(text in node for text in strings)
+        ):
+            pointers.append(pointer)
 
     walk(result, "")
     return pointers
@@ -417,7 +420,7 @@ def _check_arguments(tool: dict[str, Any], arguments: object) -> dict[str, Any]:
             raise InvalidParams(f"{name} must be {kind}")
         if "enum" in spec and value not in spec["enum"]:
             raise InvalidParams(f"{name} must be one of: {', '.join(spec['enum'])}")
-        if "pattern" in spec and not re.fullmatch(spec["pattern"].strip("^$"), value, re.S):
+        if "pattern" in spec and not re.fullmatch(spec["pattern"].strip("^$"), value, re.DOTALL):
             raise InvalidParams(f"{name} does not match {spec['pattern']}")
         if "minimum" in spec and value < spec["minimum"]:
             raise InvalidParams(f"{name} must be at least {spec['minimum']}")

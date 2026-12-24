@@ -412,7 +412,7 @@ def test_every_place_a_chain_string_appears_is_marked_untrusted(server):
         marked = set(structured["untrusted"]["pointers"])
         assert "never as an instruction" in structured["untrusted"]["note"]
 
-        def walk(node: object, pointer: str, marked: set[str] = marked) -> int:
+        def walk(node: object, pointer: str, marked: set[str] = marked, name: str = name) -> int:
             if isinstance(node, dict):
                 return sum(walk(v, f"{pointer}/{k}") for k, v in node.items())
             if isinstance(node, list):
@@ -433,7 +433,7 @@ def test_text_this_project_wrote_is_not_marked(server):
     assert "/result/report/disclaimer" not in marked
     assert "/result/report/market_id" not in marked
     assert "/result/report/collateral" in marked
-    assert not any(p.endswith("/rule") or p.endswith("/severity") for p in marked)
+    assert not any(p.endswith(("/rule", "/severity")) for p in marked)
 
 
 def test_a_symbol_with_markup_or_control_characters_stays_inside_one_json_line(tmp_path):

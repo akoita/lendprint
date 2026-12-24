@@ -48,7 +48,7 @@ make local-deploy-contracts
 
 **Symptom:** `anvil not found on PATH` or `forge not found on PATH`.
 
-Install Foundry 1.5.1 (`.tool-versions`) and put its `bin` directory on `PATH`. The tests
+Install Foundry 1.11.0 (`.tool-versions`) and put its `bin` directory on `PATH`. The tests
 fail rather than skip on purpose.
 
 ## Reset everything

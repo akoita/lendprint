@@ -34,9 +34,8 @@ packages = ["src/riskdesk"]
 dev = [
     "black>=26,<27",
     "isort>=8,<9",
-    # Held below 0.16: 0.16 widened the default rule set and reports ~1,470 findings
-    # on this tree. Adopt 0.16+ rules deliberately, with the fixes.
-    "ruff>=0.15,<0.16",
+    # 0.x: a minor release can widen the default rules. Move the pin deliberately.
+    "ruff>=0.17,<0.18",
     "pre-commit>=3.8.0",
 ]
 # The package's tests and the repo guards under tests/.
@@ -84,6 +83,11 @@ extend-exclude = '''
   | dist
 )/
 '''
+
+[tool.ruff.lint]
+# isort orders the imports (profile black, below); ruff's own import order differs on
+# aliased imports, and the two would undo each other.
+extend-ignore = ["I001"]
 
 [tool.isort]
 profile = "black"

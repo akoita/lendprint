@@ -23,7 +23,13 @@ from riskdesk.checks.exit import (
 )
 from riskdesk.schema.market_config import Market, MarketQuote
 from tests.snapshots import record_quotes
-from tests.snapshots.goldens import documents, exit_golden_for, quote_for, render_exit, vaults
+from tests.snapshots.goldens import (
+    documents,
+    exit_golden_for,
+    quote_for,
+    render_exit,
+    vaults,
+)
 from tests.snapshots.record import HERE
 
 pytestmark = pytest.mark.unit

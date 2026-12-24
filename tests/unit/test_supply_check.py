@@ -14,7 +14,13 @@ import pytest
 
 from riskdesk.app.cli import main
 from riskdesk.checks.supply import RULES, Limits, SupplyReport, check_supply
-from riskdesk.schema.market_config import Market, TokenBacking, TokenControl, TokenSupply, dumps
+from riskdesk.schema.market_config import (
+    Market,
+    TokenBacking,
+    TokenControl,
+    TokenSupply,
+    dumps,
+)
 from tests.snapshots.record import HERE as MARKETS
 from tests.snapshots.record_tokens import path_for
 

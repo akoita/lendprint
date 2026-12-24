@@ -1,5 +1,6 @@
 """The token supply reader: replayed recordings, and a hand-built node for the edge cases."""
 
+import itertools
 import json
 
 import pytest
@@ -143,7 +144,7 @@ def test_a_refused_range_is_halved_until_the_node_accepts_it():
     assert max(last - first + 1 for first, last in node.ranges) <= CHUNK // 4
     covered = sorted(set(node.ranges))
     assert covered[0][0] == document.from_block and covered[-1][1] == HEAD
-    assert all(a[1] + 1 == b[0] for a, b in zip(covered, covered[1:], strict=False))
+    assert all(a[1] + 1 == b[0] for a, b in itertools.pairwise(covered))
 
 
 def test_a_node_that_refuses_small_ranges_fails_the_read_instead_of_leaving_a_hole():

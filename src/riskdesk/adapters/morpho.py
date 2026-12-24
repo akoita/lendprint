@@ -7,6 +7,7 @@ Each field cites the read it came from. Anything the reader cannot establish is
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Callable
 from typing import TypeVar, cast
 
@@ -86,7 +87,7 @@ def evidence(read: Read) -> Evidence:
     )
 
 
-def observed(read: Read, value: Callable[[tuple[object, ...]], T] | None = None) -> Observed[T]:
+def observed[T](read: Read, value: Callable[[tuple[object, ...]], T] | None = None) -> Observed[T]:
     """``ok`` with the decoded value, or ``unknown`` with the reason the read gave."""
     if not read.ok:
         return Observed(status="unknown", reason=read.error, evidence=[evidence(read)])
@@ -99,7 +100,7 @@ def unknown(reason: str, *reads: Read) -> Observed:
     return Observed(status="unknown", reason=reason, evidence=[evidence(r) for r in reads])
 
 
-def derived(value: T, call: str, *sources: Observed) -> Observed[T]:
+def derived[T](value: T, call: str, *sources: Observed) -> Observed[T]:
     cites = [Evidence(kind="derived", call=call)]
     for source in sources:
         cites.extend(source.evidence)
@@ -421,7 +422,7 @@ class MorphoReader:
             if not read.values or int(str(read.values[3])) == 0:
                 break
             times.append(int(str(read.values[3])))
-        gaps = [newer - older for newer, older in zip(times, times[1:], strict=False)]
+        gaps = [newer - older for newer, older in itertools.pairwise(times)]
         if not gaps:
             return unknown(
                 "no earlier round is readable, so update gaps cannot be measured", *reads
@@ -585,7 +586,7 @@ class MorphoReader:
                 ids,
             )
 
-        supply_queue, supply_ids = queue("supplyQueue", supply_len)
+        supply_queue, _supply_ids = queue("supplyQueue", supply_len)
         withdraw_queue, withdraw_ids = queue("withdrawQueue", withdraw_len)
         allocations = (
             [self.allocation(address, mid) for mid in withdraw_ids] if is_metamorpho else []

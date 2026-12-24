@@ -14,14 +14,14 @@ from __future__ import annotations
 
 import time
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, ClassVar
 
 from riskdesk.adapters.evm import EvmReader, Rpc, encode_args
 from riskdesk.adapters.jsonrpc import CallReverted, RpcError
 from riskdesk.adapters.morpho import MORPHO_BLUE
 from riskdesk.stress.fork import Fork, ForkEngine, calldata
 from riskdesk.stress.positions import read_borrowers
-from riskdesk.stress.relay import Relay
+from riskdesk.stress.relay import SYSTEM_ACCOUNTS, Relay
 from riskdesk.stress.revm_fork import RevmFork
 from riskdesk.stress.runner import MAX_UINT, ORACLE_PRICE_SCALE, PARAMS, Runner, bps
 from riskdesk.stress.scenario import Scenario
@@ -40,7 +40,7 @@ class Fresh:
     how much of it rested on that. A live node needs none of this.
     """
 
-    EMPTY = {
+    EMPTY: ClassVar[dict[str, str]] = {
         "eth_getStorageAt": "0x" + "00" * 32,
         "eth_getBalance": "0x0",
         "eth_getTransactionCount": "0x0",
@@ -58,7 +58,10 @@ class Fresh:
             raise
         except RpcError as exc:
             if method in self.EMPTY and "not in the recording" in str(exc):
-                self.unrecorded += 1
+                # The EVM's own system accounts, which newer Anvil reads on every block,
+                # are not the agent's reads: answered, not counted.
+                if not (params and str(params[0]).lower() in SYSTEM_ACCOUNTS):
+                    self.unrecorded += 1
                 return self.EMPTY[method]
             raise
 

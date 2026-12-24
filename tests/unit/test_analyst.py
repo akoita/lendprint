@@ -15,13 +15,25 @@ import pytest
 
 from riskdesk.adapters.openai_responses import OpenAIResponses, cost_usd
 from riskdesk.analyst.agent import explain
-from riskdesk.analyst.brief import INSTRUCTIONS, OUTPUT_SCHEMA, model_input, prompt_sha256
+from riskdesk.analyst.brief import (
+    INSTRUCTIONS,
+    OUTPUT_SCHEMA,
+    model_input,
+    prompt_sha256,
+)
 from riskdesk.analyst.eval import case_report, load_cases, misses, run_eval
 from riskdesk.analyst.port import ModelError, ModelRequest, ModelResponse
 from riskdesk.analyst.recorded import ReplayProvider
 from riskdesk.analyst.runtime import Runtime, ToolRefused, TripwireHit
 from riskdesk.app.cli import main
-from riskdesk.explanation import ExplanationBody, Mask, chain_strings, items, problems, render
+from riskdesk.explanation import (
+    ExplanationBody,
+    Mask,
+    chain_strings,
+    items,
+    problems,
+    render,
+)
 from riskdesk.report import (
     Approval,
     MarketReport,
@@ -101,7 +113,7 @@ def test_no_word_of_a_chain_string_reaches_the_model():
         # "market" and "report" are also in this project's own keys and item ids
         # ("market_id", "/market_id"): look at everything else.
         values = re.sub(r'"[a-z_/0-9]+"', "", shown)
-        assert not re.search(rf"(?<![^\W_]){word}(?![^\W_])", values, re.I), word
+        assert not re.search(rf"(?<![^\W_]){word}(?![^\W_])", values, re.IGNORECASE), word
     for text in chain_strings(report):
         assert text not in shown or len(text) < 3
 

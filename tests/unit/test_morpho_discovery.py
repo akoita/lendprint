@@ -3,6 +3,7 @@
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import ClassVar
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -30,11 +31,11 @@ def mid(n: int) -> str:
 class _Api(BaseHTTPRequestHandler):
     """Serves ``pages[path]`` one page per request, following the cursor it handed out."""
 
-    pages: dict[str, list] = {}
-    queries: list[tuple[str, dict]] = []
+    pages: ClassVar[dict[str, list]] = {}
+    queries: ClassVar[list[tuple[str, dict]]] = []
     status = 200
 
-    def do_GET(self):  # noqa: N802 (http.server API)
+    def do_GET(self):
         url = urlparse(self.path)
         query = {k: v[0] for k, v in parse_qs(url.query).items()}
         type(self).queries.append((url.path, query))

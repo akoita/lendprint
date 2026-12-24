@@ -8,11 +8,17 @@ import subprocess
 import time
 from collections.abc import Sequence
 from types import TracebackType
-from typing import Protocol
+from typing import Protocol, Self
 
 import httpx
 
-from riskdesk.adapters.evm import argument_types, decode, encode_args, keccak256, selector
+from riskdesk.adapters.evm import (
+    argument_types,
+    decode,
+    encode_args,
+    keccak256,
+    selector,
+)
 from riskdesk.adapters.jsonrpc import CallReverted, JsonRpc, RpcError
 
 START_TIMEOUT = 120.0
@@ -93,7 +99,7 @@ class Fork:
         # The fork is on this machine: the one client that may send a transaction.
         self.rpc = JsonRpc(self.url, timeout=600, local_fork=True)
 
-    def __enter__(self) -> Fork:
+    def __enter__(self) -> Self:
         self._process = subprocess.Popen(
             self._command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
         )
