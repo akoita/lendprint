@@ -22,11 +22,13 @@ choices is kept outside this public repository (hard rule 10).
 |---|---|
 | Morpho markets and vaults | A second lending protocol |
 | Ethereum and Base | Other chains, L2s and non-EVM runtimes |
+| Python for the desk; Rust for the in-process fork simulation, where its speed is the point | A rewrite of the desk in another language |
 | The three questions: price, control, exit | Tokenized real-world asset coverage |
-| Read-only reads of public chain state | Transactions, signing keys held by the desk or CI, an agent wallet |
+| Read-only reads of public chain state; a proposed move run on a local fork, never broadcast | Transactions on a public chain, signing keys held by the desk or CI, an agent wallet |
 | Approvals signed by the owner on their own machine, checkable by anyone | Signed attestations published on chain |
 | A batch history warehouse of public chain events, with laptop snapshots | Streaming pipelines and standing services |
-| CLI, JSON reports, a static site, an MCP server, a `verify` command | Payments rails (x402), onchain agent registries (ERC-8004), a newsletter or digest |
+| CLI, JSON reports, a static site, an MCP server, a `verify` command; a pre-action check (`check-move`) that holds an agent to its own mandate | Payments rails on mainnet, onchain agent registries (ERC-8004), a newsletter or digest |
+| An optional pay-per-check over x402 on test networks only (milestone I); the open-source tool stays free to self-host | x402 with mainnet keys, or any payment the desk holds |
 | The lending contract as a test range, with formal proofs | New contract features, cross-chain contract work |
 | One analyst agent behind deterministic checks; offline model help for research, confirmed by deterministic checks | Multi-agent frameworks; agents for reading, stress or monitoring |
 | Statistical anomaly flags for a person's review | Ratings, default probabilities, price prediction; flags published as findings |
