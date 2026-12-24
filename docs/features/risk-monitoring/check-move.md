@@ -97,6 +97,13 @@ On a recording, the agent's own reads (its balance, allowance and position) were
 recorded; they answer empty and `unrecorded_reads` counts them (25 here). That is true of
 an address that never held anything; a live node reads them.
 
+## Backtest
+
+On the five past incidents of the backtest, a week ahead, the guard said stop on 3 and
+asked a person on the other 2, and stopped 2 of 50 healthy markets. That misses the
+milestone's stop rule. Details, generated from stored documents:
+[guard backtest](guard-backtest.md).
+
 ## Limits
 
 - The deposit loss limit without a simulation uses the report's sale quote.
