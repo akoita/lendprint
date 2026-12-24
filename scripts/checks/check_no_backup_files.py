@@ -21,7 +21,8 @@ def offenders(paths: list[str]) -> list[str]:
     return [
         p
         for p in paths
-        if p.endswith(SUFFIXES) and not any(part in f"/{p}" for part in (f"/{v}" for v in VENDORED))
+        if p.endswith(SUFFIXES)
+        and not any(part in f"/{p}" for part in (f"/{v}" for v in VENDORED))
     ]
 
 
