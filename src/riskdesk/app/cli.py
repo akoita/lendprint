@@ -50,7 +50,8 @@ from riskdesk.checks.supply import check_supply
 from riskdesk.domain.health import health_factor, liquidation_price, price_drop_to_liquidation
 from riskdesk.domain.models import Market, Position
 from riskdesk.domain.ports import Notifier
-from riskdesk.mcp_server import Catalogue
+from riskdesk.live import LiveSource
+from riskdesk.mcp_server import Catalogue, Desk
 from riskdesk.mcp_server import serve as serve_mcp
 from riskdesk.report import MarketReport
 from riskdesk.report import approve as approve_report
@@ -1038,7 +1039,7 @@ def cmd_site(args: argparse.Namespace, settings: Settings) -> int:
 
 
 def cmd_mcp(args: argparse.Namespace, settings: Settings) -> int:
-    """Serve the approved reports to an MCP client on standard input and output. Offline."""
+    """Serve the approved reports to an MCP client; read the chain live when a URL is set."""
     try:
         catalogue, skipped = Catalogue.load(Path(args.reports))
     except (OSError, ValueError) as exc:
@@ -1046,13 +1047,42 @@ def cmd_mcp(args: argparse.Namespace, settings: Settings) -> int:
         return 3
     for path, reason in skipped.items():
         print(f"not served: {path}: {reason}", file=sys.stderr)
+    live = None if args.offline else live_source(settings)
+    chains = sorted({entry.report.chain_id for entry in catalogue.latest()} | {1, 8453})
+    reachable = [c for c in chains if live is not None and live.available(c)]
     print(
         f"serving {len(catalogue.latest())} markets from {args.reports} on standard input "
-        "and output",
+        "and output; "
+        + (
+            f"live reads on chains {', '.join(map(str, reachable))}"
+            if reachable
+            else "no RPC URL: stored reports only"
+        ),
         file=sys.stderr,
     )
-    serve_mcp(catalogue, sys.stdin, sys.stdout)
+    serve_mcp(Desk(catalogue, live), sys.stdin, sys.stdout)
     return 0
+
+
+def live_source(settings: Settings) -> LiveSource:
+    """Live reads through the configured RPC URLs, one client per chain."""
+    clients: dict[int, JsonRpc | None] = {}
+
+    def rpc_for(chain_id: int) -> JsonRpc | None:
+        if chain_id not in clients:
+            url = settings.rpc_for(chain_id)
+            clients[chain_id] = (
+                None
+                if not url
+                else (
+                    JsonRpc(url, timeout=60, min_interval=settings.rpc_pace, backoff=(1, 3, 9, 20))
+                    if settings.rpc_pace > 0
+                    else JsonRpc(url, timeout=30)
+                )
+            )
+        return clients[chain_id]
+
+    return LiveSource(rpc_for)
 
 
 def cmd_report_schema(args: argparse.Namespace, settings: Settings) -> int:
@@ -1484,13 +1514,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     mcp = sub.add_parser(
         "mcp",
-        help="serve the approved reports to an agent over the Model Context Protocol (offline)",
+        help="serve the approved reports to an agent over the Model Context Protocol",
         description="A read-only MCP server on standard input and output. It serves only "
-        "reports that `approve` recorded and that did not change since, reads no chain, "
-        "holds no key and calls no model.",
+        "reports that `approve` recorded and that did not change since, holds no key and "
+        "calls no model. With RISKDESK_RPC_URL_<chain id> or RISKDESK_RPC_URL set, "
+        "read_market, read_vault and assess_market read that chain now; without one they "
+        "answer from the stored reports and say so.",
         epilog="exit status: 0 the client closed the connection, 3 the reports cannot be read",
     )
     mcp.add_argument("reports", nargs="?", default="reports", help="the directory of report files")
+    mcp.add_argument(
+        "--offline", action="store_true", help="read no chain, even when an RPC URL is set"
+    )
     mcp.set_defaults(func=cmd_mcp)
 
     report_schema = sub.add_parser("report-schema", help="print the market report JSON Schema")

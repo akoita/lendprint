@@ -28,7 +28,9 @@ def reports(tmp_path: Path) -> Path:
 
 def _with_client(reports: Path, body):
     command = StdioServerParameters(
-        command=sys.executable, args=["-m", "riskdesk", "mcp", str(reports)], cwd=str(REPO)
+        command=sys.executable,
+        args=["-m", "riskdesk", "mcp", str(reports), "--offline"],
+        cwd=str(REPO),
     )
 
     async def run():
@@ -39,7 +41,7 @@ def _with_client(reports: Path, body):
     return anyio.run(run)
 
 
-def test_the_official_client_connects_and_lists_four_read_only_tools(reports):
+def test_the_official_client_connects_and_lists_seven_read_only_tools(reports):
     async def body(client):
         return client.protocol_version, client.server_info, await client.list_tools()
 
@@ -52,6 +54,9 @@ def test_the_official_client_connects_and_lists_four_read_only_tools(reports):
         "get_report",
         "list_findings",
         "get_evidence",
+        "read_market",
+        "read_vault",
+        "assess_market",
     ]
     assert all(tool.annotations.read_only_hint for tool in listed.tools)
 

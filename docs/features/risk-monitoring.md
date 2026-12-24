@@ -132,7 +132,7 @@ market per chain, fork an archive node for the stress runner, and run only by ha
 | Schema | [`src/riskdesk/schema/market-config.schema.json`](../../src/riskdesk/schema/market-config.schema.json), [`market-report.schema.json`](../../src/riskdesk/schema/market-report.schema.json) |
 | Package | `src/riskdesk/` ([README](../../src/riskdesk/README.md)) |
 | Web app | none |
-| Agent | [MCP server](risk-monitoring/mcp-server.md) (`riskdesk mcp`, read-only); the CLI: `feed` and `check-oracle` exit 1 on a finding |
+| Agent | [MCP server](risk-monitoring/mcp-server.md) (`riskdesk mcp`, read-only; live reads with an RPC URL); the CLI: `feed` and `check-oracle` exit 1 on a finding |
 
 ## Limits
 
