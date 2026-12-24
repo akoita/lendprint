@@ -38,7 +38,7 @@ not a report.
 |---|---|
 | Read the report files once, at start | Read a chain without an RPC URL, or with `--offline` |
 | Serve approved, unchanged reports only | Serve a draft, or a report edited after approval |
-| Answer seven read-only tools; three read the chain when it has a URL | Sign or send anything: it holds no key |
+| Answer eight read-only tools; four read the chain when it has a URL | Sign or send anything: it holds no key |
 | Return recorded evidence and the request that repeats it | Call a model |
 | Label every live answer with its block and the command that reads that block again | Present a live answer as approved: a live assessment is a draft |
 
@@ -65,6 +65,7 @@ Every tool takes a JSON object and refuses any argument its schema does not name
 | `get_evidence` | `chain_id`, `market_id`, optional `block`, one of `finding` or `pointer`, optional `limit` | The recorded reads behind the claim, each with the JSON-RPC request that repeats it |
 | `read_market` | `chain_id`, `market_id`, optional `block` | The market document read now (oracle, feeds, tokens, totals, parameters), or the newest approved report's market document when there is no RPC URL |
 | `read_vault` | `chain_id`, `vault`, optional `block` | The vault document read now (MetaMorpho or Vault V2). Refused without an RPC URL: there is no stored vault report |
+| `check_move` | `chain_id`, `action`, `amount`, one of `market_id` or `vault`, optional `collateral`, `debt`, `purpose` | `go`, `ask` or `stop` under the mandate given at start (`--mandate`), with every check and its evidence. See [check-move](check-move.md) |
 | `assess_market` | `chain_id`, `market_id`, optional `block` | Every check run on documents read now: severity, findings, unevaluated rules, as an unapproved draft. Without an RPC URL, the newest approved report's findings |
 
 - `question` is `price`, `control` or `exit`. `min_severity` is `info`, `low`, `medium` or `high`.

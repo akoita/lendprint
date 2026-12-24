@@ -30,11 +30,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import IO, Any
 
+from pydantic import ValidationError
+
 from riskdesk import __version__
 from riskdesk.adapters.jsonrpc import RpcError
 from riskdesk.checks.report import SEVERITIES
 from riskdesk.explanation import PLAIN as _PLAIN
 from riskdesk.explanation import chain_strings
+from riskdesk.guard import Mandate, Move, Source, check_market_move, check_vault_move
 from riskdesk.live import LIVE_NOTE, LiveSource
 from riskdesk.report import MarketReport, resolve
 from riskdesk.site import load_reports
@@ -163,6 +166,11 @@ class Desk:
     catalogue: Catalogue
     live: LiveSource | None = None
     now: Callable[[], datetime] = field(default=lambda: datetime.now(UTC).replace(microsecond=0))
+    #: The agent's limits, set by a person when the server starts. ``None``: the strict
+    #: defaults, under which every amount needs a person.
+    mandate: Mandate | None = None
+    #: The change watch's alerts (its outbox), read at start.
+    alerts: list[dict[str, Any]] = field(default_factory=list)
 
     def reachable(self, chain_id: int) -> bool:
         return self.live is not None and self.live.available(chain_id)
@@ -336,6 +344,51 @@ TOOLS: tuple[dict[str, Any], ...] = (
                 "block": _LIVE_BLOCK,
             },
             ("chain_id", "market_id"),
+        ),
+        "annotations": _LIVE,
+    },
+    {
+        "name": "check_move",
+        "title": "Check a deposit or borrow before making it",
+        "description": "Call this before moving money into a market or vault. Give the "
+        "move: chain, `action` (deposit or borrow), a market or a vault, and `amount` in "
+        "base units of the token spent (for a borrow, also the `collateral` held). The "
+        "answer is `go`, `ask` (a person must decide) or `stop`, with every check and its "
+        "evidence. The limits come from the mandate a person set when the server started; "
+        "this tool has no way to change them, and `purpose` is recorded but never read. "
+        "With an RPC URL it assesses the market now; otherwise it uses the newest approved "
+        "report and says so.",
+        "inputSchema": _schema(
+            {
+                "chain_id": _MARKET["chain_id"],
+                "action": {"type": "string", "enum": ["deposit", "borrow"]},
+                "market_id": _MARKET["market_id"],
+                "vault": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$",
+                    "description": "A vault address, instead of a market.",
+                },
+                "amount": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,78}$",
+                    "description": "Base units of the loan token or the vault's asset.",
+                },
+                "collateral": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,78}$",
+                    "description": "For a borrow: collateral held in the market, base units.",
+                },
+                "debt": {
+                    "type": "string",
+                    "pattern": "^[0-9]{1,78}$",
+                    "description": "For a borrow: what is already owed, base units.",
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "Why the agent makes the move. Recorded, never used.",
+                },
+            },
+            ("chain_id", "action", "amount"),
         ),
         "annotations": _LIVE,
     },
@@ -641,6 +694,105 @@ def _assess_market(desk: Desk, arguments: dict[str, Any]) -> tuple[Any, frozense
     }, entry.strings
 
 
+def check_move(desk: Desk, move: Move) -> tuple[dict[str, Any], frozenset[str]]:
+    """The guard's answer on one move, from a live assessment or the newest approved report."""
+    mandate = desk.mandate or Mandate()
+    now = desk.now()
+    strings: frozenset[str] = frozenset()
+
+    def stored(chain_id: int, market_id: str) -> Source | None:
+        try:
+            entry = desk.catalogue.get(chain_id, market_id, None)
+        except ToolError:
+            return None
+        nonlocal strings
+        strings |= entry.strings
+        return Source(entry.data, live=False)
+
+    def unavailable(reason: str) -> dict[str, Any]:
+        return {
+            "verdict": "stop",
+            "move": move.model_dump(mode="json", exclude_none=True),
+            "mandate_sha256": mandate.digest(),
+            "reasons": [{"check": "source.unavailable", "verdict": "stop", "message": reason}],
+            "checks": [],
+            "sources": [],
+        }
+
+    if move.vault is not None:
+        if desk.live is None or not desk.reachable(move.chain_id):
+            result = unavailable(
+                f"no RPC URL is configured for chain {move.chain_id}, and a vault has no "
+                "stored report: the guard cannot see where the deposit would go"
+            )
+        else:
+            try:
+                reading = desk.live.vault(move.chain_id, move.vault)
+            except (RpcError, LookupError, ValueError) as exc:
+                result = unavailable(f"the vault could not be read: {exc}")
+            else:
+                strings |= chain_strings({"documents": reading.document})
+                sources: dict[str, Source] = {}
+                for allocation in reading.document.get("allocations") or []:
+                    held = stored(move.chain_id, str(allocation["market_id"]))
+                    if held is not None:
+                        sources[str(allocation["market_id"]).lower()] = held
+                answer = check_vault_move(
+                    move, mandate, reading.document, sources, desk.alerts, now
+                )
+                result = answer.to_json() | {
+                    "vault_block": reading.block,
+                    "vault_rerun": reading.rerun(),
+                }
+    else:
+        assert move.market_id is not None
+        source: Source | None
+        if desk.live is not None and desk.reachable(move.chain_id):
+            try:
+                done = desk.live.assess(move.chain_id, move.market_id, now)
+            except (RpcError, LookupError, ValueError, OSError) as exc:
+                source, failure = None, f"the live assessment failed: {exc}"
+            else:
+                data = done.report.model_dump(mode="json")
+                strings |= chain_strings(data)
+                source, failure = Source(data, live=True), ""
+        else:
+            source = stored(move.chain_id, move.market_id)
+            failure = (
+                f"market {move.market_id} on chain {move.chain_id} has no approved report "
+                "and no RPC URL is configured to read it"
+            )
+        if source is None:
+            result = unavailable(failure)
+        else:
+            result = check_market_move(move, mandate, source, desk.alerts, now).to_json()
+    result["mandate"] = "set by the operator" if desk.mandate else "the strict defaults"
+    return result, strings
+
+
+def _check_move(desk: Desk, arguments: dict[str, Any]) -> tuple[Any, frozenset[str]]:
+    market_id, vault = arguments.get("market_id"), arguments.get("vault")
+    if (market_id is None) == (vault is None):
+        raise ToolError("give exactly one of market_id and vault")
+    try:
+        move = Move(
+            chain_id=arguments["chain_id"],
+            action=arguments["action"],
+            market_id=market_id,
+            vault=vault,
+            amount=int(arguments["amount"]),
+            collateral=int(arguments.get("collateral", "0")),
+            debt=int(arguments.get("debt", "0")),
+            purpose=arguments.get("purpose"),
+        )
+    except ValidationError as exc:
+        problems = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
+        raise ToolError(f"the move is not valid: {problems}") from exc
+    result, strings = check_move(desk, move)
+    # The agent's own text is no more trusted than a token symbol.
+    return result, strings | ({move.purpose} if move.purpose else frozenset())
+
+
 def _strings(entries: list[Entry]) -> frozenset[str]:
     return frozenset().union(*(entry.strings for entry in entries))
 
@@ -653,6 +805,7 @@ _HANDLERS: dict[str, Callable[[Desk, dict[str, Any]], tuple[Any, frozenset[str]]
     "read_market": _read_market,
     "read_vault": _read_vault,
     "assess_market": _assess_market,
+    "check_move": _check_move,
 }
 
 

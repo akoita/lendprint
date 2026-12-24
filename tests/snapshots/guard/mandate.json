@@ -1,0 +1,15 @@
+{
+  "mandate_version": "1",
+  "actions": ["deposit", "borrow"],
+  "chains": [1],
+  "assets": ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"],
+  "max_amount": {"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": 250000000000},
+  "max_share_of_liquidity_bps": 1000,
+  "max_loss_bps": 500,
+  "loss_sale_size_bps": 100,
+  "min_health_factor": "1.5",
+  "go_up_to": "low",
+  "stop_at": "high",
+  "max_report_age_hours": 168,
+  "alert_window_hours": 168
+}
