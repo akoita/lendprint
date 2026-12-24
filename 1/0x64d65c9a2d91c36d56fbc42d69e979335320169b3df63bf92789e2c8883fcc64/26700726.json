@@ -1,0 +1,5229 @@
+{
+  "approval": null,
+  "block": 26700726,
+  "chain_id": 1,
+  "check_versions": {
+    "backing": "1.0.0",
+    "control": "1.2.0",
+    "exit": "1.2.0",
+    "liveness": "1.1.0",
+    "oracle": "1.3.0",
+    "supply": "1.0.0"
+  },
+  "checks": {
+    "collateral_backing": {
+      "backing": "read",
+      "backing_block": 26700726,
+      "check_version": "1.0.0",
+      "complete": true,
+      "depth": 0,
+      "layers": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "bridges": [],
+          "kind": "end",
+          "rate": null,
+          "rate_call": null,
+          "symbol": "cbBTC",
+          "via": null
+        }
+      ],
+      "symbol": "cbBTC",
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "collateral_control": {
+      "check_version": "1.2.0",
+      "control": "read",
+      "control_block": 26700726,
+      "controllers": [
+        {
+          "delay_seconds": null,
+          "ends_at": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+          "ends_at_kind": "eoa",
+          "holder": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+          "on": null,
+          "path": [
+            "account with no code 0x42d90b3faf2287475cdc863706bd7cc3e938c2af"
+          ],
+          "power": "upgrade",
+          "role": "proxy_admin",
+          "signers": null,
+          "threshold": null
+        },
+        {
+          "delay_seconds": null,
+          "ends_at": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+          "ends_at_kind": "eoa",
+          "holder": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+          "on": null,
+          "path": [
+            "account with no code 0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f"
+          ],
+          "power": "admin",
+          "role": "owner",
+          "signers": null,
+          "threshold": null
+        },
+        {
+          "delay_seconds": null,
+          "ends_at": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+          "ends_at_kind": "eoa",
+          "holder": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+          "on": null,
+          "path": [
+            "account with no code 0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3"
+          ],
+          "power": "mint",
+          "role": "master_minter",
+          "signers": null,
+          "threshold": null
+        },
+        {
+          "delay_seconds": null,
+          "ends_at": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+          "ends_at_kind": "eoa",
+          "holder": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+          "on": null,
+          "path": [
+            "account with no code 0x7399168043b684b57f198c42fc31558467cf2d6a"
+          ],
+          "power": "freeze",
+          "role": "pauser",
+          "signers": null,
+          "threshold": null
+        },
+        {
+          "delay_seconds": null,
+          "ends_at": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+          "ends_at_kind": "eoa",
+          "holder": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+          "on": null,
+          "path": [
+            "account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af"
+          ],
+          "power": "freeze",
+          "role": "blacklister",
+          "signers": null,
+          "threshold": null
+        },
+        {
+          "delay_seconds": null,
+          "ends_at": "0x0000000000000000000000000000000000000000",
+          "ends_at_kind": "zero",
+          "holder": "0x0000000000000000000000000000000000000000",
+          "on": null,
+          "path": [
+            "zero address 0x0000000000000000000000000000000000000000"
+          ],
+          "power": "other",
+          "role": "rescuer",
+          "signers": null,
+          "threshold": null
+        }
+      ],
+      "proxy": "zeppelinos",
+      "symbol": "cbBTC",
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "collateral_supply": {
+      "burned": "0",
+      "burns": 0,
+      "check_version": "1.0.0",
+      "largest_mint_bps": 19,
+      "minted": "10921111710",
+      "mints": 1,
+      "net_change_bps": 19,
+      "supply": "read",
+      "supply_block": 26700726,
+      "symbol": "cbBTC",
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "total_supply": "5585370660089",
+      "window_seconds": 86340
+    },
+    "exit": {
+      "available_liquidity": "28704031671480",
+      "check_version": "1.2.0",
+      "liquidation_incentive_bps": 438,
+      "positions": [],
+      "quote_block": 26700726,
+      "sales": [
+        {
+          "amount_in": "462288149",
+          "amount_out": "222276488473",
+          "debt_repaid": "214805779765",
+          "oracle_value": "224223152156",
+          "pools": [
+            "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+            "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+          ],
+          "repays": true,
+          "shortfall_bps": 86,
+          "size_bps": 10
+        },
+        {
+          "amount_in": "4622881496",
+          "amount_out": "2088360122223",
+          "debt_repaid": "2148057797654",
+          "oracle_value": "2242231521560",
+          "pools": [
+            "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+            "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+          ],
+          "repays": false,
+          "shortfall_bps": 686,
+          "size_bps": 100
+        },
+        {
+          "amount_in": "46228814968",
+          "amount_out": "2751389622283",
+          "debt_repaid": "21480577976549",
+          "oracle_value": "22422315215605",
+          "pools": [
+            "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+            "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35"
+          ],
+          "repays": false,
+          "shortfall_bps": 8772,
+          "size_bps": 1000
+        }
+      ],
+      "total_borrow_assets": "224223152156053",
+      "total_supply_assets": "252927183827533",
+      "utilization_bps": 8865,
+      "vaults_supplied": 0
+    },
+    "feed_liveness": {
+      "check_version": "1.1.0",
+      "feeds": [
+        {
+          "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+          "age_seconds": 312,
+          "complete": true,
+          "covered_seconds": 1207800,
+          "description": "BTC / USD",
+          "history": "read",
+          "history_block": 26700726,
+          "longest_gap_seconds": 3696,
+          "median_gap_seconds": 2040,
+          "role": "base_feed_1",
+          "rounds": 573,
+          "source": "/oracle/feeds/0"
+        }
+      ],
+      "oracle": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+      "staleness_guard": "none"
+    },
+    "oracle_source": {
+      "check_version": "1.3.0",
+      "classification": "market_price",
+      "legs": [
+        {
+          "category": "market_price",
+          "pair": [
+            "BTC",
+            "USD"
+          ],
+          "reason": "Chainlink proxy for a trading pair: 'BTC / USD'",
+          "role": "base_feed_1",
+          "source": "/oracle/feeds/0"
+        }
+      ],
+      "oracle": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a"
+    }
+  },
+  "collateral": "cbBTC",
+  "disclaimer": "Automated analysis of public chain state at one block. It can be wrong, incomplete or out of date. It is not financial, legal or investment advice.",
+  "documents": {
+    "backing": {
+      "block": 26700726,
+      "chain_id": 1,
+      "cycle": null,
+      "kind": "token_backing",
+      "layers": [
+        {
+          "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "bridges": [],
+          "decimals": 8,
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "totalSupply()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000005147208bcf9"
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "SY()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "yieldToken()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "asset()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "stETH()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "eETH()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "underlying()",
+              "error": "reverted: eth_call: execution reverted",
+              "kind": "eth_call",
+              "raw": null
+            }
+          ],
+          "expiry": null,
+          "kind": "end",
+          "morpho_markets": null,
+          "rate": null,
+          "rate_call": null,
+          "symbol": "cbBTC",
+          "total_assets": null,
+          "total_supply": "5585370660089",
+          "underlying": null,
+          "via": null
+        }
+      ],
+      "schema_version": "1.10.0",
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "truncated": false
+    },
+    "control": {
+      "block": 26700726,
+      "chain_id": 1,
+      "controllers": [
+        {
+          "account": {
+            "address": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [
+              {
+                "address": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+                "args": [],
+                "call": "eth_getCode",
+                "error": "no code: not a contract",
+                "kind": "code",
+                "raw": null
+              }
+            ],
+            "kind": "eoa",
+            "modules": null,
+            "modules_complete": null,
+            "note": null,
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x00000000000000000000000042d90b3faf2287475cdc863706bd7cc3e938c2af"
+            }
+          ],
+          "on": null,
+          "power": "upgrade",
+          "role": "proxy_admin"
+        },
+        {
+          "account": {
+            "address": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [
+              {
+                "address": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+                "args": [],
+                "call": "eth_getCode",
+                "error": "no code: not a contract",
+                "kind": "code",
+                "raw": null
+              }
+            ],
+            "kind": "eoa",
+            "modules": null,
+            "modules_complete": null,
+            "note": null,
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "owner()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000bbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f"
+            }
+          ],
+          "on": null,
+          "power": "admin",
+          "role": "owner"
+        },
+        {
+          "account": {
+            "address": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [
+              {
+                "address": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+                "args": [],
+                "call": "eth_getCode",
+                "error": "no code: not a contract",
+                "kind": "code",
+                "raw": null
+              }
+            ],
+            "kind": "eoa",
+            "modules": null,
+            "modules_complete": null,
+            "note": null,
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "masterMinter()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000002b5b99d0096a1ae5641f5041f780a33d004fc1d3"
+            }
+          ],
+          "on": null,
+          "power": "mint",
+          "role": "master_minter"
+        },
+        {
+          "account": {
+            "address": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [
+              {
+                "address": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+                "args": [],
+                "call": "eth_getCode",
+                "error": "no code: not a contract",
+                "kind": "code",
+                "raw": null
+              }
+            ],
+            "kind": "eoa",
+            "modules": null,
+            "modules_complete": null,
+            "note": null,
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "pauser()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000007399168043b684b57f198c42fc31558467cf2d6a"
+            }
+          ],
+          "on": null,
+          "power": "freeze",
+          "role": "pauser"
+        },
+        {
+          "account": {
+            "address": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [
+              {
+                "address": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+                "args": [],
+                "call": "eth_getCode",
+                "error": "no code: not a contract",
+                "kind": "code",
+                "raw": null
+              }
+            ],
+            "kind": "eoa",
+            "modules": null,
+            "modules_complete": null,
+            "note": null,
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "blacklister()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000005130bf38bf5342aa06cc79b8cc198cce832b01af"
+            }
+          ],
+          "on": null,
+          "power": "freeze",
+          "role": "blacklister"
+        },
+        {
+          "account": {
+            "address": "0x0000000000000000000000000000000000000000",
+            "controlled_by": null,
+            "delay_seconds": null,
+            "evidence": [],
+            "kind": "zero",
+            "modules": null,
+            "modules_complete": null,
+            "note": "the zero address: nobody holds it",
+            "owners": null,
+            "threshold": null,
+            "version": null
+          },
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "rescuer()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "on": null,
+          "power": "other",
+          "role": "rescuer"
+        }
+      ],
+      "incomplete": [],
+      "kind": "token_control",
+      "not_found": [
+        "defaultAdmin()",
+        "authority()",
+        "minter()",
+        "supplyController()",
+        "getRoleMemberCount(bytes32)"
+      ],
+      "proxy": {
+        "admin": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x00000000000000000000000042d90b3faf2287475cdc863706bd7cc3e938c2af"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af"
+        },
+        "implementation": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+              "error": null,
+              "kind": "storage",
+              "raw": "0x0000000000000000000000007458bfdc30034eb860b265e6068121d18fa5aa72"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x7458bfdc30034eb860b265e6068121d18fa5aa72"
+        },
+        "kind": "zeppelinos"
+      },
+      "role_events": null,
+      "schema_version": "1.10.0",
+      "symbol": {
+        "evidence": [
+          {
+            "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+            "args": [],
+            "call": "symbol()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "cbBTC"
+      },
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    "histories": {
+      "0xf4030086522a5beea4988f8ca5b36dbc97bee88c": {
+        "block": 26700726,
+        "block_timestamp": 1798121243,
+        "chain_id": 1,
+        "complete": true,
+        "description": {
+          "evidence": [
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [],
+              "call": "description()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009425443202f205553440000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "BTC / USD"
+        },
+        "feed": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+        "kind": "feed_history",
+        "latest_round": {
+          "evidence": [
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006e61000000000000000000000000000000000000000000000000000004694bcdc1f6000000000000000000000000000000000000000000000000000000006b2d25d5000000000000000000000000000000000000000000000000000000006b2d25e30000000000000000000000000000000000000000000000070000000000006e61"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": {
+            "answer": "4850289852918",
+            "answered_in_round": "129127208515966889569",
+            "round_id": "129127208515966889569",
+            "started_at": 1798120917,
+            "updated_at": 1798120931
+          }
+        },
+        "missing_rounds": 0,
+        "rounds": {
+          "evidence": [
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888997",
+                "129127208515966889569"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": null
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [],
+              "call": "latestRoundData()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006e61000000000000000000000000000000000000000000000000000004694bcdc1f6000000000000000000000000000000000000000000000000000000006b2d25d5000000000000000000000000000000000000000000000000000000006b2d25e30000000000000000000000000000000000000000000000070000000000006e61"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966889568"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006e600000000000000000000000000000000000000000000000000000046bc06f082e000000000000000000000000000000000000000000000000000000006b2d17a0000000000000000000000000000000000000000000000000000000006b2d17c70000000000000000000000000000000000000000000000070000000000006e60"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966884570"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000005ada000000000000000000000000000000000000000000000000000005d5248e96d5000000000000000000000000000000000000000000000000000000006a7c523a000000000000000000000000000000000000000000000000000000006a7c52530000000000000000000000000000000000000000000000070000000000005ada"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966887069"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000007000000000000649d000000000000000000000000000000000000000000000000000006eb42eed699000000000000000000000000000000000000000000000000000000006aeccb1d000000000000000000000000000000000000000000000000000000006aeccb33000000000000000000000000000000000000000000000007000000000000649d"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888319"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000007000000000000697f000000000000000000000000000000000000000000000000000004bb8b17ec56000000000000000000000000000000000000000000000000000000006b122f4e000000000000000000000000000000000000000000000000000000006b122f67000000000000000000000000000000000000000000000007000000000000697f"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888944"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006bf0000000000000000000000000000000000000000000000000000004947d02b3c0000000000000000000000000000000000000000000000000000000006b19a624000000000000000000000000000000000000000000000000000000006b19a6370000000000000000000000000000000000000000000000070000000000006bf0"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966889256"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006d28000000000000000000000000000000000000000000000000000004027add89ba000000000000000000000000000000000000000000000000000000006b230221000000000000000000000000000000000000000000000000000000006b23022f0000000000000000000000000000000000000000000000070000000000006d28"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966889100"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c8c00000000000000000000000000000000000000000000000000000452a1d63740000000000000000000000000000000000000000000000000000000006b1e8a0b000000000000000000000000000000000000000000000000000000006b1e8a1b0000000000000000000000000000000000000000000000070000000000006c8c"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966889022"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c3e000000000000000000000000000000000000000000000000000004420ad3b800000000000000000000000000000000000000000000000000000000006b1b645c000000000000000000000000000000000000000000000000000000006b1b64770000000000000000000000000000000000000000000000070000000000006c3e"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888983"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c170000000000000000000000000000000000000000000000000000046dda12e950000000000000000000000000000000000000000000000000000000006b1a46df000000000000000000000000000000000000000000000000000000006b1a46f30000000000000000000000000000000000000000000000070000000000006c17"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966889002"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c2a00000000000000000000000000000000000000000000000000000458eacf2a50000000000000000000000000000000000000000000000000000000006b1ac15c000000000000000000000000000000000000000000000000000000006b1ac17b0000000000000000000000000000000000000000000000070000000000006c2a"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888992"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c2000000000000000000000000000000000000000000000000000000462889e93c0000000000000000000000000000000000000000000000000000000006b1a96bd000000000000000000000000000000000000000000000000000000006b1a96d30000000000000000000000000000000000000000000000070000000000006c20"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888997"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c250000000000000000000000000000000000000000000000000000046cf8042400000000000000000000000000000000000000000000000000000000006b1ab7bf000000000000000000000000000000000000000000000000000000006b1ab7eb0000000000000000000000000000000000000000000000070000000000006c25"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888994"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c220000000000000000000000000000000000000000000000000000046553f9508f000000000000000000000000000000000000000000000000000000006b1aa3e4000000000000000000000000000000000000000000000000000000006b1aa3f30000000000000000000000000000000000000000000000070000000000006c22"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888995"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c230000000000000000000000000000000000000000000000000000045f0ea20411000000000000000000000000000000000000000000000000000000006b1aa9c6000000000000000000000000000000000000000000000000000000006b1aa9db0000000000000000000000000000000000000000000000070000000000006c23"
+            },
+            {
+              "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+              "args": [
+                "129127208515966888996"
+              ],
+              "call": "getRoundData(uint80)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000070000000000006c24000000000000000000000000000000000000000000000000000004653960a20f000000000000000000000000000000000000000000000000000000006b1ab165000000000000000000000000000000000000000000000000000000006b1ab17f0000000000000000000000000000000000000000000000070000000000006c24"
+            }
+          ],
+          "reason": "every round id from 129127208515966888997 to 129127208515966889569, read with getRoundData(uint80)",
+          "status": "ok",
+          "value": [
+            {
+              "answer": "4866064000000",
+              "round_id": "129127208515966888997",
+              "updated_at": 1796913131
+            },
+            {
+              "answer": "4840536700000",
+              "round_id": "129127208515966888998",
+              "updated_at": 1796913227
+            },
+            {
+              "answer": "4816000000000",
+              "round_id": "129127208515966888999",
+              "updated_at": 1796913323
+            },
+            {
+              "answer": "4780893000000",
+              "round_id": "129127208515966889000",
+              "updated_at": 1796914787
+            },
+            {
+              "answer": "4751854000000",
+              "round_id": "129127208515966889001",
+              "updated_at": 1796915003
+            },
+            {
+              "answer": "4779943078480",
+              "round_id": "129127208515966889002",
+              "updated_at": 1796915579
+            },
+            {
+              "answer": "4753619082252",
+              "round_id": "129127208515966889003",
+              "updated_at": 1796916323
+            },
+            {
+              "answer": "4724127000000",
+              "round_id": "129127208515966889004",
+              "updated_at": 1796918339
+            },
+            {
+              "answer": "4750171100000",
+              "round_id": "129127208515966889005",
+              "updated_at": 1796919443
+            },
+            {
+              "answer": "4760599000000",
+              "round_id": "129127208515966889006",
+              "updated_at": 1796923055
+            },
+            {
+              "answer": "4756190844498",
+              "round_id": "129127208515966889007",
+              "updated_at": 1796926667
+            },
+            {
+              "answer": "4743660000000",
+              "round_id": "129127208515966889008",
+              "updated_at": 1796930303
+            },
+            {
+              "answer": "4753406893541",
+              "round_id": "129127208515966889009",
+              "updated_at": 1796933951
+            },
+            {
+              "answer": "4726943000000",
+              "round_id": "129127208515966889010",
+              "updated_at": 1796935931
+            },
+            {
+              "answer": "4750916073557",
+              "round_id": "129127208515966889011",
+              "updated_at": 1796938583
+            },
+            {
+              "answer": "4726669109758",
+              "round_id": "129127208515966889012",
+              "updated_at": 1796939579
+            },
+            {
+              "answer": "4702467000000",
+              "round_id": "129127208515966889013",
+              "updated_at": 1796942723
+            },
+            {
+              "answer": "4676870000000",
+              "round_id": "129127208515966889014",
+              "updated_at": 1796943779
+            },
+            {
+              "answer": "4701116217105",
+              "round_id": "129127208515966889015",
+              "updated_at": 1796944139
+            },
+            {
+              "answer": "4684738622336",
+              "round_id": "129127208515966889016",
+              "updated_at": 1796947763
+            },
+            {
+              "answer": "4708217446611",
+              "round_id": "129127208515966889017",
+              "updated_at": 1796949719
+            },
+            {
+              "answer": "4735056964422",
+              "round_id": "129127208515966889018",
+              "updated_at": 1796950679
+            },
+            {
+              "answer": "4707059959933",
+              "round_id": "129127208515966889019",
+              "updated_at": 1796953619
+            },
+            {
+              "answer": "4682083645630",
+              "round_id": "129127208515966889020",
+              "updated_at": 1796955011
+            },
+            {
+              "answer": "4705735000000",
+              "round_id": "129127208515966889021",
+              "updated_at": 1796955431
+            },
+            {
+              "answer": "4681696000000",
+              "round_id": "129127208515966889022",
+              "updated_at": 1796957303
+            },
+            {
+              "answer": "4641947000000",
+              "round_id": "129127208515966889023",
+              "updated_at": 1796958083
+            },
+            {
+              "answer": "4665724000000",
+              "round_id": "129127208515966889024",
+              "updated_at": 1796958491
+            },
+            {
+              "answer": "4671271000000",
+              "round_id": "129127208515966889025",
+              "updated_at": 1796962103
+            },
+            {
+              "answer": "4695534000000",
+              "round_id": "129127208515966889026",
+              "updated_at": 1796962535
+            },
+            {
+              "answer": "4669272500000",
+              "round_id": "129127208515966889027",
+              "updated_at": 1796964467
+            },
+            {
+              "answer": "4662528062364",
+              "round_id": "129127208515966889028",
+              "updated_at": 1796968103
+            },
+            {
+              "answer": "4688331000000",
+              "round_id": "129127208515966889029",
+              "updated_at": 1796971571
+            },
+            {
+              "answer": "4662093205147",
+              "round_id": "129127208515966889030",
+              "updated_at": 1796974511
+            },
+            {
+              "answer": "4635875389209",
+              "round_id": "129127208515966889031",
+              "updated_at": 1796975399
+            },
+            {
+              "answer": "4661720000000",
+              "round_id": "129127208515966889032",
+              "updated_at": 1796977919
+            },
+            {
+              "answer": "4637277000000",
+              "round_id": "129127208515966889033",
+              "updated_at": 1796980019
+            },
+            {
+              "answer": "4662764700000",
+              "round_id": "129127208515966889034",
+              "updated_at": 1796980763
+            },
+            {
+              "answer": "4690199700000",
+              "round_id": "129127208515966889035",
+              "updated_at": 1796983355
+            },
+            {
+              "answer": "4677796000000",
+              "round_id": "129127208515966889036",
+              "updated_at": 1796986979
+            },
+            {
+              "answer": "4701918000000",
+              "round_id": "129127208515966889037",
+              "updated_at": 1796988011
+            },
+            {
+              "answer": "4685777000000",
+              "round_id": "129127208515966889038",
+              "updated_at": 1796991635
+            },
+            {
+              "answer": "4661198410592",
+              "round_id": "129127208515966889039",
+              "updated_at": 1796994095
+            },
+            {
+              "answer": "4649409900000",
+              "round_id": "129127208515966889040",
+              "updated_at": 1796997707
+            },
+            {
+              "answer": "4625260000000",
+              "round_id": "129127208515966889041",
+              "updated_at": 1796999831
+            },
+            {
+              "answer": "4599264000000",
+              "round_id": "129127208515966889042",
+              "updated_at": 1797000047
+            },
+            {
+              "answer": "4571871525139",
+              "round_id": "129127208515966889043",
+              "updated_at": 1797001031
+            },
+            {
+              "answer": "4595993240227",
+              "round_id": "129127208515966889044",
+              "updated_at": 1797002363
+            },
+            {
+              "answer": "4622562000000",
+              "round_id": "129127208515966889045",
+              "updated_at": 1797002675
+            },
+            {
+              "answer": "4647083185672",
+              "round_id": "129127208515966889046",
+              "updated_at": 1797003407
+            },
+            {
+              "answer": "4683245000000",
+              "round_id": "129127208515966889047",
+              "updated_at": 1797004451
+            },
+            {
+              "answer": "4659142313427",
+              "round_id": "129127208515966889048",
+              "updated_at": 1797005063
+            },
+            {
+              "answer": "4686405759653",
+              "round_id": "129127208515966889049",
+              "updated_at": 1797006263
+            },
+            {
+              "answer": "4660779117087",
+              "round_id": "129127208515966889050",
+              "updated_at": 1797007043
+            },
+            {
+              "answer": "4684214000000",
+              "round_id": "129127208515966889051",
+              "updated_at": 1797008819
+            },
+            {
+              "answer": "4692169668653",
+              "round_id": "129127208515966889052",
+              "updated_at": 1797012455
+            },
+            {
+              "answer": "4679867653419",
+              "round_id": "129127208515966889053",
+              "updated_at": 1797016055
+            },
+            {
+              "answer": "4654964148540",
+              "round_id": "129127208515966889054",
+              "updated_at": 1797018935
+            },
+            {
+              "answer": "4654295603866",
+              "round_id": "129127208515966889055",
+              "updated_at": 1797022559
+            },
+            {
+              "answer": "4669329234895",
+              "round_id": "129127208515966889056",
+              "updated_at": 1797026183
+            },
+            {
+              "answer": "4683488084473",
+              "round_id": "129127208515966889057",
+              "updated_at": 1797029819
+            },
+            {
+              "answer": "4694269200000",
+              "round_id": "129127208515966889058",
+              "updated_at": 1797033431
+            },
+            {
+              "answer": "4721176415698",
+              "round_id": "129127208515966889059",
+              "updated_at": 1797034007
+            },
+            {
+              "answer": "4733993000000",
+              "round_id": "129127208515966889060",
+              "updated_at": 1797037631
+            },
+            {
+              "answer": "4755233700000",
+              "round_id": "129127208515966889061",
+              "updated_at": 1797041279
+            },
+            {
+              "answer": "4741909422136",
+              "round_id": "129127208515966889062",
+              "updated_at": 1797044903
+            },
+            {
+              "answer": "4752284000000",
+              "round_id": "129127208515966889063",
+              "updated_at": 1797048539
+            },
+            {
+              "answer": "4762762400000",
+              "round_id": "129127208515966889064",
+              "updated_at": 1797052235
+            },
+            {
+              "answer": "4749999000000",
+              "round_id": "129127208515966889065",
+              "updated_at": 1797055931
+            },
+            {
+              "answer": "4756911521669",
+              "round_id": "129127208515966889066",
+              "updated_at": 1797059543
+            },
+            {
+              "answer": "4749774000000",
+              "round_id": "129127208515966889067",
+              "updated_at": 1797063155
+            },
+            {
+              "answer": "4771907900000",
+              "round_id": "129127208515966889068",
+              "updated_at": 1797066791
+            },
+            {
+              "answer": "4764730251425",
+              "round_id": "129127208515966889069",
+              "updated_at": 1797070415
+            },
+            {
+              "answer": "4774524526450",
+              "round_id": "129127208515966889070",
+              "updated_at": 1797074027
+            },
+            {
+              "answer": "4767239649667",
+              "round_id": "129127208515966889071",
+              "updated_at": 1797077627
+            },
+            {
+              "answer": "4770372624301",
+              "round_id": "129127208515966889072",
+              "updated_at": 1797081239
+            },
+            {
+              "answer": "4795851200000",
+              "round_id": "129127208515966889073",
+              "updated_at": 1797082379
+            },
+            {
+              "answer": "4804527400000",
+              "round_id": "129127208515966889074",
+              "updated_at": 1797086015
+            },
+            {
+              "answer": "4812000134118",
+              "round_id": "129127208515966889075",
+              "updated_at": 1797089651
+            },
+            {
+              "answer": "4815925821959",
+              "round_id": "129127208515966889076",
+              "updated_at": 1797093275
+            },
+            {
+              "answer": "4788631000000",
+              "round_id": "129127208515966889077",
+              "updated_at": 1797095087
+            },
+            {
+              "answer": "4785616979390",
+              "round_id": "129127208515966889078",
+              "updated_at": 1797098723
+            },
+            {
+              "answer": "4767524057078",
+              "round_id": "129127208515966889079",
+              "updated_at": 1797102347
+            },
+            {
+              "answer": "4777289804678",
+              "round_id": "129127208515966889080",
+              "updated_at": 1797105947
+            },
+            {
+              "answer": "4782931368655",
+              "round_id": "129127208515966889081",
+              "updated_at": 1797109559
+            },
+            {
+              "answer": "4807289340253",
+              "round_id": "129127208515966889082",
+              "updated_at": 1797111911
+            },
+            {
+              "answer": "4805654200000",
+              "round_id": "129127208515966889083",
+              "updated_at": 1797115523
+            },
+            {
+              "answer": "4779856300000",
+              "round_id": "129127208515966889084",
+              "updated_at": 1797117023
+            },
+            {
+              "answer": "4747747255436",
+              "round_id": "129127208515966889085",
+              "updated_at": 1797117275
+            },
+            {
+              "answer": "4763476925824",
+              "round_id": "129127208515966889086",
+              "updated_at": 1797120899
+            },
+            {
+              "answer": "4776642630572",
+              "round_id": "129127208515966889087",
+              "updated_at": 1797124535
+            },
+            {
+              "answer": "4789795584140",
+              "round_id": "129127208515966889088",
+              "updated_at": 1797128171
+            },
+            {
+              "answer": "4798791200000",
+              "round_id": "129127208515966889089",
+              "updated_at": 1797131795
+            },
+            {
+              "answer": "4796393000000",
+              "round_id": "129127208515966889090",
+              "updated_at": 1797135431
+            },
+            {
+              "answer": "4849669275591",
+              "round_id": "129127208515966889091",
+              "updated_at": 1797138131
+            },
+            {
+              "answer": "4845253517626",
+              "round_id": "129127208515966889092",
+              "updated_at": 1797141743
+            },
+            {
+              "answer": "4834908000000",
+              "round_id": "129127208515966889093",
+              "updated_at": 1797145379
+            },
+            {
+              "answer": "4861922982319",
+              "round_id": "129127208515966889094",
+              "updated_at": 1797147875
+            },
+            {
+              "answer": "4836862000000",
+              "round_id": "129127208515966889095",
+              "updated_at": 1797150191
+            },
+            {
+              "answer": "4825749509858",
+              "round_id": "129127208515966889096",
+              "updated_at": 1797153815
+            },
+            {
+              "answer": "4801364449414",
+              "round_id": "129127208515966889097",
+              "updated_at": 1797156395
+            },
+            {
+              "answer": "4770483000000",
+              "round_id": "129127208515966889098",
+              "updated_at": 1797158051
+            },
+            {
+              "answer": "4779148702030",
+              "round_id": "129127208515966889099",
+              "updated_at": 1797161723
+            },
+            {
+              "answer": "4752949000000",
+              "round_id": "129127208515966889100",
+              "updated_at": 1797163547
+            },
+            {
+              "answer": "4778908593191",
+              "round_id": "129127208515966889101",
+              "updated_at": 1797166883
+            },
+            {
+              "answer": "4806179544679",
+              "round_id": "129127208515966889102",
+              "updated_at": 1797169739
+            },
+            {
+              "answer": "4781548200000",
+              "round_id": "129127208515966889103",
+              "updated_at": 1797170255
+            },
+            {
+              "answer": "4791036400000",
+              "round_id": "129127208515966889104",
+              "updated_at": 1797173891
+            },
+            {
+              "answer": "4781245968934",
+              "round_id": "129127208515966889105",
+              "updated_at": 1797177527
+            },
+            {
+              "answer": "4755719992113",
+              "round_id": "129127208515966889106",
+              "updated_at": 1797179987
+            },
+            {
+              "answer": "4781694947611",
+              "round_id": "129127208515966889107",
+              "updated_at": 1797182759
+            },
+            {
+              "answer": "4809103463749",
+              "round_id": "129127208515966889108",
+              "updated_at": 1797186251
+            },
+            {
+              "answer": "4789664784328",
+              "round_id": "129127208515966889109",
+              "updated_at": 1797189875
+            },
+            {
+              "answer": "4798932384134",
+              "round_id": "129127208515966889110",
+              "updated_at": 1797193511
+            },
+            {
+              "answer": "4791582000000",
+              "round_id": "129127208515966889111",
+              "updated_at": 1797197159
+            },
+            {
+              "answer": "4766712860995",
+              "round_id": "129127208515966889112",
+              "updated_at": 1797200147
+            },
+            {
+              "answer": "4797381000000",
+              "round_id": "129127208515966889113",
+              "updated_at": 1797203039
+            },
+            {
+              "answer": "4771703200000",
+              "round_id": "129127208515966889114",
+              "updated_at": 1797203783
+            },
+            {
+              "answer": "4775987874444",
+              "round_id": "129127208515966889115",
+              "updated_at": 1797207431
+            },
+            {
+              "answer": "4749212589844",
+              "round_id": "129127208515966889116",
+              "updated_at": 1797210755
+            },
+            {
+              "answer": "4721494000000",
+              "round_id": "129127208515966889117",
+              "updated_at": 1797213047
+            },
+            {
+              "answer": "4748210700000",
+              "round_id": "129127208515966889118",
+              "updated_at": 1797214763
+            },
+            {
+              "answer": "4779107981230",
+              "round_id": "129127208515966889119",
+              "updated_at": 1797215015
+            },
+            {
+              "answer": "4753191400000",
+              "round_id": "129127208515966889120",
+              "updated_at": 1797217475
+            },
+            {
+              "answer": "4727669391313",
+              "round_id": "129127208515966889121",
+              "updated_at": 1797218879
+            },
+            {
+              "answer": "4721572194272",
+              "round_id": "129127208515966889122",
+              "updated_at": 1797222491
+            },
+            {
+              "answer": "4730654126162",
+              "round_id": "129127208515966889123",
+              "updated_at": 1797226103
+            },
+            {
+              "answer": "4756742000000",
+              "round_id": "129127208515966889124",
+              "updated_at": 1797228239
+            },
+            {
+              "answer": "4743299304884",
+              "round_id": "129127208515966889125",
+              "updated_at": 1797231875
+            },
+            {
+              "answer": "4732427300000",
+              "round_id": "129127208515966889126",
+              "updated_at": 1797235511
+            },
+            {
+              "answer": "4706968000000",
+              "round_id": "129127208515966889127",
+              "updated_at": 1797236807
+            },
+            {
+              "answer": "4682828926463",
+              "round_id": "129127208515966889128",
+              "updated_at": 1797239183
+            },
+            {
+              "answer": "4685360771387",
+              "round_id": "129127208515966889129",
+              "updated_at": 1797242819
+            },
+            {
+              "answer": "4694621554266",
+              "round_id": "129127208515966889130",
+              "updated_at": 1797246455
+            },
+            {
+              "answer": "4669637236272",
+              "round_id": "129127208515966889131",
+              "updated_at": 1797248579
+            },
+            {
+              "answer": "4693541689617",
+              "round_id": "129127208515966889132",
+              "updated_at": 1797249395
+            },
+            {
+              "answer": "4679515393068",
+              "round_id": "129127208515966889133",
+              "updated_at": 1797253007
+            },
+            {
+              "answer": "4703029611464",
+              "round_id": "129127208515966889134",
+              "updated_at": 1797256259
+            },
+            {
+              "answer": "4679287013532",
+              "round_id": "129127208515966889135",
+              "updated_at": 1797257003
+            },
+            {
+              "answer": "4690544803793",
+              "round_id": "129127208515966889136",
+              "updated_at": 1797260639
+            },
+            {
+              "answer": "4716720000000",
+              "round_id": "129127208515966889137",
+              "updated_at": 1797261479
+            },
+            {
+              "answer": "4691052056012",
+              "round_id": "129127208515966889138",
+              "updated_at": 1797263555
+            },
+            {
+              "answer": "4714924055219",
+              "round_id": "129127208515966889139",
+              "updated_at": 1797264467
+            },
+            {
+              "answer": "4689756600000",
+              "round_id": "129127208515966889140",
+              "updated_at": 1797266039
+            },
+            {
+              "answer": "4665417000000",
+              "round_id": "129127208515966889141",
+              "updated_at": 1797266819
+            },
+            {
+              "answer": "4675192441000",
+              "round_id": "129127208515966889142",
+              "updated_at": 1797270431
+            },
+            {
+              "answer": "4651230527475",
+              "round_id": "129127208515966889143",
+              "updated_at": 1797271091
+            },
+            {
+              "answer": "4674664909771",
+              "round_id": "129127208515966889144",
+              "updated_at": 1797273695
+            },
+            {
+              "answer": "4675647519926",
+              "round_id": "129127208515966889145",
+              "updated_at": 1797277307
+            },
+            {
+              "answer": "4651715074111",
+              "round_id": "129127208515966889146",
+              "updated_at": 1797279515
+            },
+            {
+              "answer": "4622373000000",
+              "round_id": "129127208515966889147",
+              "updated_at": 1797282143
+            },
+            {
+              "answer": "4646064828195",
+              "round_id": "129127208515966889148",
+              "updated_at": 1797284999
+            },
+            {
+              "answer": "4621808957164",
+              "round_id": "129127208515966889149",
+              "updated_at": 1797287579
+            },
+            {
+              "answer": "4576085735170",
+              "round_id": "129127208515966889150",
+              "updated_at": 1797287687
+            },
+            {
+              "answer": "4551654051962",
+              "round_id": "129127208515966889151",
+              "updated_at": 1797288395
+            },
+            {
+              "answer": "4527626000000",
+              "round_id": "129127208515966889152",
+              "updated_at": 1797288455
+            },
+            {
+              "answer": "4550531788490",
+              "round_id": "129127208515966889153",
+              "updated_at": 1797290471
+            },
+            {
+              "answer": "4576339111820",
+              "round_id": "129127208515966889154",
+              "updated_at": 1797291971
+            },
+            {
+              "answer": "4566873000000",
+              "round_id": "129127208515966889155",
+              "updated_at": 1797295595
+            },
+            {
+              "answer": "4557393786440",
+              "round_id": "129127208515966889156",
+              "updated_at": 1797299195
+            },
+            {
+              "answer": "4540903000000",
+              "round_id": "129127208515966889157",
+              "updated_at": 1797302807
+            },
+            {
+              "answer": "4516022513271",
+              "round_id": "129127208515966889158",
+              "updated_at": 1797303671
+            },
+            {
+              "answer": "4539719022646",
+              "round_id": "129127208515966889159",
+              "updated_at": 1797304367
+            },
+            {
+              "answer": "4515946000222",
+              "round_id": "129127208515966889160",
+              "updated_at": 1797306047
+            },
+            {
+              "answer": "4490088800000",
+              "round_id": "129127208515966889161",
+              "updated_at": 1797307643
+            },
+            {
+              "answer": "4458021000000",
+              "round_id": "129127208515966889162",
+              "updated_at": 1797307703
+            },
+            {
+              "answer": "4481703400000",
+              "round_id": "129127208515966889163",
+              "updated_at": 1797308147
+            },
+            {
+              "answer": "4456998900000",
+              "round_id": "129127208515966889164",
+              "updated_at": 1797310379
+            },
+            {
+              "answer": "4480102200000",
+              "round_id": "129127208515966889165",
+              "updated_at": 1797311039
+            },
+            {
+              "answer": "4454111500000",
+              "round_id": "129127208515966889166",
+              "updated_at": 1797312299
+            },
+            {
+              "answer": "4429543883176",
+              "round_id": "129127208515966889167",
+              "updated_at": 1797314495
+            },
+            {
+              "answer": "4406918377698",
+              "round_id": "129127208515966889168",
+              "updated_at": 1797316019
+            },
+            {
+              "answer": "4372041800380",
+              "round_id": "129127208515966889169",
+              "updated_at": 1797316967
+            },
+            {
+              "answer": "4405195207498",
+              "round_id": "129127208515966889170",
+              "updated_at": 1797318167
+            },
+            {
+              "answer": "4427568000000",
+              "round_id": "129127208515966889171",
+              "updated_at": 1797318851
+            },
+            {
+              "answer": "4405227595896",
+              "round_id": "129127208515966889172",
+              "updated_at": 1797321863
+            },
+            {
+              "answer": "4382257100000",
+              "round_id": "129127208515966889173",
+              "updated_at": 1797323051
+            },
+            {
+              "answer": "4409359900000",
+              "round_id": "129127208515966889174",
+              "updated_at": 1797323483
+            },
+            {
+              "answer": "4440198884694",
+              "round_id": "129127208515966889175",
+              "updated_at": 1797323663
+            },
+            {
+              "answer": "4465212000000",
+              "round_id": "129127208515966889176",
+              "updated_at": 1797324503
+            },
+            {
+              "answer": "4476933185168",
+              "round_id": "129127208515966889177",
+              "updated_at": 1797328115
+            },
+            {
+              "answer": "4502736044231",
+              "round_id": "129127208515966889178",
+              "updated_at": 1797329075
+            },
+            {
+              "answer": "4529723100000",
+              "round_id": "129127208515966889179",
+              "updated_at": 1797330347
+            },
+            {
+              "answer": "4530736559201",
+              "round_id": "129127208515966889180",
+              "updated_at": 1797333983
+            },
+            {
+              "answer": "4545418700000",
+              "round_id": "129127208515966889181",
+              "updated_at": 1797337619
+            },
+            {
+              "answer": "4601030000000",
+              "round_id": "129127208515966889182",
+              "updated_at": 1797338051
+            },
+            {
+              "answer": "4574502921261",
+              "round_id": "129127208515966889183",
+              "updated_at": 1797338195
+            },
+            {
+              "answer": "4577051389488",
+              "round_id": "129127208515966889184",
+              "updated_at": 1797341843
+            },
+            {
+              "answer": "4548733517578",
+              "round_id": "129127208515966889185",
+              "updated_at": 1797343847
+            },
+            {
+              "answer": "4524014098167",
+              "round_id": "129127208515966889186",
+              "updated_at": 1797344063
+            },
+            {
+              "answer": "4501389100000",
+              "round_id": "129127208515966889187",
+              "updated_at": 1797345203
+            },
+            {
+              "answer": "4524481354355",
+              "round_id": "129127208515966889188",
+              "updated_at": 1797346343
+            },
+            {
+              "answer": "4501720000000",
+              "round_id": "129127208515966889189",
+              "updated_at": 1797346631
+            },
+            {
+              "answer": "4478616000000",
+              "round_id": "129127208515966889190",
+              "updated_at": 1797347471
+            },
+            {
+              "answer": "4504137157281",
+              "round_id": "129127208515966889191",
+              "updated_at": 1797348311
+            },
+            {
+              "answer": "4481306629147",
+              "round_id": "129127208515966889192",
+              "updated_at": 1797348635
+            },
+            {
+              "answer": "4513927808081",
+              "round_id": "129127208515966889193",
+              "updated_at": 1797349775
+            },
+            {
+              "answer": "4479934583542",
+              "round_id": "129127208515966889194",
+              "updated_at": 1797350495
+            },
+            {
+              "answer": "4502494300000",
+              "round_id": "129127208515966889195",
+              "updated_at": 1797350867
+            },
+            {
+              "answer": "4479891663126",
+              "round_id": "129127208515966889196",
+              "updated_at": 1797352367
+            },
+            {
+              "answer": "4505091861767",
+              "round_id": "129127208515966889197",
+              "updated_at": 1797353663
+            },
+            {
+              "answer": "4481710000000",
+              "round_id": "129127208515966889198",
+              "updated_at": 1797355211
+            },
+            {
+              "answer": "4505065000000",
+              "round_id": "129127208515966889199",
+              "updated_at": 1797356687
+            },
+            {
+              "answer": "4534755130048",
+              "round_id": "129127208515966889200",
+              "updated_at": 1797357935
+            },
+            {
+              "answer": "4560993000000",
+              "round_id": "129127208515966889201",
+              "updated_at": 1797358055
+            },
+            {
+              "answer": "4537438000000",
+              "round_id": "129127208515966889202",
+              "updated_at": 1797359483
+            },
+            {
+              "answer": "4561227457540",
+              "round_id": "129127208515966889203",
+              "updated_at": 1797362639
+            },
+            {
+              "answer": "4537561267121",
+              "round_id": "129127208515966889204",
+              "updated_at": 1797364619
+            },
+            {
+              "answer": "4533319387601",
+              "round_id": "129127208515966889205",
+              "updated_at": 1797368255
+            },
+            {
+              "answer": "4516259949679",
+              "round_id": "129127208515966889206",
+              "updated_at": 1797371891
+            },
+            {
+              "answer": "4491172400000",
+              "round_id": "129127208515966889207",
+              "updated_at": 1797374315
+            },
+            {
+              "answer": "4463747000000",
+              "round_id": "129127208515966889208",
+              "updated_at": 1797376727
+            },
+            {
+              "answer": "4431194431651",
+              "round_id": "129127208515966889209",
+              "updated_at": 1797376811
+            },
+            {
+              "answer": "4425375576630",
+              "round_id": "129127208515966889210",
+              "updated_at": 1797380447
+            },
+            {
+              "answer": "4451834067385",
+              "round_id": "129127208515966889211",
+              "updated_at": 1797381047
+            },
+            {
+              "answer": "4427885000000",
+              "round_id": "129127208515966889212",
+              "updated_at": 1797382391
+            },
+            {
+              "answer": "4462729938444",
+              "round_id": "129127208515966889213",
+              "updated_at": 1797384131
+            },
+            {
+              "answer": "4439853157480",
+              "round_id": "129127208515966889214",
+              "updated_at": 1797385319
+            },
+            {
+              "answer": "4471422278414",
+              "round_id": "129127208515966889215",
+              "updated_at": 1797386651
+            },
+            {
+              "answer": "4446811158443",
+              "round_id": "129127208515966889216",
+              "updated_at": 1797388247
+            },
+            {
+              "answer": "4469957566483",
+              "round_id": "129127208515966889217",
+              "updated_at": 1797388667
+            },
+            {
+              "answer": "4477550591933",
+              "round_id": "129127208515966889218",
+              "updated_at": 1797392279
+            },
+            {
+              "answer": "4501203000000",
+              "round_id": "129127208515966889219",
+              "updated_at": 1797393695
+            },
+            {
+              "answer": "4500427000000",
+              "round_id": "129127208515966889220",
+              "updated_at": 1797397355
+            },
+            {
+              "answer": "4476416376202",
+              "round_id": "129127208515966889221",
+              "updated_at": 1797400259
+            },
+            {
+              "answer": "4451532697359",
+              "round_id": "129127208515966889222",
+              "updated_at": 1797402119
+            },
+            {
+              "answer": "4429096899925",
+              "round_id": "129127208515966889223",
+              "updated_at": 1797403235
+            },
+            {
+              "answer": "4400579000000",
+              "round_id": "129127208515966889224",
+              "updated_at": 1797404843
+            },
+            {
+              "answer": "4424560700000",
+              "round_id": "129127208515966889225",
+              "updated_at": 1797405791
+            },
+            {
+              "answer": "4450040500000",
+              "round_id": "129127208515966889226",
+              "updated_at": 1797407075
+            },
+            {
+              "answer": "4439113228278",
+              "round_id": "129127208515966889227",
+              "updated_at": 1797410687
+            },
+            {
+              "answer": "4416719877161",
+              "round_id": "129127208515966889228",
+              "updated_at": 1797411851
+            },
+            {
+              "answer": "4380595000000",
+              "round_id": "129127208515966889229",
+              "updated_at": 1797412775
+            },
+            {
+              "answer": "4354352814680",
+              "round_id": "129127208515966889230",
+              "updated_at": 1797412775
+            },
+            {
+              "answer": "4377715000000",
+              "round_id": "129127208515966889231",
+              "updated_at": 1797413447
+            },
+            {
+              "answer": "4400157913552",
+              "round_id": "129127208515966889232",
+              "updated_at": 1797416039
+            },
+            {
+              "answer": "4378024173035",
+              "round_id": "129127208515966889233",
+              "updated_at": 1797416543
+            },
+            {
+              "answer": "4388466837909",
+              "round_id": "129127208515966889234",
+              "updated_at": 1797420215
+            },
+            {
+              "answer": "4397748035432",
+              "round_id": "129127208515966889235",
+              "updated_at": 1797423839
+            },
+            {
+              "answer": "4435803482507",
+              "round_id": "129127208515966889236",
+              "updated_at": 1797424355
+            },
+            {
+              "answer": "4412302994206",
+              "round_id": "129127208515966889237",
+              "updated_at": 1797424631
+            },
+            {
+              "answer": "4388735786138",
+              "round_id": "129127208515966889238",
+              "updated_at": 1797426779
+            },
+            {
+              "answer": "4366766757102",
+              "round_id": "129127208515966889239",
+              "updated_at": 1797430247
+            },
+            {
+              "answer": "4337545000000",
+              "round_id": "129127208515966889240",
+              "updated_at": 1797430931
+            },
+            {
+              "answer": "4311437214194",
+              "round_id": "129127208515966889241",
+              "updated_at": 1797433847
+            },
+            {
+              "answer": "4289709270227",
+              "round_id": "129127208515966889242",
+              "updated_at": 1797435227
+            },
+            {
+              "answer": "4265127995608",
+              "round_id": "129127208515966889243",
+              "updated_at": 1797435743
+            },
+            {
+              "answer": "4289787000000",
+              "round_id": "129127208515966889244",
+              "updated_at": 1797435947
+            },
+            {
+              "answer": "4264433157247",
+              "round_id": "129127208515966889245",
+              "updated_at": 1797437747
+            },
+            {
+              "answer": "4286586000000",
+              "round_id": "129127208515966889246",
+              "updated_at": 1797438047
+            },
+            {
+              "answer": "4264165836730",
+              "round_id": "129127208515966889247",
+              "updated_at": 1797438383
+            },
+            {
+              "answer": "4287958415157",
+              "round_id": "129127208515966889248",
+              "updated_at": 1797439823
+            },
+            {
+              "answer": "4291645676618",
+              "round_id": "129127208515966889249",
+              "updated_at": 1797443459
+            },
+            {
+              "answer": "4263176039384",
+              "round_id": "129127208515966889250",
+              "updated_at": 1797443843
+            },
+            {
+              "answer": "4287187000000",
+              "round_id": "129127208515966889251",
+              "updated_at": 1797446495
+            },
+            {
+              "answer": "4310174000000",
+              "round_id": "129127208515966889252",
+              "updated_at": 1797446867
+            },
+            {
+              "answer": "4337425000000",
+              "round_id": "129127208515966889253",
+              "updated_at": 1797447095
+            },
+            {
+              "answer": "4360150445716",
+              "round_id": "129127208515966889254",
+              "updated_at": 1797450251
+            },
+            {
+              "answer": "4382763929002",
+              "round_id": "129127208515966889255",
+              "updated_at": 1797453227
+            },
+            {
+              "answer": "4408697784762",
+              "round_id": "129127208515966889256",
+              "updated_at": 1797456431
+            },
+            {
+              "answer": "4393161651964",
+              "round_id": "129127208515966889257",
+              "updated_at": 1797460043
+            },
+            {
+              "answer": "4421771000000",
+              "round_id": "129127208515966889258",
+              "updated_at": 1797460367
+            },
+            {
+              "answer": "4399587314343",
+              "round_id": "129127208515966889259",
+              "updated_at": 1797461303
+            },
+            {
+              "answer": "4377295000000",
+              "round_id": "129127208515966889260",
+              "updated_at": 1797461519
+            },
+            {
+              "answer": "4399786435242",
+              "round_id": "129127208515966889261",
+              "updated_at": 1797463283
+            },
+            {
+              "answer": "4391005000000",
+              "round_id": "129127208515966889262",
+              "updated_at": 1797466895
+            },
+            {
+              "answer": "4418911448466",
+              "round_id": "129127208515966889263",
+              "updated_at": 1797467447
+            },
+            {
+              "answer": "4451492620452",
+              "round_id": "129127208515966889264",
+              "updated_at": 1797467735
+            },
+            {
+              "answer": "4428558844740",
+              "round_id": "129127208515966889265",
+              "updated_at": 1797468695
+            },
+            {
+              "answer": "4468670000000",
+              "round_id": "129127208515966889266",
+              "updated_at": 1797469343
+            },
+            {
+              "answer": "4504101234259",
+              "round_id": "129127208515966889267",
+              "updated_at": 1797471431
+            },
+            {
+              "answer": "4481562219705",
+              "round_id": "129127208515966889268",
+              "updated_at": 1797473351
+            },
+            {
+              "answer": "4480607500000",
+              "round_id": "129127208515966889269",
+              "updated_at": 1797476975
+            },
+            {
+              "answer": "4505046747334",
+              "round_id": "129127208515966889270",
+              "updated_at": 1797478907
+            },
+            {
+              "answer": "4506894561419",
+              "round_id": "129127208515966889271",
+              "updated_at": 1797482543
+            },
+            {
+              "answer": "4506202000000",
+              "round_id": "129127208515966889272",
+              "updated_at": 1797486179
+            },
+            {
+              "answer": "4508777026043",
+              "round_id": "129127208515966889273",
+              "updated_at": 1797489803
+            },
+            {
+              "answer": "4521099309848",
+              "round_id": "129127208515966889274",
+              "updated_at": 1797493415
+            },
+            {
+              "answer": "4496508699883",
+              "round_id": "129127208515966889275",
+              "updated_at": 1797494639
+            },
+            {
+              "answer": "4519597903371",
+              "round_id": "129127208515966889276",
+              "updated_at": 1797496595
+            },
+            {
+              "answer": "4496816883822",
+              "round_id": "129127208515966889277",
+              "updated_at": 1797497915
+            },
+            {
+              "answer": "4493368187083",
+              "round_id": "129127208515966889278",
+              "updated_at": 1797501551
+            },
+            {
+              "answer": "4517339288756",
+              "round_id": "129127208515966889279",
+              "updated_at": 1797502631
+            },
+            {
+              "answer": "4548174000000",
+              "round_id": "129127208515966889280",
+              "updated_at": 1797503495
+            },
+            {
+              "answer": "4572812000000",
+              "round_id": "129127208515966889281",
+              "updated_at": 1797505835
+            },
+            {
+              "answer": "4569212100000",
+              "round_id": "129127208515966889282",
+              "updated_at": 1797509459
+            },
+            {
+              "answer": "4556026000000",
+              "round_id": "129127208515966889283",
+              "updated_at": 1797513095
+            },
+            {
+              "answer": "4536529787332",
+              "round_id": "129127208515966889284",
+              "updated_at": 1797516791
+            },
+            {
+              "answer": "4510843159344",
+              "round_id": "129127208515966889285",
+              "updated_at": 1797518135
+            },
+            {
+              "answer": "4533588331344",
+              "round_id": "129127208515966889286",
+              "updated_at": 1797519059
+            },
+            {
+              "answer": "4557519200000",
+              "round_id": "129127208515966889287",
+              "updated_at": 1797519311
+            },
+            {
+              "answer": "4585393000000",
+              "round_id": "129127208515966889288",
+              "updated_at": 1797519359
+            },
+            {
+              "answer": "4608874681841",
+              "round_id": "129127208515966889289",
+              "updated_at": 1797519431
+            },
+            {
+              "answer": "4581247272000",
+              "round_id": "129127208515966889290",
+              "updated_at": 1797519971
+            },
+            {
+              "answer": "4554482400000",
+              "round_id": "129127208515966889291",
+              "updated_at": 1797520187
+            },
+            {
+              "answer": "4529621568855",
+              "round_id": "129127208515966889292",
+              "updated_at": 1797521051
+            },
+            {
+              "answer": "4506688615162",
+              "round_id": "129127208515966889293",
+              "updated_at": 1797521867
+            },
+            {
+              "answer": "4533414509515",
+              "round_id": "129127208515966889294",
+              "updated_at": 1797522011
+            },
+            {
+              "answer": "4558508742621",
+              "round_id": "129127208515966889295",
+              "updated_at": 1797524531
+            },
+            {
+              "answer": "4582254844790",
+              "round_id": "129127208515966889296",
+              "updated_at": 1797526451
+            },
+            {
+              "answer": "4605586000000",
+              "round_id": "129127208515966889297",
+              "updated_at": 1797527159
+            },
+            {
+              "answer": "4632550000000",
+              "round_id": "129127208515966889298",
+              "updated_at": 1797527327
+            },
+            {
+              "answer": "4607604650772",
+              "round_id": "129127208515966889299",
+              "updated_at": 1797527471
+            },
+            {
+              "answer": "4631350000000",
+              "round_id": "129127208515966889300",
+              "updated_at": 1797531059
+            },
+            {
+              "answer": "4607868858561",
+              "round_id": "129127208515966889301",
+              "updated_at": 1797532823
+            },
+            {
+              "answer": "4588323100000",
+              "round_id": "129127208515966889302",
+              "updated_at": 1797536459
+            },
+            {
+              "answer": "4611648630340",
+              "round_id": "129127208515966889303",
+              "updated_at": 1797539135
+            },
+            {
+              "answer": "4590966007562",
+              "round_id": "129127208515966889304",
+              "updated_at": 1797542759
+            },
+            {
+              "answer": "4564388369347",
+              "round_id": "129127208515966889305",
+              "updated_at": 1797546131
+            },
+            {
+              "answer": "4540783600000",
+              "round_id": "129127208515966889306",
+              "updated_at": 1797549275
+            },
+            {
+              "answer": "4516382351991",
+              "round_id": "129127208515966889307",
+              "updated_at": 1797550127
+            },
+            {
+              "answer": "4490806773175",
+              "round_id": "129127208515966889308",
+              "updated_at": 1797550511
+            },
+            {
+              "answer": "4465697180940",
+              "round_id": "129127208515966889309",
+              "updated_at": 1797550763
+            },
+            {
+              "answer": "4490488594982",
+              "round_id": "129127208515966889310",
+              "updated_at": 1797552215
+            },
+            {
+              "answer": "4515964000000",
+              "round_id": "129127208515966889311",
+              "updated_at": 1797552671
+            },
+            {
+              "answer": "4512979000000",
+              "round_id": "129127208515966889312",
+              "updated_at": 1797556283
+            },
+            {
+              "answer": "4540315100000",
+              "round_id": "129127208515966889313",
+              "updated_at": 1797557543
+            },
+            {
+              "answer": "4529566000000",
+              "round_id": "129127208515966889314",
+              "updated_at": 1797558335
+            },
+            {
+              "answer": "4505561300000",
+              "round_id": "129127208515966889315",
+              "updated_at": 1797559511
+            },
+            {
+              "answer": "4482635313381",
+              "round_id": "129127208515966889316",
+              "updated_at": 1797560351
+            },
+            {
+              "answer": "4455752000000",
+              "round_id": "129127208515966889317",
+              "updated_at": 1797560591
+            },
+            {
+              "answer": "4429814400000",
+              "round_id": "129127208515966889318",
+              "updated_at": 1797561863
+            },
+            {
+              "answer": "4459676226276",
+              "round_id": "129127208515966889319",
+              "updated_at": 1797562931
+            },
+            {
+              "answer": "4464574000000",
+              "round_id": "129127208515966889320",
+              "updated_at": 1797566603
+            },
+            {
+              "answer": "4456501000000",
+              "round_id": "129127208515966889321",
+              "updated_at": 1797570215
+            },
+            {
+              "answer": "4479592706850",
+              "round_id": "129127208515966889322",
+              "updated_at": 1797572243
+            },
+            {
+              "answer": "4476347112825",
+              "round_id": "129127208515966889323",
+              "updated_at": 1797575867
+            },
+            {
+              "answer": "4480200783920",
+              "round_id": "129127208515966889324",
+              "updated_at": 1797579515
+            },
+            {
+              "answer": "4456797000000",
+              "round_id": "129127208515966889325",
+              "updated_at": 1797582755
+            },
+            {
+              "answer": "4465043797066",
+              "round_id": "129127208515966889326",
+              "updated_at": 1797586367
+            },
+            {
+              "answer": "4442595200000",
+              "round_id": "129127208515966889327",
+              "updated_at": 1797587543
+            },
+            {
+              "answer": "4417058220000",
+              "round_id": "129127208515966889328",
+              "updated_at": 1797588419
+            },
+            {
+              "answer": "4443085521944",
+              "round_id": "129127208515966889329",
+              "updated_at": 1797590519
+            },
+            {
+              "answer": "4442293964071",
+              "round_id": "129127208515966889330",
+              "updated_at": 1797594131
+            },
+            {
+              "answer": "4445407126530",
+              "round_id": "129127208515966889331",
+              "updated_at": 1797597767
+            },
+            {
+              "answer": "4422628229844",
+              "round_id": "129127208515966889332",
+              "updated_at": 1797599255
+            },
+            {
+              "answer": "4400098030590",
+              "round_id": "129127208515966889333",
+              "updated_at": 1797599651
+            },
+            {
+              "answer": "4399818948450",
+              "round_id": "129127208515966889334",
+              "updated_at": 1797603287
+            },
+            {
+              "answer": "4427739186899",
+              "round_id": "129127208515966889335",
+              "updated_at": 1797604247
+            },
+            {
+              "answer": "4465939100000",
+              "round_id": "129127208515966889336",
+              "updated_at": 1797605099
+            },
+            {
+              "answer": "4492926000000",
+              "round_id": "129127208515966889337",
+              "updated_at": 1797605255
+            },
+            {
+              "answer": "4536803441755",
+              "round_id": "129127208515966889338",
+              "updated_at": 1797605267
+            },
+            {
+              "answer": "4513362707345",
+              "round_id": "129127208515966889339",
+              "updated_at": 1797605399
+            },
+            {
+              "answer": "4490210000000",
+              "round_id": "129127208515966889340",
+              "updated_at": 1797605579
+            },
+            {
+              "answer": "4465657808888",
+              "round_id": "129127208515966889341",
+              "updated_at": 1797605807
+            },
+            {
+              "answer": "4490941642625",
+              "round_id": "129127208515966889342",
+              "updated_at": 1797606851
+            },
+            {
+              "answer": "4513873000000",
+              "round_id": "129127208515966889343",
+              "updated_at": 1797607367
+            },
+            {
+              "answer": "4486810000000",
+              "round_id": "129127208515966889344",
+              "updated_at": 1797608387
+            },
+            {
+              "answer": "4519157695273",
+              "round_id": "129127208515966889345",
+              "updated_at": 1797609503
+            },
+            {
+              "answer": "4552688964001",
+              "round_id": "129127208515966889346",
+              "updated_at": 1797611243
+            },
+            {
+              "answer": "4578666865048",
+              "round_id": "129127208515966889347",
+              "updated_at": 1797612263
+            },
+            {
+              "answer": "4553822731737",
+              "round_id": "129127208515966889348",
+              "updated_at": 1797612863
+            },
+            {
+              "answer": "4529588831814",
+              "round_id": "129127208515966889349",
+              "updated_at": 1797613727
+            },
+            {
+              "answer": "4558585524186",
+              "round_id": "129127208515966889350",
+              "updated_at": 1797615347
+            },
+            {
+              "answer": "4581772209893",
+              "round_id": "129127208515966889351",
+              "updated_at": 1797617843
+            },
+            {
+              "answer": "4573891601779",
+              "round_id": "129127208515966889352",
+              "updated_at": 1797621503
+            },
+            {
+              "answer": "4548472727810",
+              "round_id": "129127208515966889353",
+              "updated_at": 1797623615
+            },
+            {
+              "answer": "4573691095840",
+              "round_id": "129127208515966889354",
+              "updated_at": 1797623939
+            },
+            {
+              "answer": "4548236288794",
+              "round_id": "129127208515966889355",
+              "updated_at": 1797626615
+            },
+            {
+              "answer": "4563147312322",
+              "round_id": "129127208515966889356",
+              "updated_at": 1797630251
+            },
+            {
+              "answer": "4591880000000",
+              "round_id": "129127208515966889357",
+              "updated_at": 1797630947
+            },
+            {
+              "answer": "4567948632863",
+              "round_id": "129127208515966889358",
+              "updated_at": 1797632759
+            },
+            {
+              "answer": "4591901596373",
+              "round_id": "129127208515966889359",
+              "updated_at": 1797634019
+            },
+            {
+              "answer": "4567963930448",
+              "round_id": "129127208515966889360",
+              "updated_at": 1797634415
+            },
+            {
+              "answer": "4579235196589",
+              "round_id": "129127208515966889361",
+              "updated_at": 1797638015
+            },
+            {
+              "answer": "4621801000000",
+              "round_id": "129127208515966889362",
+              "updated_at": 1797640607
+            },
+            {
+              "answer": "4683256000000",
+              "round_id": "129127208515966889363",
+              "updated_at": 1797643787
+            },
+            {
+              "answer": "4707147677941",
+              "round_id": "129127208515966889364",
+              "updated_at": 1797644183
+            },
+            {
+              "answer": "4689272266279",
+              "round_id": "129127208515966889365",
+              "updated_at": 1797647807
+            },
+            {
+              "answer": "4664977900000",
+              "round_id": "129127208515966889366",
+              "updated_at": 1797649379
+            },
+            {
+              "answer": "4689520000000",
+              "round_id": "129127208515966889367",
+              "updated_at": 1797650915
+            },
+            {
+              "answer": "4693669102261",
+              "round_id": "129127208515966889368",
+              "updated_at": 1797654551
+            },
+            {
+              "answer": "4694171400000",
+              "round_id": "129127208515966889369",
+              "updated_at": 1797658163
+            },
+            {
+              "answer": "4692610511351",
+              "round_id": "129127208515966889370",
+              "updated_at": 1797661775
+            },
+            {
+              "answer": "4710982407009",
+              "round_id": "129127208515966889371",
+              "updated_at": 1797665411
+            },
+            {
+              "answer": "4735583600000",
+              "round_id": "129127208515966889372",
+              "updated_at": 1797667847
+            },
+            {
+              "answer": "4711840412847",
+              "round_id": "129127208515966889373",
+              "updated_at": 1797669551
+            },
+            {
+              "answer": "4685354065829",
+              "round_id": "129127208515966889374",
+              "updated_at": 1797670451
+            },
+            {
+              "answer": "4702947417308",
+              "round_id": "129127208515966889375",
+              "updated_at": 1797674087
+            },
+            {
+              "answer": "4699730873083",
+              "round_id": "129127208515966889376",
+              "updated_at": 1797677723
+            },
+            {
+              "answer": "4723433700000",
+              "round_id": "129127208515966889377",
+              "updated_at": 1797679835
+            },
+            {
+              "answer": "4708871801679",
+              "round_id": "129127208515966889378",
+              "updated_at": 1797683447
+            },
+            {
+              "answer": "4721538000000",
+              "round_id": "129127208515966889379",
+              "updated_at": 1797687095
+            },
+            {
+              "answer": "4721574274900",
+              "round_id": "129127208515966889380",
+              "updated_at": 1797690707
+            },
+            {
+              "answer": "4734338129534",
+              "round_id": "129127208515966889381",
+              "updated_at": 1797694343
+            },
+            {
+              "answer": "4716040328267",
+              "round_id": "129127208515966889382",
+              "updated_at": 1797697967
+            },
+            {
+              "answer": "4690518705646",
+              "round_id": "129127208515966889383",
+              "updated_at": 1797700307
+            },
+            {
+              "answer": "4665364563744",
+              "round_id": "129127208515966889384",
+              "updated_at": 1797701459
+            },
+            {
+              "answer": "4671626700000",
+              "round_id": "129127208515966889385",
+              "updated_at": 1797705095
+            },
+            {
+              "answer": "4695235500000",
+              "round_id": "129127208515966889386",
+              "updated_at": 1797707975
+            },
+            {
+              "answer": "4688267338102",
+              "round_id": "129127208515966889387",
+              "updated_at": 1797711599
+            },
+            {
+              "answer": "4723538600000",
+              "round_id": "129127208515966889388",
+              "updated_at": 1797714587
+            },
+            {
+              "answer": "4699001350795",
+              "round_id": "129127208515966889389",
+              "updated_at": 1797717899
+            },
+            {
+              "answer": "4713085431888",
+              "round_id": "129127208515966889390",
+              "updated_at": 1797721511
+            },
+            {
+              "answer": "4687881000000",
+              "round_id": "129127208515966889391",
+              "updated_at": 1797724907
+            },
+            {
+              "answer": "4699081827851",
+              "round_id": "129127208515966889392",
+              "updated_at": 1797728531
+            },
+            {
+              "answer": "4691254399855",
+              "round_id": "129127208515966889393",
+              "updated_at": 1797732131
+            },
+            {
+              "answer": "4667384100000",
+              "round_id": "129127208515966889394",
+              "updated_at": 1797733247
+            },
+            {
+              "answer": "4636393583710",
+              "round_id": "129127208515966889395",
+              "updated_at": 1797735887
+            },
+            {
+              "answer": "4639832200000",
+              "round_id": "129127208515966889396",
+              "updated_at": 1797739499
+            },
+            {
+              "answer": "4630598369881",
+              "round_id": "129127208515966889397",
+              "updated_at": 1797743111
+            },
+            {
+              "answer": "4653926236058",
+              "round_id": "129127208515966889398",
+              "updated_at": 1797746723
+            },
+            {
+              "answer": "4642133775637",
+              "round_id": "129127208515966889399",
+              "updated_at": 1797750347
+            },
+            {
+              "answer": "4651246456864",
+              "round_id": "129127208515966889400",
+              "updated_at": 1797753983
+            },
+            {
+              "answer": "4650862070434",
+              "round_id": "129127208515966889401",
+              "updated_at": 1797757619
+            },
+            {
+              "answer": "4644397183881",
+              "round_id": "129127208515966889402",
+              "updated_at": 1797761219
+            },
+            {
+              "answer": "4633833222130",
+              "round_id": "129127208515966889403",
+              "updated_at": 1797764831
+            },
+            {
+              "answer": "4650258000000",
+              "round_id": "129127208515966889404",
+              "updated_at": 1797768443
+            },
+            {
+              "answer": "4652445000000",
+              "round_id": "129127208515966889405",
+              "updated_at": 1797772079
+            },
+            {
+              "answer": "4676337193472",
+              "round_id": "129127208515966889406",
+              "updated_at": 1797772199
+            },
+            {
+              "answer": "4710622162780",
+              "round_id": "129127208515966889407",
+              "updated_at": 1797772259
+            },
+            {
+              "answer": "4619389116415",
+              "round_id": "129127208515966889408",
+              "updated_at": 1797775307
+            },
+            {
+              "answer": "4648510000000",
+              "round_id": "129127208515966889409",
+              "updated_at": 1797775343
+            },
+            {
+              "answer": "4624243611328",
+              "round_id": "129127208515966889410",
+              "updated_at": 1797777095
+            },
+            {
+              "answer": "4599384000000",
+              "round_id": "129127208515966889411",
+              "updated_at": 1797778403
+            },
+            {
+              "answer": "4625790500000",
+              "round_id": "129127208515966889412",
+              "updated_at": 1797778943
+            },
+            {
+              "answer": "4633963000000",
+              "round_id": "129127208515966889413",
+              "updated_at": 1797782555
+            },
+            {
+              "answer": "4657543400000",
+              "round_id": "129127208515966889414",
+              "updated_at": 1797785471
+            },
+            {
+              "answer": "4681129350549",
+              "round_id": "129127208515966889415",
+              "updated_at": 1797786287
+            },
+            {
+              "answer": "4666342200000",
+              "round_id": "129127208515966889416",
+              "updated_at": 1797789911
+            },
+            {
+              "answer": "4692455632405",
+              "round_id": "129127208515966889417",
+              "updated_at": 1797792407
+            },
+            {
+              "answer": "4685454500000",
+              "round_id": "129127208515966889418",
+              "updated_at": 1797796019
+            },
+            {
+              "answer": "4671852800000",
+              "round_id": "129127208515966889419",
+              "updated_at": 1797799643
+            },
+            {
+              "answer": "4620656584266",
+              "round_id": "129127208515966889420",
+              "updated_at": 1797802739
+            },
+            {
+              "answer": "4643827000000",
+              "round_id": "129127208515966889421",
+              "updated_at": 1797804419
+            },
+            {
+              "answer": "4616581632445",
+              "round_id": "129127208515966889422",
+              "updated_at": 1797805859
+            },
+            {
+              "answer": "4592892600000",
+              "round_id": "129127208515966889423",
+              "updated_at": 1797806195
+            },
+            {
+              "answer": "4617850155683",
+              "round_id": "129127208515966889424",
+              "updated_at": 1797808067
+            },
+            {
+              "answer": "4641172459337",
+              "round_id": "129127208515966889425",
+              "updated_at": 1797810875
+            },
+            {
+              "answer": "4617354987933",
+              "round_id": "129127208515966889426",
+              "updated_at": 1797812771
+            },
+            {
+              "answer": "4594153233997",
+              "round_id": "129127208515966889427",
+              "updated_at": 1797814583
+            },
+            {
+              "answer": "4604014032500",
+              "round_id": "129127208515966889428",
+              "updated_at": 1797818207
+            },
+            {
+              "answer": "4580200269798",
+              "round_id": "129127208515966889429",
+              "updated_at": 1797820967
+            },
+            {
+              "answer": "4551583217322",
+              "round_id": "129127208515966889430",
+              "updated_at": 1797821783
+            },
+            {
+              "answer": "4575266285933",
+              "round_id": "129127208515966889431",
+              "updated_at": 1797822311
+            },
+            {
+              "answer": "4552207534495",
+              "round_id": "129127208515966889432",
+              "updated_at": 1797824939
+            },
+            {
+              "answer": "4565490105939",
+              "round_id": "129127208515966889433",
+              "updated_at": 1797828551
+            },
+            {
+              "answer": "4566173397411",
+              "round_id": "129127208515966889434",
+              "updated_at": 1797832163
+            },
+            {
+              "answer": "4591139000000",
+              "round_id": "129127208515966889435",
+              "updated_at": 1797834287
+            },
+            {
+              "answer": "4597549000000",
+              "round_id": "129127208515966889436",
+              "updated_at": 1797837899
+            },
+            {
+              "answer": "4570829000000",
+              "round_id": "129127208515966889437",
+              "updated_at": 1797840839
+            },
+            {
+              "answer": "4545230100000",
+              "round_id": "129127208515966889438",
+              "updated_at": 1797841667
+            },
+            {
+              "answer": "4532481047828",
+              "round_id": "129127208515966889439",
+              "updated_at": 1797845291
+            },
+            {
+              "answer": "4509271862916",
+              "round_id": "129127208515966889440",
+              "updated_at": 1797848003
+            },
+            {
+              "answer": "4507906000000",
+              "round_id": "129127208515966889441",
+              "updated_at": 1797851627
+            },
+            {
+              "answer": "4497134000000",
+              "round_id": "129127208515966889442",
+              "updated_at": 1797855263
+            },
+            {
+              "answer": "4507639488058",
+              "round_id": "129127208515966889443",
+              "updated_at": 1797858887
+            },
+            {
+              "answer": "4504768835241",
+              "round_id": "129127208515966889444",
+              "updated_at": 1797862499
+            },
+            {
+              "answer": "4481941900000",
+              "round_id": "129127208515966889445",
+              "updated_at": 1797864035
+            },
+            {
+              "answer": "4509195604570",
+              "round_id": "129127208515966889446",
+              "updated_at": 1797865235
+            },
+            {
+              "answer": "4512093000000",
+              "round_id": "129127208515966889447",
+              "updated_at": 1797868871
+            },
+            {
+              "answer": "4537592600000",
+              "round_id": "129127208515966889448",
+              "updated_at": 1797871991
+            },
+            {
+              "answer": "4512531900000",
+              "round_id": "129127208515966889449",
+              "updated_at": 1797872063
+            },
+            {
+              "answer": "4491511122957",
+              "round_id": "129127208515966889450",
+              "updated_at": 1797875687
+            },
+            {
+              "answer": "4484477484248",
+              "round_id": "129127208515966889451",
+              "updated_at": 1797879299
+            },
+            {
+              "answer": "4480711013549",
+              "round_id": "129127208515966889452",
+              "updated_at": 1797882935
+            },
+            {
+              "answer": "4448633000000",
+              "round_id": "129127208515966889453",
+              "updated_at": 1797884915
+            },
+            {
+              "answer": "4471524327882",
+              "round_id": "129127208515966889454",
+              "updated_at": 1797886955
+            },
+            {
+              "answer": "4495281264335",
+              "round_id": "129127208515966889455",
+              "updated_at": 1797890579
+            },
+            {
+              "answer": "4501345909295",
+              "round_id": "129127208515966889456",
+              "updated_at": 1797894251
+            },
+            {
+              "answer": "4494450000000",
+              "round_id": "129127208515966889457",
+              "updated_at": 1797897887
+            },
+            {
+              "answer": "4482449100000",
+              "round_id": "129127208515966889458",
+              "updated_at": 1797901499
+            },
+            {
+              "answer": "4508775443912",
+              "round_id": "129127208515966889459",
+              "updated_at": 1797904403
+            },
+            {
+              "answer": "4532859059783",
+              "round_id": "129127208515966889460",
+              "updated_at": 1797906443
+            },
+            {
+              "answer": "4558376957039",
+              "round_id": "129127208515966889461",
+              "updated_at": 1797908855
+            },
+            {
+              "answer": "4582575956803",
+              "round_id": "129127208515966889462",
+              "updated_at": 1797911555
+            },
+            {
+              "answer": "4558019938352",
+              "round_id": "129127208515966889463",
+              "updated_at": 1797914375
+            },
+            {
+              "answer": "4532124297657",
+              "round_id": "129127208515966889464",
+              "updated_at": 1797917051
+            },
+            {
+              "answer": "4505740032943",
+              "round_id": "129127208515966889465",
+              "updated_at": 1797917267
+            },
+            {
+              "answer": "4481019459187",
+              "round_id": "129127208515966889466",
+              "updated_at": 1797917531
+            },
+            {
+              "answer": "4483603100000",
+              "round_id": "129127208515966889467",
+              "updated_at": 1797921131
+            },
+            {
+              "answer": "4485876547037",
+              "round_id": "129127208515966889468",
+              "updated_at": 1797924743
+            },
+            {
+              "answer": "4512158121264",
+              "round_id": "129127208515966889469",
+              "updated_at": 1797928103
+            },
+            {
+              "answer": "4535132811368",
+              "round_id": "129127208515966889470",
+              "updated_at": 1797928583
+            },
+            {
+              "answer": "4558098711393",
+              "round_id": "129127208515966889471",
+              "updated_at": 1797931127
+            },
+            {
+              "answer": "4535208160553",
+              "round_id": "129127208515966889472",
+              "updated_at": 1797932063
+            },
+            {
+              "answer": "4543034300000",
+              "round_id": "129127208515966889473",
+              "updated_at": 1797935699
+            },
+            {
+              "answer": "4567145573492",
+              "round_id": "129127208515966889474",
+              "updated_at": 1797936023
+            },
+            {
+              "answer": "4547099424623",
+              "round_id": "129127208515966889475",
+              "updated_at": 1797939659
+            },
+            {
+              "answer": "4520454866284",
+              "round_id": "129127208515966889476",
+              "updated_at": 1797940763
+            },
+            {
+              "answer": "4543296637516",
+              "round_id": "129127208515966889477",
+              "updated_at": 1797942419
+            },
+            {
+              "answer": "4518692500000",
+              "round_id": "129127208515966889478",
+              "updated_at": 1797943583
+            },
+            {
+              "answer": "4509410899858",
+              "round_id": "129127208515966889479",
+              "updated_at": 1797947183
+            },
+            {
+              "answer": "4532223000000",
+              "round_id": "129127208515966889480",
+              "updated_at": 1797948359
+            },
+            {
+              "answer": "4541260914385",
+              "round_id": "129127208515966889481",
+              "updated_at": 1797951959
+            },
+            {
+              "answer": "4552708700000",
+              "round_id": "129127208515966889482",
+              "updated_at": 1797955571
+            },
+            {
+              "answer": "4525872060371",
+              "round_id": "129127208515966889483",
+              "updated_at": 1797955991
+            },
+            {
+              "answer": "4513347678908",
+              "round_id": "129127208515966889484",
+              "updated_at": 1797959627
+            },
+            {
+              "answer": "4497725669692",
+              "round_id": "129127208515966889485",
+              "updated_at": 1797963263
+            },
+            {
+              "answer": "4520986000000",
+              "round_id": "129127208515966889486",
+              "updated_at": 1797964487
+            },
+            {
+              "answer": "4528230685945",
+              "round_id": "129127208515966889487",
+              "updated_at": 1797968123
+            },
+            {
+              "answer": "4554547340113",
+              "round_id": "129127208515966889488",
+              "updated_at": 1797970955
+            },
+            {
+              "answer": "4599077000000",
+              "round_id": "129127208515966889489",
+              "updated_at": 1797971219
+            },
+            {
+              "answer": "4650938000000",
+              "round_id": "129127208515966889490",
+              "updated_at": 1797971339
+            },
+            {
+              "answer": "4626849100000",
+              "round_id": "129127208515966889491",
+              "updated_at": 1797971819
+            },
+            {
+              "answer": "4662102000000",
+              "round_id": "129127208515966889492",
+              "updated_at": 1797972095
+            },
+            {
+              "answer": "4688565111717",
+              "round_id": "129127208515966889493",
+              "updated_at": 1797972707
+            },
+            {
+              "answer": "4722596311941",
+              "round_id": "129127208515966889494",
+              "updated_at": 1797973535
+            },
+            {
+              "answer": "4760338292172",
+              "round_id": "129127208515966889495",
+              "updated_at": 1797974591
+            },
+            {
+              "answer": "4788732477736",
+              "round_id": "129127208515966889496",
+              "updated_at": 1797975095
+            },
+            {
+              "answer": "4764584210304",
+              "round_id": "129127208515966889497",
+              "updated_at": 1797975407
+            },
+            {
+              "answer": "4809377400000",
+              "round_id": "129127208515966889498",
+              "updated_at": 1797976307
+            },
+            {
+              "answer": "4837899836931",
+              "round_id": "129127208515966889499",
+              "updated_at": 1797977447
+            },
+            {
+              "answer": "4863335500000",
+              "round_id": "129127208515966889500",
+              "updated_at": 1797977879
+            },
+            {
+              "answer": "4890357400000",
+              "round_id": "129127208515966889501",
+              "updated_at": 1797977999
+            },
+            {
+              "answer": "4922253000000",
+              "round_id": "129127208515966889502",
+              "updated_at": 1797978239
+            },
+            {
+              "answer": "4892516717918",
+              "round_id": "129127208515966889503",
+              "updated_at": 1797978635
+            },
+            {
+              "answer": "4860782000000",
+              "round_id": "129127208515966889504",
+              "updated_at": 1797978659
+            },
+            {
+              "answer": "4826221100000",
+              "round_id": "129127208515966889505",
+              "updated_at": 1797978779
+            },
+            {
+              "answer": "4851185700000",
+              "round_id": "129127208515966889506",
+              "updated_at": 1797978983
+            },
+            {
+              "answer": "4877474700000",
+              "round_id": "129127208515966889507",
+              "updated_at": 1797980219
+            },
+            {
+              "answer": "4849748528668",
+              "round_id": "129127208515966889508",
+              "updated_at": 1797980579
+            },
+            {
+              "answer": "4822920769044",
+              "round_id": "129127208515966889509",
+              "updated_at": 1797982115
+            },
+            {
+              "answer": "4793758400000",
+              "round_id": "129127208515966889510",
+              "updated_at": 1797982823
+            },
+            {
+              "answer": "4769054487254",
+              "round_id": "129127208515966889511",
+              "updated_at": 1797985223
+            },
+            {
+              "answer": "4742476000000",
+              "round_id": "129127208515966889512",
+              "updated_at": 1797986183
+            },
+            {
+              "answer": "4719423407767",
+              "round_id": "129127208515966889513",
+              "updated_at": 1797989807
+            },
+            {
+              "answer": "4693730000000",
+              "round_id": "129127208515966889514",
+              "updated_at": 1797991583
+            },
+            {
+              "answer": "4669280492510",
+              "round_id": "129127208515966889515",
+              "updated_at": 1797991595
+            },
+            {
+              "answer": "4696033265226",
+              "round_id": "129127208515966889516",
+              "updated_at": 1797992243
+            },
+            {
+              "answer": "4671673020733",
+              "round_id": "129127208515966889517",
+              "updated_at": 1797993035
+            },
+            {
+              "answer": "4697783752511",
+              "round_id": "129127208515966889518",
+              "updated_at": 1797993671
+            },
+            {
+              "answer": "4721418000000",
+              "round_id": "129127208515966889519",
+              "updated_at": 1797994715
+            },
+            {
+              "answer": "4693872516450",
+              "round_id": "129127208515966889520",
+              "updated_at": 1797996395
+            },
+            {
+              "answer": "4710030050000",
+              "round_id": "129127208515966889521",
+              "updated_at": 1797999995
+            },
+            {
+              "answer": "4733823600000",
+              "round_id": "129127208515966889522",
+              "updated_at": 1798001327
+            },
+            {
+              "answer": "4708306803226",
+              "round_id": "129127208515966889523",
+              "updated_at": 1798002611
+            },
+            {
+              "answer": "4707689729950",
+              "round_id": "129127208515966889524",
+              "updated_at": 1798006223
+            },
+            {
+              "answer": "4727852000000",
+              "round_id": "129127208515966889525",
+              "updated_at": 1798009835
+            },
+            {
+              "answer": "4730895000000",
+              "round_id": "129127208515966889526",
+              "updated_at": 1798013471
+            },
+            {
+              "answer": "4729041000000",
+              "round_id": "129127208515966889527",
+              "updated_at": 1798017095
+            },
+            {
+              "answer": "4702740000000",
+              "round_id": "129127208515966889528",
+              "updated_at": 1798020071
+            },
+            {
+              "answer": "4727963207004",
+              "round_id": "129127208515966889529",
+              "updated_at": 1798020731
+            },
+            {
+              "answer": "4719971564142",
+              "round_id": "129127208515966889530",
+              "updated_at": 1798024367
+            },
+            {
+              "answer": "4729032983503",
+              "round_id": "129127208515966889531",
+              "updated_at": 1798028003
+            },
+            {
+              "answer": "4721075569932",
+              "round_id": "129127208515966889532",
+              "updated_at": 1798031627
+            },
+            {
+              "answer": "4693593000000",
+              "round_id": "129127208515966889533",
+              "updated_at": 1798032791
+            },
+            {
+              "answer": "4668271267654",
+              "round_id": "129127208515966889534",
+              "updated_at": 1798035923
+            },
+            {
+              "answer": "4642785000000",
+              "round_id": "129127208515966889535",
+              "updated_at": 1798036439
+            },
+            {
+              "answer": "4675202501622",
+              "round_id": "129127208515966889536",
+              "updated_at": 1798038119
+            },
+            {
+              "answer": "4645555000000",
+              "round_id": "129127208515966889537",
+              "updated_at": 1798038815
+            },
+            {
+              "answer": "4621781543879",
+              "round_id": "129127208515966889538",
+              "updated_at": 1798039139
+            },
+            {
+              "answer": "4645081739647",
+              "round_id": "129127208515966889539",
+              "updated_at": 1798041035
+            },
+            {
+              "answer": "4669177000000",
+              "round_id": "129127208515966889540",
+              "updated_at": 1798041815
+            },
+            {
+              "answer": "4671665900000",
+              "round_id": "129127208515966889541",
+              "updated_at": 1798045427
+            },
+            {
+              "answer": "4697082900000",
+              "round_id": "129127208515966889542",
+              "updated_at": 1798046711
+            },
+            {
+              "answer": "4672789472600",
+              "round_id": "129127208515966889543",
+              "updated_at": 1798047347
+            },
+            {
+              "answer": "4698467992584",
+              "round_id": "129127208515966889544",
+              "updated_at": 1798047911
+            },
+            {
+              "answer": "4689428069553",
+              "round_id": "129127208515966889545",
+              "updated_at": 1798051547
+            },
+            {
+              "answer": "4704309326249",
+              "round_id": "129127208515966889546",
+              "updated_at": 1798055171
+            },
+            {
+              "answer": "4725549744350",
+              "round_id": "129127208515966889547",
+              "updated_at": 1798058783
+            },
+            {
+              "answer": "4700688000000",
+              "round_id": "129127208515966889548",
+              "updated_at": 1798059203
+            },
+            {
+              "answer": "4688814248955",
+              "round_id": "129127208515966889549",
+              "updated_at": 1798062815
+            },
+            {
+              "answer": "4714359795924",
+              "round_id": "129127208515966889550",
+              "updated_at": 1798063499
+            },
+            {
+              "answer": "4688400000000",
+              "round_id": "129127208515966889551",
+              "updated_at": 1798066355
+            },
+            {
+              "answer": "4698128836489",
+              "round_id": "129127208515966889552",
+              "updated_at": 1798069967
+            },
+            {
+              "answer": "4691306000000",
+              "round_id": "129127208515966889553",
+              "updated_at": 1798073603
+            },
+            {
+              "answer": "4716213339489",
+              "round_id": "129127208515966889554",
+              "updated_at": 1798075043
+            },
+            {
+              "answer": "4716463410773",
+              "round_id": "129127208515966889555",
+              "updated_at": 1798078655
+            },
+            {
+              "answer": "4707086010559",
+              "round_id": "129127208515966889556",
+              "updated_at": 1798082291
+            },
+            {
+              "answer": "4718201535466",
+              "round_id": "129127208515966889557",
+              "updated_at": 1798085915
+            },
+            {
+              "answer": "4723648000000",
+              "round_id": "129127208515966889558",
+              "updated_at": 1798089527
+            },
+            {
+              "answer": "4748270863285",
+              "round_id": "129127208515966889559",
+              "updated_at": 1798090343
+            },
+            {
+              "answer": "4775914000000",
+              "round_id": "129127208515966889560",
+              "updated_at": 1798091519
+            },
+            {
+              "answer": "4757127405189",
+              "round_id": "129127208515966889561",
+              "updated_at": 1798095143
+            },
+            {
+              "answer": "4781307932435",
+              "round_id": "129127208515966889562",
+              "updated_at": 1798097939
+            },
+            {
+              "answer": "4806375330243",
+              "round_id": "129127208515966889563",
+              "updated_at": 1798100819
+            },
+            {
+              "answer": "4813033100000",
+              "round_id": "129127208515966889564",
+              "updated_at": 1798104443
+            },
+            {
+              "answer": "4827040502387",
+              "round_id": "129127208515966889565",
+              "updated_at": 1798108055
+            },
+            {
+              "answer": "4819766551503",
+              "round_id": "129127208515966889566",
+              "updated_at": 1798111679
+            },
+            {
+              "answer": "4834492587075",
+              "round_id": "129127208515966889567",
+              "updated_at": 1798115315
+            },
+            {
+              "answer": "4860836513838",
+              "round_id": "129127208515966889568",
+              "updated_at": 1798117319
+            },
+            {
+              "answer": "4850289852918",
+              "round_id": "129127208515966889569",
+              "updated_at": 1798120931
+            }
+          ]
+        },
+        "schema_version": "1.10.0",
+        "window_seconds": 1209600
+      }
+    },
+    "market": {
+      "block": 26700726,
+      "chain_id": 1,
+      "collateral_token": {
+        "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "blacklist": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlacklisted(address)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": "isBlacklisted(address) answers",
+          "status": "ok",
+          "value": true
+        },
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x91149353e08445ba77a52bf7e4cef919054027f4ad42812b4314bbaf2abd8b71"
+        },
+        "decimals": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 8
+        },
+        "name": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "name()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000014436f696e62617365205772617070656420425443000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "Coinbase Wrapped BTC"
+        },
+        "owner": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "owner()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000bbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f"
+        },
+        "pausable": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "paused() answers a bool",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": true
+        },
+        "paused": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": false
+        },
+        "proxy": {
+          "admin": {
+            "evidence": [
+              {
+                "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                "args": [],
+                "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x00000000000000000000000042d90b3faf2287475cdc863706bd7cc3e938c2af"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af"
+          },
+          "implementation": {
+            "evidence": [
+              {
+                "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                "args": [],
+                "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x0000000000000000000000007458bfdc30034eb860b265e6068121d18fa5aa72"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0x7458bfdc30034eb860b265e6068121d18fa5aa72"
+          },
+          "kind": "zeppelinos"
+        },
+        "symbol": {
+          "evidence": [
+            {
+              "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "args": [],
+              "call": "symbol()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "cbBTC"
+        }
+      },
+      "irm": {
+        "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x73b578a0cd95d0d6e77f85a3945a670a9b8679670f8fc190ca97e89a1f07f6cd"
+        },
+        "kind": "adaptive_curve",
+        "rate_at_target": {
+          "evidence": [
+            {
+              "address": "0x870ac11d48b15db9a138cf899d20f13f79ba00bc",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "rateAtTarget(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000000000000000000415d7151"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "1096642897"
+        }
+      },
+      "lltv": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "idToMarketParams(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000cbb7c0000ab88b473b1f5afd9ef808440eed33bf000000000000000000000000a6d6950c9f177f1de7f7757fb33539e3ec60182a000000000000000000000000870ac11d48b15db9a138cf899d20f13f79ba00bc0000000000000000000000000000000000000000000000000bef55718ad60000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "860000000000000000"
+      },
+      "loan_token": {
+        "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "blacklist": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [
+                "0x0000000000000000000000000000000000000000"
+              ],
+              "call": "isBlacklisted(address)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": "isBlacklisted(address) answers",
+          "status": "ok",
+          "value": true
+        },
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505"
+        },
+        "decimals": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "decimals()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000006"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 6
+        },
+        "name": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "name()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000855534420436f696e000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "USD Coin"
+        },
+        "owner": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "owner()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000fcb19e6a322b27c06842a71e8c725399f049ae3a"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0xfcb19e6a322b27c06842a71e8c725399f049ae3a"
+        },
+        "pausable": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "paused() answers a bool",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": true
+        },
+        "paused": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "paused()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": false
+        },
+        "proxy": {
+          "admin": {
+            "evidence": [
+              {
+                "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "args": [],
+                "call": "storage[0x10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x000000000000000000000000807a96288a1a408dbc13de2b1d087d10356395d2"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0x807a96288a1a408dbc13de2b1d087d10356395d2"
+          },
+          "implementation": {
+            "evidence": [
+              {
+                "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                "args": [],
+                "call": "storage[0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3]",
+                "error": null,
+                "kind": "storage",
+                "raw": "0x00000000000000000000000043506849d7c04f9138d1a2050bbf3a0c054402dd"
+              }
+            ],
+            "reason": null,
+            "status": "ok",
+            "value": "0x43506849d7c04f9138d1a2050bbf3a0c054402dd"
+          },
+          "kind": "zeppelinos"
+        },
+        "symbol": {
+          "evidence": [
+            {
+              "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "args": [],
+              "call": "symbol()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553444300000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "USDC"
+        }
+      },
+      "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "morpho": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "oracle": {
+        "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+        "code_hash": {
+          "evidence": [
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "eth_getCode",
+              "error": null,
+              "kind": "code",
+              "raw": null
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0x2f02515e84336f19fede110d7b3fee0a087c629adb34a32c165559303675bf11"
+        },
+        "feeds": [
+          {
+            "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+            "aggregator": {
+              "evidence": [
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [],
+                  "call": "aggregator()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000004a3411ac2948b33c69666b35cc6d055b27ea84f1"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "0x4a3411ac2948b33c69666b35cc6d055b27ea84f1"
+            },
+            "decimals": {
+              "evidence": [
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [],
+                  "call": "decimals()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": 8
+            },
+            "description": {
+              "evidence": [
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [],
+                  "call": "description()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000009425443202f205553440000000000000000000000000000000000000000000000"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": "BTC / USD"
+            },
+            "deviation_bps": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "heartbeat_seconds": {
+              "evidence": [],
+              "reason": "Chainlink keeps heartbeat and deviation off chain; no contract read returns them",
+              "status": "unknown",
+              "value": null
+            },
+            "kind": "chainlink_proxy",
+            "latest_round": {
+              "evidence": [
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e61000000000000000000000000000000000000000000000000000004694bcdc1f6000000000000000000000000000000000000000000000000000000006b2d25d5000000000000000000000000000000000000000000000000000000006b2d25e30000000000000000000000000000000000000000000000070000000000006e61"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "answer": "4850289852918",
+                "answered_in_round": "129127208515966889569",
+                "round_id": "129127208515966889569",
+                "started_at": 1798120917,
+                "updated_at": 1798120931
+              }
+            },
+            "pool": {
+              "evidence": [],
+              "reason": "description() does not name a Pendle oracle: no pool looked for",
+              "status": "unknown",
+              "value": null
+            },
+            "role": "base_feed_1",
+            "update_gaps": {
+              "evidence": [
+                {
+                  "address": null,
+                  "args": [],
+                  "call": "differences of updatedAt between consecutive rounds, newest first",
+                  "error": null,
+                  "kind": "derived",
+                  "raw": null
+                },
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [],
+                  "call": "latestRoundData()",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e61000000000000000000000000000000000000000000000000000004694bcdc1f6000000000000000000000000000000000000000000000000000000006b2d25d5000000000000000000000000000000000000000000000000000000006b2d25e30000000000000000000000000000000000000000000000070000000000006e61"
+                },
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [
+                    "129127208515966889568"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e600000000000000000000000000000000000000000000000000000046bc06f082e000000000000000000000000000000000000000000000000000000006b2d17a0000000000000000000000000000000000000000000000000000000006b2d17c70000000000000000000000000000000000000000000000070000000000006e60"
+                },
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [
+                    "129127208515966889567"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e5f000000000000000000000000000000000000000000000000000004659e369c43000000000000000000000000000000000000000000000000000000006b2d0fdf000000000000000000000000000000000000000000000000000000006b2d0ff30000000000000000000000000000000000000000000000070000000000006e5f"
+                },
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [
+                    "129127208515966889566"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e5e00000000000000000000000000000000000000000000000000000462307923cf000000000000000000000000000000000000000000000000000000006b2d01af000000000000000000000000000000000000000000000000000000006b2d01bf0000000000000000000000000000000000000000000000070000000000006e5e"
+                },
+                {
+                  "address": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+                  "args": [
+                    "129127208515966889565"
+                  ],
+                  "call": "getRoundData(uint80)",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000070000000000006e5d00000000000000000000000000000000000000000000000000000463e208d273000000000000000000000000000000000000000000000000000000006b2cf37f000000000000000000000000000000000000000000000000000000006b2cf3970000000000000000000000000000000000000000000000070000000000006e5d"
+                }
+              ],
+              "reason": null,
+              "status": "ok",
+              "value": {
+                "gaps_seconds": [
+                  3612,
+                  2004,
+                  3636,
+                  3624
+                ],
+                "max_seconds": 3636
+              }
+            }
+          }
+        ],
+        "fixed_price": {
+          "evidence": [
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "SCALE_FACTOR()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000052b7d2dcc80cd2e4000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "BASE_FEED_1()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000f4030086522a5beea4988f8ca5b36dbc97bee88c"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "BASE_FEED_2()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "QUOTE_FEED_1()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "QUOTE_FEED_2()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "BASE_VAULT()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "BASE_VAULT_CONVERSION_SAMPLE()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "QUOTE_VAULT()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "QUOTE_VAULT_CONVERSION_SAMPLE()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000000000000001"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": false
+        },
+        "kind": "morpho_chainlink_v2",
+        "price": {
+          "evidence": [
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "price()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x000000000000000000000000000000016ce52f4654dc93168b93e48b18000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "485028985291800000000000000000000000000"
+        },
+        "scale_factor": {
+          "evidence": [
+            {
+              "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+              "args": [],
+              "call": "SCALE_FACTOR()",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x00000000000000000000000000000000000000000052b7d2dcc80cd2e4000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "100000000000000000000000000"
+        },
+        "vaults": []
+      },
+      "protocol": "morpho_blue",
+      "schema_version": "1.10.0",
+      "state": {
+        "available_liquidity": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "totalSupplyAssets - totalBorrowAssets",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "28704031671480"
+        },
+        "fee": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "0"
+        },
+        "last_update": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": 1798120991
+        },
+        "total_borrow_assets": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "224223152156053"
+        },
+        "total_borrow_shares": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "200307961950107147168"
+        },
+        "total_supply_assets": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "252927183827533"
+        },
+        "total_supply_shares": {
+          "evidence": [
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "229044414988221374945"
+        },
+        "utilization_wad": {
+          "evidence": [
+            {
+              "address": null,
+              "args": [],
+              "call": "totalBorrowAssets * 1e18 / totalSupplyAssets",
+              "error": null,
+              "kind": "derived",
+              "raw": null
+            },
+            {
+              "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+              "args": [
+                "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+              ],
+              "call": "market(bytes32)",
+              "error": null,
+              "kind": "eth_call",
+              "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "reason": null,
+          "status": "ok",
+          "value": "886512666463511411"
+        }
+      }
+    },
+    "quote": {
+      "block": 26700726,
+      "chain_id": 1,
+      "collateral_token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "factory": "0x1f98431c8ad98523631ae4a59f267346ea31f984",
+      "hubs": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+      ],
+      "kind": "market_quote",
+      "loan_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "oracle_price": {
+        "evidence": [
+          {
+            "address": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+            "args": [],
+            "call": "price()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000016ce52f4654dc93168b93e48b18000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "485028985291800000000000000000000000000"
+      },
+      "pools": [
+        {
+          "address": "0xde250af8706ed45bfea849adc853d17e84dddb1f",
+          "fee": 100,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x54e58c986818903d2d86dafe03f5f5e6c2ca6710",
+          "fee": 500,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x4548280ac92507c9092a511c7396cbea78fa9e49",
+          "fee": 3000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x83b89eb587b7a6742022009aac28ba701c15ec5e",
+          "fee": 10000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x66bb2ecf89c92a11044a46411d0c9e0bc9e31340",
+          "fee": 100,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        },
+        {
+          "address": "0x66dd1acc5da42502ddd469277aed509d1de22b69",
+          "fee": 500,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        },
+        {
+          "address": "0x15aa01580ae866f9ff4dbe45e06e307941d90c7b",
+          "fee": 3000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        },
+        {
+          "address": "0xce1790bb9f2327525d5e99b2c2b92eb5a486c6f8",
+          "fee": 10000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        },
+        {
+          "address": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+          "fee": 100,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "fee": 500,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8",
+          "fee": 3000,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x7bea39867e4169dbe237d55c8242a8f2fcdcc387",
+          "fee": 10000,
+          "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0xbeb86d88110845400748b43386410f66402fd5aa",
+          "fee": 100,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "address": "0x8e39fb52033b97d303387ba01ec4c3c0afc7bda4",
+          "fee": 500,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "address": "0x3696ed1d5a75694dd9779976bc9e7c22e555f934",
+          "fee": 3000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+          "fee": 100,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf",
+          "fee": 500,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0xee4cf3b78a74affa38c6a926282bcd8b5952818d",
+          "fee": 3000,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0xbb256c2f1b677e27118b0345fd2b3894d2e6d487",
+          "fee": 10000,
+          "token_in": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+          "fee": 100,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+        },
+        {
+          "address": "0x0da6253560822973185297d5f32ff8fa38243afe",
+          "fee": 500,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+        },
+        {
+          "address": "0x3b04ac887795b2251e591d7636640d928a74408c",
+          "fee": 3000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+        },
+        {
+          "address": "0x2853486bb3b9763eb8a109fab33f5e08232ea7d5",
+          "fee": 10000,
+          "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+        },
+        {
+          "address": "0x026babd2ae9379525030fc2574e39bc156c10583",
+          "fee": 100,
+          "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x9a772018fbd77fcd2d25657e5c547baff3fd7d16",
+          "fee": 500,
+          "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35",
+          "fee": 3000,
+          "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "address": "0xcbfb0745b8489973bf7b334d54fdbd573df7ef3c",
+          "fee": 10000,
+          "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        }
+      ],
+      "quoter": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+      "quotes": [
+        {
+          "amount_in": "462288149",
+          "amount_out": "222276488473",
+          "oracle_value": "224223152156",
+          "route": [
+            {
+              "amount_in": "462288149",
+              "amount_out": "462164895",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "462288149",
+                    "100",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000000000000001b8c139f00000000000000000000000000000000000000010005f8086f673b15ad7f0e1e00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000015cc9"
+                }
+              ],
+              "fee": 100,
+              "pool": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+              "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+            },
+            {
+              "amount_in": "462164895",
+              "amount_out": "222276488473",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "462164895",
+                    "3000",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x00000000000000000000000000000000000000000000000000000033c0b60d190000000000000000000000000000000000000015e38c7ae3dd8d996636836e5100000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000025110"
+                }
+              ],
+              "fee": 3000,
+              "pool": "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35",
+              "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+              "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            }
+          ],
+          "size_bps": 10
+        },
+        {
+          "amount_in": "4622881496",
+          "amount_out": "2088360122223",
+          "oracle_value": "2242231521560",
+          "route": [
+            {
+              "amount_in": "4622881496",
+              "amount_out": "4620177344",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "4622881496",
+                    "100",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x0000000000000000000000000000000000000000000000000000000113624fc00000000000000000000000000000000000000001001d19fd33964462d332b6200000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000003c3f3"
+                }
+              ],
+              "fee": 100,
+              "pool": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+              "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+            },
+            {
+              "amount_in": "4620177344",
+              "amount_out": "2088360122223",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "4620177344",
+                    "3000",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000000000001e63bf6976f00000000000000000000000000000000000000147609183dcb1fc187ec339fea000000000000000000000000000000000000000000000000000000000000001900000000000000000000000000000000000000000000000000000000000a58ae"
+                }
+              ],
+              "fee": 3000,
+              "pool": "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35",
+              "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+              "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            }
+          ],
+          "size_bps": 100
+        },
+        {
+          "amount_in": "46228814968",
+          "amount_out": "2751389622283",
+          "oracle_value": "22422315215605",
+          "route": [
+            {
+              "amount_in": "46228814968",
+              "amount_out": "6284210179",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "46228814968",
+                    "100",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000000000000017691700300000000000000000000000000000000000003dac4d716d17236af003dbd2d0900000000000000000000000000000000000000000000000000000000000000260000000000000000000000000000000000000000000000000000000000507302"
+                }
+              ],
+              "fee": 100,
+              "pool": "0xe8f7c89c5efa061e340f2d2f206ec78fd8f7e124",
+              "token_in": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+              "token_out": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+            },
+            {
+              "amount_in": "6284210179",
+              "amount_out": "2751389622283",
+              "evidence": [
+                {
+                  "address": "0x61ffe014ba17989e743c5f6cb21bf9697530b21e",
+                  "args": [
+                    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+                    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "6284210179",
+                    "3000",
+                    "0"
+                  ],
+                  "call": "quoteExactInputSingle((address,address,uint256,uint24,uint160))",
+                  "error": null,
+                  "kind": "eth_call",
+                  "raw": "0x000000000000000000000000000000000000000000000000000002809b99e00b00000000000000000000000000000000000000137a6c24193267782be9408e79000000000000000000000000000000000000000000000000000000000000002a000000000000000000000000000000000000000000000000000000000010838d"
+                }
+              ],
+              "fee": 3000,
+              "pool": "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35",
+              "token_in": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+              "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+            }
+          ],
+          "size_bps": 1000
+        }
+      ],
+      "schema_version": "1.10.0",
+      "total_borrow_assets": {
+        "evidence": [
+          {
+            "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+            "args": [
+              "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64"
+            ],
+            "call": "market(bytes32)",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000e60932f2324d00000000000000000000000000000000000000000000000c6aa139e7081761e10000000000000000000000000000000000000000000000000000cbee0555ad9500000000000000000000000000000000000000000000000adbd4d61dd6991ba0000000000000000000000000000000000000000000000000000000006b2d261f0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "224223152156053"
+      },
+      "venue": "uniswap_v3"
+    },
+    "supply": {
+      "block": 26700726,
+      "block_timestamp": 1798121243,
+      "burns": {
+        "count": 0,
+        "largest": [],
+        "total": "0"
+      },
+      "chain_id": 1,
+      "decimals": {
+        "evidence": [
+          {
+            "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+            "args": [],
+            "call": "decimals()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x0000000000000000000000000000000000000000000000000000000000000008"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": 8
+      },
+      "from_block": 26693584,
+      "from_timestamp": 1798034903,
+      "kind": "token_supply",
+      "mints": {
+        "count": 1,
+        "largest": [
+          {
+            "account": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+            "amount": "10921111710",
+            "block": 26699454,
+            "transaction": "0x75f66b1c8bbc12e9a05731cf9e427059c3f28623ce3e6b34b000ce4da3e2e46f"
+          }
+        ],
+        "total": "10921111710"
+      },
+      "schema_version": "1.10.0",
+      "symbol": {
+        "evidence": [
+          {
+            "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+            "args": [],
+            "call": "symbol()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056362425443000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "cbBTC"
+      },
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "total_supply": {
+        "evidence": [
+          {
+            "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+            "args": [],
+            "call": "totalSupply()",
+            "error": null,
+            "kind": "eth_call",
+            "raw": "0x000000000000000000000000000000000000000000000000000005147208bcf9"
+          }
+        ],
+        "reason": null,
+        "status": "ok",
+        "value": "5585370660089"
+      }
+    }
+  },
+  "explanation": null,
+  "findings": [
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/4/account"
+      ],
+      "explanation": "cbBTC: the control path of blacklister ends at 0x5130bf38bf5342aa06cc79b8cc198cce832b01af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 26700726).",
+      "question": "control",
+      "rule": "control.single_key_freeze",
+      "severity": "medium",
+      "subject": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+      "values": {
+        "block": "26700726",
+        "end": "0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+        "end_kind": "an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show",
+        "path": "Path: account with no code 0x5130bf38bf5342aa06cc79b8cc198cce832b01af",
+        "roles": "blacklister",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/3/account"
+      ],
+      "explanation": "cbBTC: the control path of pauser ends at 0x7399168043b684b57f198c42fc31558467cf2d6a: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x7399168043b684b57f198c42fc31558467cf2d6a. Whoever holds it can pause transfers or block an address alone, which can stop a liquidation (read at block 26700726).",
+      "question": "control",
+      "rule": "control.single_key_freeze",
+      "severity": "medium",
+      "subject": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+      "values": {
+        "block": "26700726",
+        "end": "0x7399168043b684b57f198c42fc31558467cf2d6a",
+        "end_kind": "an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show",
+        "path": "Path: account with no code 0x7399168043b684b57f198c42fc31558467cf2d6a",
+        "roles": "pauser",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/2/account"
+      ],
+      "explanation": "cbBTC: the control path of master_minter ends at 0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3. If one key holds it, that key can use that power alone (read at block 26700726).",
+      "question": "control",
+      "rule": "control.unshown_signer_role",
+      "severity": "medium",
+      "subject": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+      "values": {
+        "block": "26700726",
+        "end": "0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+        "end_kind": "an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show",
+        "path": "Path: account with no code 0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3",
+        "roles": "master_minter",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/1/account"
+      ],
+      "explanation": "cbBTC: the control path of owner ends at 0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f. If one key holds it, that key can use that power alone (read at block 26700726).",
+      "question": "control",
+      "rule": "control.unshown_signer_role",
+      "severity": "medium",
+      "subject": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+      "values": {
+        "block": "26700726",
+        "end": "0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+        "end_kind": "an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show",
+        "path": "Path: account with no code 0xbbc9b6001cf0a4fccffab7bdda1ab16cafb9db4f",
+        "roles": "owner",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/0/account",
+        "/documents/control/proxy"
+      ],
+      "explanation": "cbBTC is a proxy, and the path that can change its code ends at 0x42d90b3faf2287475cdc863706bd7cc3e938c2af: an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show. Path: account with no code 0x42d90b3faf2287475cdc863706bd7cc3e938c2af. If one key holds it, that key can replace the token's code, balances included (read at block 26700726).",
+      "question": "control",
+      "rule": "control.unshown_signer_upgrade",
+      "severity": "medium",
+      "subject": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+      "values": {
+        "block": "26700726",
+        "end": "0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+        "end_kind": "an address with no code: one private key, or a custody or MPC wallet whose signing policy the chain does not show",
+        "path": "Path: account with no code 0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "oracle_source",
+      "evidence": [
+        "/documents/market/collateral_token/symbol",
+        "/documents/market/loan_token/symbol"
+      ],
+      "explanation": "The price chain treats one USDC as worth exactly one USD: no feed converts between them. If the two trade apart, the market does not see it.",
+      "question": "price",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "USDC = USD",
+      "values": {
+        "from_asset": "USDC",
+        "to_asset": "USD"
+      }
+    },
+    {
+      "check": "oracle_source",
+      "evidence": [
+        "/documents/market/collateral_token/symbol",
+        "/documents/market/oracle/feeds/0/description"
+      ],
+      "explanation": "The price chain treats one cbBTC as worth exactly one BTC: no feed converts between them. If the two trade apart, the market does not see it.",
+      "question": "price",
+      "rule": "oracle.implicit_peg",
+      "severity": "medium",
+      "subject": "cbBTC = BTC",
+      "values": {
+        "from_asset": "cbBTC",
+        "to_asset": "BTC"
+      }
+    },
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/controllers/0/account",
+        "/documents/control/proxy"
+      ],
+      "explanation": "cbBTC is a proxy and no timelock with a delay stands in the path that can change its code. Path: account with no code 0x42d90b3faf2287475cdc863706bd7cc3e938c2af. A new implementation can go live in one transaction, with no notice to lenders (read at block 26700726).",
+      "question": "control",
+      "rule": "control.upgrade_without_delay",
+      "severity": "low",
+      "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "values": {
+        "block": "26700726",
+        "path": "Path: account with no code 0x42d90b3faf2287475cdc863706bd7cc3e938c2af",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "collateral_supply",
+      "evidence": [
+        "/documents/control/controllers/2",
+        "/documents/backing/layers/0"
+      ],
+      "explanation": "cbBTC: master_minter (0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3) can create supply, and the token converts into nothing the reader found on chain. What limits a mint is the issuer's own reserve and process, which the chain does not show (control read at block 26700726, backing at block 26700726).",
+      "question": "control",
+      "rule": "supply.unbounded_mint_authority",
+      "severity": "low",
+      "subject": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "values": {
+        "backing_block": "26700726",
+        "control_block": "26700726",
+        "roles": "master_minter (0x2b5b99d0096a1ae5641f5041f780a33d004fc1d3)",
+        "symbol": "cbBTC"
+      }
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/quote/quotes/1",
+        "/documents/quote/oracle_price",
+        "/documents/market/lltv"
+      ],
+      "explanation": "At block 26700726, selling collateral worth 1.00% of the borrow (46.2288 cbBTC) through Uniswap v3 returns 2,088,360 USDC, 6.86% below its oracle value of 2,242,231 USDC; the liquidator repays 2,148,057 USDC (incentive 4.38%). A sale worth 0.10% of the borrow still repays its debt. The limit is 1.00% of the borrow. Other venues and redemption are not read.",
+      "question": "exit",
+      "rule": "exit.thin_sale_liquidity",
+      "severity": "info",
+      "subject": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+      "values": {
+        "block": "26700726",
+        "incentive": "4.38%",
+        "limit": "1.00%",
+        "paying": "0.10%",
+        "repaid": "2,148,057 USDC",
+        "returned": "2,088,360 USDC",
+        "shortfall": "6.86%",
+        "size": "1.00%",
+        "sold": "46.2288 cbBTC",
+        "value": "2,242,231 USDC",
+        "venue": "Uniswap v3"
+      }
+    },
+    {
+      "check": "feed_liveness",
+      "evidence": [
+        "/documents/market/oracle/kind",
+        "/documents/market/oracle/feeds"
+      ],
+      "explanation": "The oracle (morpho_chainlink_v2) uses each feed's latest answer without checking when it was updated. If one of its 1 feeds stops, the market keeps lending and liquidating on the last value.",
+      "question": "price",
+      "rule": "liveness.no_staleness_guard",
+      "severity": "info",
+      "subject": "0xa6d6950c9f177f1de7f7757fb33539e3ec60182a",
+      "values": {
+        "feeds": "1",
+        "kind": "morpho_chainlink_v2"
+      }
+    }
+  ],
+  "generated_at": "2026-12-24T14:07:30Z",
+  "kind": "market_report",
+  "loan": "USDC",
+  "market_id": "0x64d65c9a2d91c36d56fbc42d69e979335320169b3df63bf92789e2c8883fcc64",
+  "report_version": "1.1.0",
+  "schema_version": "1.10.0",
+  "severity": "medium",
+  "status": "draft",
+  "stress": [],
+  "unevaluated": [
+    {
+      "check": "collateral_control",
+      "evidence": [
+        "/documents/control/role_events"
+      ],
+      "question": "control",
+      "reason": "the token's role events were not read, so the contracts that hold a role on it, and who holds a role on those, are not known",
+      "rule": "control.single_key_on_mint_contract"
+    },
+    {
+      "check": "exit",
+      "evidence": [
+        "/documents/market/market_id"
+      ],
+      "question": "exit",
+      "reason": "no vault document on this chain was supplied",
+      "rule": "exit.vault_concentration"
+    }
+  ]
+}
