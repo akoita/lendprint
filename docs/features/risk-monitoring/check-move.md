@@ -53,6 +53,7 @@ judged the move.
 | `mandate.max_amount` | stop above the cap; ask with no cap | `mandate/max_amount/<token>` |
 | `finding.<rule>` | by severity, against `go_up_to` and `stop_at` | the finding's report pointers |
 | `alert.<rule>` | at least ask; stop at `stop_at` | the change-watch alert |
+| `vault.queued.<kind>` (vault) | at least ask; stop at `stop_at` | the alert from [`riskdesk queued`](queued-changes.md#read-by-check-move) |
 | `market.liquidity` | ask above the share; stop for a borrow above free liquidity | `/checks/exit/available_liquidity` |
 | `market.loss` (deposit) | ask above `max_loss_bps`, or with no quote | `/checks/exit/sales/<i>` |
 | `position.health` (borrow) | stop below `min_health_factor` | `/documents/market/oracle/price`, `/documents/market/lltv` |
