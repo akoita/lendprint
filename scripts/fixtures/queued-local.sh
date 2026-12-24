@@ -5,7 +5,8 @@
 # id 1, nothing forked, nothing sent anywhere else), queues four changes on a vault, then
 # records `riskdesk queued` reading it. The markets, tokens and amounts are made up.
 #
-# Needs: anvil and cast (Foundry), solc 0.8.19 and 0.8.26 (static binaries from the
+# Needs: anvil and cast (Foundry, the version in .tool-versions: block hashes differ
+# between versions), solc 0.8.19 and 0.8.26 (static binaries from the
 # ethereum/solidity GitHub releases), git, and the repository's uv environment.
 # Sources, by commit:
 #   morpho-org/metamorpho-v1.1   0f9b82723d804b78bd4b76c0fe81a14722aa2550

@@ -208,7 +208,7 @@ def _severity_verdict(severity: str, mandate: Mandate) -> Verdict:
 
 
 def _parse_time(text: str) -> datetime:
-    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+    return datetime.fromisoformat(text)
 
 
 def source_json(source: Source) -> dict[str, Any]:

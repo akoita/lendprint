@@ -445,32 +445,44 @@ def render(board: dict[str, Any], command: str) -> str:
         "",
         "## Result",
         "",
-        "| Question | First run, rules as written | This run, rules changed after looking | "
-        "Target | Verdict of this run |",
+        (
+            "| Question | First run, rules as written | This run, rules changed after looking | "
+            "Target | Verdict of this run |"
+        ),
         "|---|---|---|---|---|",
-        f"| Incidents with a finding of high severity or above, at the pinned block | "
-        f"{before('incidents_flagged_high', 'incidents')} | "
-        f"{result['incidents_flagged_high']} of {result['incidents']} | "
-        f"at least {target['incidents_flagged_high']} | "
-        f"{_met(result['incident_target_met'])} |",
-        f"| The same, from a rule that describes what later went wrong | "
-        f"{before('incidents_flagged_high_by_a_cause_rule', 'incidents')} | "
-        f"{result['incidents_flagged_high_by_a_cause_rule']} of {result['incidents']} | "
-        "none set | |",
-        f"| Healthy markets with a finding of high severity or above | "
-        f"{before('healthy_markets_with_high', 'healthy_markets_read', percent=True)} | "
-        f"{result['healthy_markets_with_high']} of {result['healthy_markets_read']} "
-        f"({result['healthy_high_percent'] or 'not measured'}%) | "
-        f"at most {target['healthy_high_percent_at_most']}% | "
-        f"{_met(result['healthy_target_met'])} |",
+        (
+            f"| Incidents with a finding of high severity or above, at the pinned block | "
+            f"{before('incidents_flagged_high', 'incidents')} | "
+            f"{result['incidents_flagged_high']} of {result['incidents']} | "
+            f"at least {target['incidents_flagged_high']} | "
+            f"{_met(result['incident_target_met'])} |"
+        ),
+        (
+            f"| The same, from a rule that describes what later went wrong | "
+            f"{before('incidents_flagged_high_by_a_cause_rule', 'incidents')} | "
+            f"{result['incidents_flagged_high_by_a_cause_rule']} of {result['incidents']} | "
+            "none set | |"
+        ),
+        (
+            f"| Healthy markets with a finding of high severity or above | "
+            f"{before('healthy_markets_with_high', 'healthy_markets_read', percent=True)} | "
+            f"{result['healthy_markets_with_high']} of {result['healthy_markets_read']} "
+            f"({result['healthy_high_percent'] or 'not measured'}%) | "
+            f"at most {target['healthy_high_percent_at_most']}% | "
+            f"{_met(result['healthy_target_met'])} |"
+        ),
         "",
-        f"Only the first run is a test of the rules. {len(board['changes'])} rules were "
-        "changed or added afterwards, with its result in view: the second column shows "
-        "what those changes do on the same markets, not how the rules would do on new "
-        "ones. [Every change is listed below](#rules-changed-after-the-first-run).",
+        (
+            f"Only the first run is a test of the rules. {len(board['changes'])} rules were "
+            "changed or added afterwards, with its result in view: the second column shows "
+            "what those changes do on the same markets, not how the rules would do on new "
+            "ones. [Every change is listed below](#rules-changed-after-the-first-run)."
+        ),
         "",
-        "| Incident | Market | Days ahead | High findings, first run | High findings, this run "
-        "| High finding on the cause |",
+        (
+            "| Incident | Market | Days ahead | High findings, first run | High findings, this run "
+            "| High finding on the cause |"
+        ),
         "|---|---|---|---|---|---|",
     ]
     earlier = {incident["id"]: incident for incident in (first["incidents"] if first else [])}
@@ -490,11 +502,15 @@ def render(board: dict[str, Any], command: str) -> str:
         "",
         "## Rules changed after the first run",
         "",
-        "Each of these was changed or added after the first result was known. The counts are "
-        "incidents and healthy markets the rule fires on, before and after.",
+        (
+            "Each of these was changed or added after the first result was known. The counts are "
+            "incidents and healthy markets the rule fires on, before and after."
+        ),
         "",
-        "| Rule | Check | Change | Why | Severity | Incidents, before | after | "
-        "Healthy markets, before | after |",
+        (
+            "| Rule | Check | Change | Why | Severity | Incidents, before | after | "
+            "Healthy markets, before | after |"
+        ),
         "|---|---|---|---|---|---|---|---|---|",
     ]
     now = {rule["rule"]: rule for rule in board["rules"]}
@@ -522,23 +538,33 @@ def render(board: dict[str, Any], command: str) -> str:
         "flowchart LR",
         '    cases["cases.json: incident, market, pinned block, sources"] --> record',
         '    record["record_backtest: archive node, once"] --> documents',
-        '    documents["stored documents: market, feed history, token control, backing, '
-        'supply, sale quote"] --> checks',
+        (
+            '    documents["stored documents: market, feed history, token control, backing, '
+            'supply, sale quote"] --> checks'
+        ),
         '    checks["the six checks, offline"] --> board["scoreboard.json and this page"]',
         "```",
         "",
-        "- **Pinned block.** The last block before 00:00 UTC seven days before the incident's "
-        "date. Nothing after that block is read.",
-        "- **Same reads for every market.** "
-        f"{windows['feed_history_days']} days of feed history, {windows['supply_hours']} hours "
-        "of supply events, one sale quote on Uniswap v3. Vault documents are not read, so "
-        "`exit.vault_concentration` is never evaluated here.",
+        (
+            "- **Pinned block.** The last block before 00:00 UTC seven days before the incident's "
+            "date. Nothing after that block is read."
+        ),
+        (
+            "- **Same reads for every market.** "
+            f"{windows['feed_history_days']} days of feed history, {windows['supply_hours']} hours "
+            "of supply events, one sale quote on Uniswap v3. Vault documents are not read, so "
+            "`exit.vault_concentration` is never evaluated here."
+        ),
         f"- **Checks.** This run: {versions}. First run: {first_versions}.",
         f"- **Rules.** {board['rules_note']}",
-        "- **Flagged** means at least one finding of high or critical severity on a market of "
-        "the incident. Lower findings are listed and do not count.",
-        "- **Rules on the cause** were named while this backtest was written, after the first "
-        "run. They help reading. They are not part of the headline count.",
+        (
+            "- **Flagged** means at least one finding of high or critical severity on a market of "
+            "the incident. Lower findings are listed and do not count."
+        ),
+        (
+            "- **Rules on the cause** were named while this backtest was written, after the first "
+            "run. They help reading. They are not part of the headline count."
+        ),
         "",
         "## Incidents",
     ]
@@ -552,8 +578,10 @@ def render(board: dict[str, Any], command: str) -> str:
             "",
             f"- **Kind:** {incident['kind']}",
             f"- **When:** {_day(incident['happened_at'])}",
-            f"- **Pinned:** {chain} block {incident['block']} "
-            f"({_day(incident['block_time'])}), {incident['days_ahead']} days ahead",
+            (
+                f"- **Pinned:** {chain} block {incident['block']} "
+                f"({_day(incident['block_time'])}), {incident['days_ahead']} days ahead"
+            ),
             f"- **What happened:** {incident['what_happened']}",
         ]
         if incident["caveat"]:
@@ -597,24 +625,30 @@ def render(board: dict[str, Any], command: str) -> str:
         "",
         "## Healthy set",
         "",
-        f"{healthy['selection']} Read at {chain} block {healthy['block']} "
-        f"({_day(healthy['block_time'])}).",
+        (
+            f"{healthy['selection']} Read at {chain} block {healthy['block']} "
+            f"({_day(healthy['block_time'])})."
+        ),
         "",
-        f"{result['healthy_markets_with_high']} of {result['healthy_markets_read']} markets read "
-        f"have a finding of high severity or above. "
-        f"{result['healthy_markets'] - result['healthy_markets_read']} could not be read.",
+        (
+            f"{result['healthy_markets_with_high']} of {result['healthy_markets_read']} markets read "
+            f"have a finding of high severity or above. "
+            f"{result['healthy_markets'] - result['healthy_markets_read']} could not be read."
+        ),
     ]
     window = healthy["afterwards"]
     if window is not None:
         lines += [
             "",
-            f"Healthy is checked against the chain: in the {window['days']} days after the "
-            f"pinned block (to block {window['to_block']}), "
-            f"{result['healthy_markets_with_bad_debt_afterwards']} of these markets had a "
-            "liquidation that left bad debt, "
-            f"{result['healthy_markets_with_bad_debt_and_high']} of them with a high finding "
-            "above. They stay in the set and in the count. Bad debt appears here only when a "
-            "liquidation realises it: a position left under water does not.",
+            (
+                f"Healthy is checked against the chain: in the {window['days']} days after the "
+                f"pinned block (to block {window['to_block']}), "
+                f"{result['healthy_markets_with_bad_debt_afterwards']} of these markets had a "
+                "liquidation that left bad debt, "
+                f"{result['healthy_markets_with_bad_debt_and_high']} of them with a high finding "
+                "above. They stay in the set and in the count. Bad debt appears here only when a "
+                "liquidation realises it: a position left under water does not."
+            ),
         ]
     lines += [
         "",
@@ -636,11 +670,15 @@ def render(board: dict[str, Any], command: str) -> str:
         "",
         "## Rule by rule",
         "",
-        "How many incidents and how many healthy markets each rule fired on. A rule that fires "
-        "on most healthy markets does not separate them from the incidents.",
+        (
+            "How many incidents and how many healthy markets each rule fired on. A rule that fires "
+            "on most healthy markets does not separate them from the incidents."
+        ),
         "",
-        f"| Rule | Severity | Incidents (of {result['incidents']}) | "
-        f"Healthy markets (of {result['healthy_markets_read']}) | Changed after the first run |",
+        (
+            f"| Rule | Severity | Incidents (of {result['incidents']}) | "
+            f"Healthy markets (of {result['healthy_markets_read']}) | Changed after the first run |"
+        ),
         "|---|---|---|---|---|",
     ]
     for rule in board["rules"]:

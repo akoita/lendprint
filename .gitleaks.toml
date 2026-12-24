@@ -18,6 +18,8 @@ paths = [
   # Foundry build output. With the AST that Halmos asks for, it embeds forge-std's
   # StdChains.sol source, which holds that library's public default RPC URLs.
   '''(^|/)contracts/out(-proofs)?/''',
+  # Foundry's compiler and lint caches (lint-cache.json holds content hashes).
+  '''(^|/)contracts/cache(-proofs)?/''',
   '''(^|/)\.toolkit/''',
 ]
 

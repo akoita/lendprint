@@ -18,9 +18,15 @@ import subprocess
 from collections.abc import Sequence
 from pathlib import Path
 from types import TracebackType
-from typing import IO, Any
+from typing import IO, Any, Self
 
-from riskdesk.adapters.evm import argument_types, decode, encode_args, keccak256, selector
+from riskdesk.adapters.evm import (
+    argument_types,
+    decode,
+    encode_args,
+    keccak256,
+    selector,
+)
 from riskdesk.adapters.jsonrpc import CallReverted, RpcError
 from riskdesk.stress.fork import BLOCK_SECONDS, TransactionReverted
 
@@ -59,7 +65,7 @@ class RevmFork:
         ]
         self._process: subprocess.Popen[str] | None = None
 
-    def __enter__(self) -> RevmFork:
+    def __enter__(self) -> Self:
         self._process = subprocess.Popen(
             self._command,
             stdin=subprocess.PIPE,

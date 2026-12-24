@@ -115,11 +115,11 @@ def record(root: Path, chain_id: int, block: int, market_ids: list[str]) -> None
                 lambda a=address: read_feed_history(evm, a, HISTORY_DAYS * DAY),
             )
         if token:
-            _write(path("token", token), lambda: ControlReader(evm).token(token))
-            _write(path("backing", token), lambda: BackingReader(evm).token(token))
+            _write(path("token", token), lambda t=token: ControlReader(evm).token(t))
+            _write(path("backing", token), lambda t=token: BackingReader(evm).token(t))
             _write(
                 path("supply", token),
-                lambda: read_token_supply(evm, token, SUPPLY_HOURS * 3_600),
+                lambda t=token: read_token_supply(evm, t, SUPPLY_HOURS * 3_600),
             )
             _write(path("quote", market_id), lambda m=market_id: read_market_quote(evm, m))
         spent = evm.requests - before

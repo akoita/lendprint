@@ -14,11 +14,11 @@ from riskdesk.domain.models import Market, Position
 pytestmark = pytest.mark.unit
 
 # 10 WETH at 2,000 USDC, 86% LLTV: up to 17,200 USDC of debt.
-MARKET = Market("m", "WETH", "USDC", lltv=D("0.86"), price=D("2000"))
+MARKET = Market("m", "WETH", "USDC", lltv=D("0.86"), price=D(2000))
 
 
 def test_max_debt_is_collateral_value_times_lltv():
-    assert max_debt(Position("a", D(10), D(0)), MARKET) == D("17200")
+    assert max_debt(Position("a", D(10), D(0)), MARKET) == D(17200)
 
 
 def test_health_factor_is_max_debt_over_debt():

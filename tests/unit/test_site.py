@@ -116,7 +116,7 @@ def test_a_file_that_is_not_a_report_stops_the_build(tmp_path, capsys):
 
 
 def test_published_json_validates_against_the_published_schema(site):
-    out, built = site
+    out, _built = site
     schema = json.loads((out / "api/v1/schema/market-report.schema.json").read_text())
     jsonschema.Draft202012Validator.check_schema(schema)
     reports = sorted((out / "api/v1/markets").rglob("*.json"))

@@ -25,9 +25,20 @@ from typing import Any
 from riskdesk.adapters.evm import encode_args, keccak256
 from riskdesk.adapters.jsonrpc import RpcError
 from riskdesk.adapters.market_quote import FEES, UNISWAP_V3
-from riskdesk.adapters.morpho import MORPHO_BLUE, VIRTUAL_ASSETS, VIRTUAL_SHARES, WAD, ZERO
+from riskdesk.adapters.morpho import (
+    MORPHO_BLUE,
+    VIRTUAL_ASSETS,
+    VIRTUAL_SHARES,
+    WAD,
+    ZERO,
+)
 from riskdesk.checks.exit import liquidation_incentive_factor
-from riskdesk.stress.fork import ForkEngine, TransactionReverted, calldata, constant_oracle
+from riskdesk.stress.fork import (
+    ForkEngine,
+    TransactionReverted,
+    calldata,
+    constant_oracle,
+)
 from riskdesk.stress.scenario import Scenario
 
 RESULT_VERSION = "1.0.0"

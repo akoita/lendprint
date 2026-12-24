@@ -7,7 +7,13 @@ import pytest
 
 from riskdesk.adapters.evm import EvmReader, decode, selector
 from riskdesk.adapters.feed_history import MAX_ROUNDS, read_feed_history
-from riskdesk.adapters.jsonrpc import CallReverted, JsonRpc, RecordingRpc, ReplayRpc, RpcError
+from riskdesk.adapters.jsonrpc import (
+    CallReverted,
+    JsonRpc,
+    RecordingRpc,
+    ReplayRpc,
+    RpcError,
+)
 from riskdesk.app.services import open_chain
 from riskdesk.schema.market_config import FeedHistory, dumps
 from tests.snapshots.record_feeds import DAY, FEEDS, HERE, path_for

@@ -13,7 +13,13 @@ from pathlib import Path
 import pytest
 
 from riskdesk.app.cli import main
-from riskdesk.checks.liveness import RULES, Limits, LivenessReport, _weekends, check_liveness
+from riskdesk.checks.liveness import (
+    RULES,
+    Limits,
+    LivenessReport,
+    _weekends,
+    check_liveness,
+)
 from riskdesk.schema.market_config import FeedHistory, Market, dumps
 from tests.snapshots.record import HERE as MARKETS
 from tests.snapshots.record_feeds import path_for

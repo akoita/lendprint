@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from fractions import Fraction
 from pathlib import Path
+from typing import ClassVar
 
 import httpx
 import pytest
@@ -167,7 +168,7 @@ class MarketNode:
     """A node with one market created at ``created`` and three addresses that borrowed."""
 
     created = 1_234
-    owes = {"0x" + "a1" * 20: 5, "0x" + "a2" * 20: 0, "0x" + "a3" * 20: 9}
+    owes: ClassVar[dict[str, int]] = {"0x" + "a1" * 20: 5, "0x" + "a2" * 20: 0, "0x" + "a3" * 20: 9}
 
     def __init__(self):
         self.log_ranges: list[tuple[int, int]] = []

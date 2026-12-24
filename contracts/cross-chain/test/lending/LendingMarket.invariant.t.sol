@@ -2,7 +2,6 @@
 pragma solidity ^0.8.30;
 
 import {Test} from "forge-std/Test.sol";
-import {StdInvariant} from "forge-std/StdInvariant.sol";
 import {LendingMarket} from "cross-chain/lending/LendingMarket.sol";
 import {LendingMarketBase, TestOracle, TestToken} from "./LendingMarketBase.sol";
 
@@ -184,7 +183,7 @@ contract MarketHandler is Test {
 ///      selector, so any other revert, or a failed assertion inside the handler, fails the run.
 /// forge-config: default.invariant.fail-on-revert = true
 /// forge-config: nightly.invariant.fail-on-revert = true
-contract LendingMarketInvariantTest is StdInvariant, LendingMarketBase {
+contract LendingMarketInvariantTest is LendingMarketBase {
     MarketHandler internal handler;
 
     function setUp() public override {

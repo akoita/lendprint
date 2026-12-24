@@ -256,11 +256,13 @@ def _explanation(report: MarketReport) -> str:
     edited = len(report.approval.explanation_edits or []) if report.approval else 0
     parts = [
         '<h2 id="explanation">Explanation</h2>',
-        '<p class="notice">Written by a language model '
-        f"(<code>{_e(by.model)}</code>, prompt {_e(by.prompt_version)}) from the findings below, "
-        "which the checks produced. A program checked every number and address it states "
-        f"against the report, and the reviewer approved it ({_e(edited)} statements edited). "
-        "The findings and severities are not the model's.</p>",
+        (
+            '<p class="notice">Written by a language model '
+            f"(<code>{_e(by.model)}</code>, prompt {_e(by.prompt_version)}) from the findings below, "
+            "which the checks produced. A program checked every number and address it states "
+            f"against the report, and the reviewer approved it ({_e(edited)} statements edited). "
+            "The findings and severities are not the model's.</p>"
+        ),
         listed(shown.summary),
     ]
     if reasons:
@@ -394,9 +396,11 @@ def _market_page(
         '<h2 id="history">Change history</h2>',
         _history(history, root),
         '<h2 id="verify">Check it yourself</h2>',
-        "<p>Every value in the JSON report cites the chain read it came from. Download the "
-        "report and re-execute every read against your own archive node:</p>"
-        f"<p><code>riskdesk verify {_e(report.market_id)}.json</code></p>",
+        (
+            "<p>Every value in the JSON report cites the chain read it came from. Download the "
+            "report and re-execute every read against your own archive node:</p>"
+            f"<p><code>riskdesk verify {_e(report.market_id)}.json</code></p>"
+        ),
     ]
     return _page(_title(report), "\n".join(body), root, generated_at)
 
@@ -421,9 +425,11 @@ def _index_page(latest: list[MarketReport], generated_at: datetime, skipped: int
     )
     body = [
         "<h1>Lending market risk reports</h1>",
-        "<p>Each report answers three questions about one lending market at one block: is "
-        "the price right, who controls the collateral, and can lenders leave. Every claim "
-        "cites the chain read behind it.</p>",
+        (
+            "<p>Each report answers three questions about one lending market at one block: is "
+            "the price right, who controls the collateral, and can lenders leave. Every claim "
+            "cites the chain read behind it.</p>"
+        ),
         f'<p class="notice">{_e(DISCLAIMER)}</p>',
         table,
         '<p class="muted">Only reports a person approved are published.'
@@ -448,21 +454,27 @@ def _backtest_page(board: dict[str, Any], generated_at: datetime) -> str:
     ]
     body = [
         "<h1>Backtest scoreboard</h1>",
-        "<p>Every rule run on past incidents, at a block at least seven days before each, "
-        "and on markets with no known incident. Misses are published.</p>",
+        (
+            "<p>Every rule run on past incidents, at a block at least seven days before each, "
+            "and on markets with no known incident. Misses are published.</p>"
+        ),
         f'<p class="notice">{_e(board["rules_note"])}</p>',
         _facts(
             [
                 (
                     "Incidents flagged high",
-                    f"{_e(result['incidents_flagged_high'])} of {_e(result['incidents'])} "
-                    f"(target {_e(target['incidents_flagged_high'])})",
+                    (
+                        f"{_e(result['incidents_flagged_high'])} of {_e(result['incidents'])} "
+                        f"(target {_e(target['incidents_flagged_high'])})"
+                    ),
                 ),
                 (
                     "Healthy markets with a high finding",
-                    f"{_e(result['healthy_markets_with_high'])} of "
-                    f"{_e(result['healthy_markets_read'])}, {_e(result['healthy_high_percent'])}% "
-                    f"(target at most {_e(target['healthy_high_percent_at_most'])}%)",
+                    (
+                        f"{_e(result['healthy_markets_with_high'])} of "
+                        f"{_e(result['healthy_markets_read'])}, {_e(result['healthy_high_percent'])}% "
+                        f"(target at most {_e(target['healthy_high_percent_at_most'])}%)"
+                    ),
                 ),
                 ("Rule set", _e(versions)),
                 ("Full result", f'<a href="../{API}/backtest.json">backtest.json</a>'),

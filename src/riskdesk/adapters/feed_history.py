@@ -11,9 +11,17 @@ time are enough for the stale-price check.
 
 from __future__ import annotations
 
+import itertools
+
 from riskdesk.adapters.evm import EvmReader, Read
 from riskdesk.adapters.morpho import ROUND_MASK, _str, evidence, observed, unknown
-from riskdesk.schema.market_config import Evidence, FeedHistory, LatestRound, Observed, Round
+from riskdesk.schema.market_config import (
+    Evidence,
+    FeedHistory,
+    LatestRound,
+    Observed,
+    Round,
+)
 
 ROUND = ["uint80", "int256", "uint256", "uint256", "uint80"]
 GET_ROUND = "getRoundData(uint80)"
@@ -109,7 +117,7 @@ def _rounds(
     rounds.append(
         Round(round_id=str(latest_id), answer=str(latest.values[1]), updated_at=latest_at)
     )
-    if any(b.updated_at < a.updated_at for a, b in zip(rounds, rounds[1:], strict=False)):
+    if any(b.updated_at < a.updated_at for a, b in itertools.pairwise(rounds)):
         reason = "round timestamps go backwards: the series is not a usable history"
         return unknown(reason, *probes), False, missing
     why = f"every round id from {phase | first} to {latest_id}, read with {GET_ROUND}"

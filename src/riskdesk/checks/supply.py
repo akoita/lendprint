@@ -18,7 +18,12 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict
 
 from riskdesk.checks.report import Finding, Rule, Unevaluated, fire
-from riskdesk.schema.market_config import Market, TokenBacking, TokenControl, TokenSupply
+from riskdesk.schema.market_config import (
+    Market,
+    TokenBacking,
+    TokenControl,
+    TokenSupply,
+)
 
 CHECK_VERSION = "1.0.0"
 

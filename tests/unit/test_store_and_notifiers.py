@@ -2,6 +2,7 @@ import json
 import threading
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import ClassVar
 
 import httpx
 import pytest
@@ -47,10 +48,10 @@ def test_outbox_appends_one_json_line_per_finding(tmp_path):
 
 
 class _Recorder(BaseHTTPRequestHandler):
-    bodies: list = []
+    bodies: ClassVar[list] = []
     status = 204
 
-    def do_POST(self):  # noqa: N802 (http.server API)
+    def do_POST(self):
         length = int(self.headers["Content-Length"])
         type(self).bodies.append(json.loads(self.rfile.read(length)))
         self.send_response(type(self).status)

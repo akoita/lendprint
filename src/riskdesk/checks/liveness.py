@@ -10,6 +10,7 @@ oracle source check's subject.
 
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from statistics import median
@@ -175,7 +176,7 @@ def _market_hours(rounds: list[Round], limits: Limits) -> tuple[int, int, int] |
         return None
     longest = [0] * len(windows)
     other: list[int] = []
-    for a, b in zip(rounds, rounds[1:], strict=False):
+    for a, b in itertools.pairwise(rounds):
         gap, on_weekend = b.updated_at - a.updated_at, False
         for i, (start, end) in enumerate(windows):
             if a.updated_at < end and b.updated_at > start:
@@ -274,7 +275,7 @@ def _check_feed(
             unevaluated,
         )
 
-    pairs = list(zip(rounds, rounds[1:], strict=False))
+    pairs = list(itertools.pairwise(rounds))
     gaps = [b.updated_at - a.updated_at for a, b in pairs]
     covered = rounds[-1].updated_at - rounds[0].updated_at
     widest = max(range(len(gaps)), key=gaps.__getitem__)

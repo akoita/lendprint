@@ -95,7 +95,7 @@ contracts() {
     python3 scripts/checks/check_abi_export.py
 }
 if touched '^contracts/'; then
-  if need forge 'foundryup --install v1.5.1 (https://getfoundry.sh)' "Smart Contracts"; then
+  if need forge 'foundryup --install v1.11.0 (https://getfoundry.sh)' "Smart Contracts"; then
     run "Smart Contracts" contracts
   fi
 else
@@ -113,7 +113,7 @@ riskdesk() { # same as the CI Risk Desk and Security Scan jobs
 }
 if touched '^(src|tests|sim)/|^(pyproject\.toml|uv\.lock|pytest\.ini|mypy\.ini)$'; then
   if need uv 'https://docs.astral.sh/uv/getting-started/installation/ (version in .tool-versions)' \
-    "Risk Desk" && need anvil 'foundryup --install v1.5.1 (https://getfoundry.sh)' "Risk Desk" &&
+    "Risk Desk" && need anvil 'foundryup --install v1.11.0 (https://getfoundry.sh)' "Risk Desk" &&
     need cargo 'rustup toolchain install (version in .tool-versions)' "Risk Desk"; then
     run "Risk Desk" riskdesk
   fi
