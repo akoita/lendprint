@@ -1,0 +1,77 @@
+# TEMPORARY, one run, then deleted (owner approved 2026-12-24): records a past queued
+# vault change on Ethereum for #41 with the archive node in RISKDESK_ARCHIVE_RPC_URL_1.
+# It reads public chain state only. The recording holds requests and answers, never the
+# node's address; the job fails before upload if the address appears in any output file.
+name: Record a queued change (one-off)
+
+on:
+  push:
+    branches: ['record/41-queued-change']
+    paths: ['.github/workflows/record-queued-once.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-queued-once
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.13'
+  UV_VERSION: '0.11.32'
+  RUST_VERSION: '1.97.0'
+
+jobs:
+  record:
+    name: Record one past queued change
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Build the fork engine
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          cargo build --locked --release --manifest-path sim/Cargo.toml
+
+      - name: Record
+        shell: bash
+        env:
+          RISKDESK_RPC_URL_1: ${{ secrets.RISKDESK_ARCHIVE_RPC_URL_1 }}
+        run: |
+          if [ -z "$RISKDESK_RPC_URL_1" ]; then
+            echo "::error::the secret RISKDESK_ARCHIVE_RPC_URL_1 is not set"; exit 2
+          fi
+          pip install -q "uv==$UV_VERSION"
+          uv sync --locked --no-dev
+          out="$RUNNER_TEMP/queued"
+          # Output goes to a file first, and reaches the log only with the address removed.
+          status=0
+          uv run python scripts/fixtures/record_queued_mainnet.py "$out" > run.log 2>&1 || status=$?
+          host=$(python3 -c 'import os,urllib.parse as u; print(u.urlsplit(os.environ["RISKDESK_RPC_URL_1"]).hostname)')
+          python3 - "$host" <<'PY'
+          import os, sys
+          url, host = os.environ["RISKDESK_RPC_URL_1"], sys.argv[1]
+          text = open("run.log").read().replace(url, "<rpc>").replace(host, "<rpc host>")
+          print(text[-6000:])
+          PY
+          rm -f run.log
+          if [ -d "$out" ] && grep -rlF -e "$RISKDESK_RPC_URL_1" -e "$host" "$out"; then
+            echo "::error::an output file names the node; nothing is uploaded"; rm -rf "$out"; exit 3
+          fi
+          exit "$status"
+
+      - name: Upload the recording
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: queued-recording
+          path: ${{ runner.temp }}/queued
+          retention-days: 3
+          if-no-files-found: error

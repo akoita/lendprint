@@ -1263,7 +1263,7 @@ def cmd_queued(args: argparse.Namespace, settings: Settings) -> int:
                 file=sys.stderr,
             )
             return 2
-        live = JsonRpc(url, timeout=60, backoff=(1, 3, 9, 20, 40, 60))
+        live = JsonRpc(url, timeout=60, min_interval=args.pace, backoff=(1, 3, 9, 20, 40, 60))
         upstream = RecordingRpc(live) if args.record else live
     block = args.block or int(str(upstream.call("eth_blockNumber", [])), 16)
     catalogue, _ = Catalogue.load(Path(args.reports))
@@ -1937,6 +1937,9 @@ def build_parser() -> argparse.ArgumentParser:
     queued.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
     queued.add_argument("--block", type=int, help="block to read (default: latest)")
     queued.add_argument("--rpc", help="archive JSON-RPC URL (default: RISKDESK_RPC_URL_<chain>)")
+    queued.add_argument(
+        "--pace", type=float, default=0.0, help="least seconds between two requests to the node"
+    )
     queued.add_argument("--record", help="save every answer of the node to this file")
     queued.add_argument("--replay", help="answer from this recording: no network")
     queued.add_argument("--engine", choices=["revm", "anvil"], default="revm")
