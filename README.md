@@ -137,6 +137,10 @@ cd contracts/cross-chain && forge test
   rebuilt from the repository weekly, with no chain access.
 - **Analyst agent:** measured on 11 stored cases with a model as grader; no person has
   spot-checked the grades.
+- **The guard for agents (`check-move`) does not catch a stolen key or a forged
+  cross-chain message.** It reports the structure that makes one dangerous, and asks a
+  person; it cannot see the event coming. It missed 2 of the 5 past incidents this way:
+  [what it does not catch](docs/features/risk-monitoring/check-move.md#what-the-guard-does-not-catch).
 - Every feature and its status: [docs/features/README.md](docs/features/README.md).
 
 ## Feedback
