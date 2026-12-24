@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from riskdesk.adapters.evm import EvmReader
 from riskdesk.adapters.jsonrpc import ReplayRpc
+from riskdesk.guard import Mandate, Move, check_vault_move
 from riskdesk.queued import (
     MAX_UINT184,
     ZERO,
@@ -142,3 +145,48 @@ def test_the_fork_reader_answers_eth_call_only() -> None:
     assert rpc.call("eth_blockNumber", []) == "0x7"
     with pytest.raises(Exception, match="eth_call only"):
         rpc.call("eth_getLogs", [{}])
+
+
+# ------------------------------------------------------------------- read by check-move
+
+
+def _alert_line(vault: Vault, kind: str, proposed: str, observed_at: str) -> dict:
+    from dataclasses import replace
+
+    alert = alert_for(_change(kind, proposed), vault, vault, [], None)
+    return json.loads(json.dumps(replace(alert, observed_at=observed_at).to_json()))
+
+
+def test_check_move_asks_on_a_queued_change_and_stops_on_a_high_one(vault: Vault) -> None:
+    mandate = Mandate.model_validate_json((REPO / "tests/snapshots/guard/mandate.json").read_text())
+    now = datetime(2026, 12, 26, tzinfo=UTC)
+    alerts = [
+        _alert_line(vault, "timelock", "86400", "2026-12-25T00:00:00Z"),  # medium
+        _alert_line(vault, "guardian", ZERO, "2026-12-25T00:00:00Z"),  # high
+        _alert_line(vault, "timelock", "86400", "2026-11-01T00:00:00Z"),  # too old
+    ]
+    alerts[2]["rule"] = "queued.timelock"
+    move = Move(chain_id=1, vault=VAULT, action="deposit", amount=1)
+    answer = check_vault_move(move, mandate, vault.model_dump(mode="json"), {}, alerts, now)
+    queued = [c for c in answer.to_json()["reasons"] if c["check"].startswith("vault.queued.")]
+    assert [(c["check"], c["verdict"]) for c in queued] == [
+        ("vault.queued.timelock", "ask"),
+        ("vault.queued.guardian", "stop"),
+    ]
+    assert answer.verdict == "stop"
+
+
+def test_check_move_ignores_queued_changes_on_another_vault(vault: Vault) -> None:
+    mandate = Mandate.model_validate_json((REPO / "tests/snapshots/guard/mandate.json").read_text())
+    alert = _alert_line(vault, "guardian", ZERO, "2026-12-25T00:00:00Z")
+    alert["vault"] = "0x" + "ab" * 20
+    move = Move(chain_id=1, vault=VAULT, action="deposit", amount=1)
+    answer = check_vault_move(
+        move,
+        mandate,
+        vault.model_dump(mode="json"),
+        {},
+        [alert],
+        datetime(2026, 12, 26, tzinfo=UTC),
+    )
+    assert not [c for c in answer.to_json()["reasons"] if c["check"].startswith("vault.queued.")]

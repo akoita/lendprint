@@ -1307,6 +1307,10 @@ def cmd_queued(args: argparse.Namespace, settings: Settings) -> int:
             )
     if args.markdown:
         Path(args.markdown).write_text(render(result))
+    if args.outbox:
+        with Path(args.outbox).open("a") as outbox:
+            for alert in result.alerts:
+                outbox.write(json.dumps(alert.to_json(), sort_keys=True) + "\n")
     print(json.dumps(result.to_json(), indent=2))
     print(
         f"{len(result.queued)} queued changes, {len(result.alerts)} alerts, "
@@ -1946,6 +1950,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="how far back to look for SubmitCap and SubmitMarketRemoval (default: 30 days)",
     )
     queued.add_argument("--markdown", help="also write the alerts as Markdown to this file")
+    queued.add_argument("--outbox", help="append the alerts as JSON lines, for check-move --alerts")
     queued.set_defaults(func=cmd_queued)
     mcp.set_defaults(func=cmd_mcp)
 

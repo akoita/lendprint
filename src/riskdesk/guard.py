@@ -402,6 +402,46 @@ def _alert_checks(
     return checks
 
 
+def _queued_checks(
+    alerts: list[dict[str, Any]],
+    chain_id: int,
+    vault: str,
+    mandate: Mandate,
+    now: datetime,
+) -> list[Check]:
+    """Changes queued on the vault itself, from ``riskdesk queued``: each needs a person,
+    and one at or above the mandate's ``stop_at`` severity stops the move."""
+    checks: list[Check] = []
+    window = timedelta(hours=mandate.alert_window_hours)
+    for alert in alerts:
+        rule = str(alert.get("rule", ""))
+        if not rule.startswith("queued.") or alert.get("chain_id") != chain_id:
+            continue
+        if str(alert.get("vault", "")).lower() != vault:
+            continue
+        observed = alert.get("observed_at")
+        if observed and now - _parse_time(str(observed)) > window:
+            continue
+        severity = str(alert.get("severity", "high"))
+        if severity not in SEVERITIES:
+            severity = "high"
+        checks.append(
+            Check(
+                f"vault.{rule}",
+                _worse("ask", _severity_verdict(severity, mandate)),
+                f"a change is queued on the vault: {alert.get('message', '')}",
+                (),
+                {
+                    "severity": severity,
+                    "executable_at": alert.get("executable_at"),
+                    "observed_at": observed,
+                    "alert_id": alert.get("id"),
+                },
+            )
+        )
+    return checks
+
+
 def _liquidity_check(move: Move, report: dict[str, Any], mandate: Mandate) -> Check:
     exit_check = report["checks"].get("exit") or {}
     raw = exit_check.get("available_liquidity")
@@ -671,11 +711,13 @@ def check_vault_move(
         used.append(source_json(source))
         checks += _finding_checks(source, mandate, now, prefix=f"[{share} bps of the vault] ")
     checks += _alert_checks(alerts, move.chain_id, held, mandate, now)
+    address = str(vault.get("address", move.vault or "")).lower()
+    checks += _queued_checks(alerts, move.chain_id, address, mandate, now)
     return Answer(move, mandate, tuple(checks), tuple(used))
 
 
 def load_alerts(lines: list[str]) -> list[dict[str, Any]]:
-    """Alerts from the change watch's outbox: one JSON object per line."""
+    """Alerts as JSON lines: the change watch's outbox and ``riskdesk queued --outbox``."""
     alerts = []
     for line in lines:
         if line.strip():

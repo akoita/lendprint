@@ -48,6 +48,21 @@ reported total assets: the loss is kept in `lostAssets` and the share price does
 The alert compares what the markets in the queue hold before and after, so the loss shows,
 and says that the share price hides it.
 
+## Read by check-move
+
+`--outbox alerts.jsonl` appends each alert as one JSON line, the same file format as the
+change watch's outbox. `check-move --alerts alerts.jsonl` then judges a vault deposit with
+them: each change queued on that vault adds a `vault.queued.<kind>` check. It asks a
+person, and stops the move when the alert's severity reaches the mandate's `stop_at`.
+Alerts older than the mandate's `alert_window_hours` (by the block they were read at) are
+left out, so run `riskdesk queued` before each check.
+
+```bash
+uv run riskdesk queued 0x<vault> --chain-id 1 --outbox alerts.jsonl
+uv run riskdesk check-move --chain-id 1 --vault 0x<vault> --action deposit \
+  --amount 1000000 --mandate config/mandate.example.json --alerts alerts.jsonl
+```
+
 ## Tested on
 
 `tests/snapshots/queued/local-metamorpho-v1.1.rpc.json` records a local Anvil chain where
@@ -71,5 +86,5 @@ the money no longer reachable while the reported total assets stay at 1000
   report is named as such; its checks are not run.
 - A queued change on the vault's owner, fee or skim recipient is not timelocked in
   MetaMorpho and so is not here.
-- The alerts are written to standard output and a Markdown file. They are not yet sent
-  through the change watch's notifiers, and `check-move` does not read them yet.
+- The alerts go to standard output, a Markdown file and a JSON-lines outbox. They are
+  not sent through the change watch's notifiers.

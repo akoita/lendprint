@@ -98,6 +98,8 @@ class QueuedAlert:
     #: High and medium findings of the market a cap would open, from its report.
     market_findings: tuple[str, ...] = ()
     evidence: tuple[str, ...] = ()
+    #: The time of the block the change was read at: how old the alert is.
+    observed_at: str = ""
     queued_version: str = QUEUED_VERSION
 
     @property
@@ -533,6 +535,7 @@ def queued_changes(
                     else None
                 )
                 alerts.append(alert_for(change, before, after, compare(before, after), report))
+    alerts = [replace(alert, observed_at=_when(stamp)) for alert in alerts]
     return Result(chain_id, before.address, block, stamp, queued, alerts, engine, skipped)
 
 

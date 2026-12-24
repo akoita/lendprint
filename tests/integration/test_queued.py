@@ -123,6 +123,7 @@ def test_alerts_name_when_the_change_can_run(result) -> None:  # type: ignore[no
 
 def test_cli_replays_the_recording(sim: str, tmp_path: Path, capsys) -> None:  # type: ignore[no-untyped-def]
     markdown = tmp_path / "queued.md"
+    outbox = tmp_path / "alerts.jsonl"
     status = main(
         [
             "queued",
@@ -137,6 +138,8 @@ def test_cli_replays_the_recording(sim: str, tmp_path: Path, capsys) -> None:  #
             sim,
             "--markdown",
             str(markdown),
+            "--outbox",
+            str(outbox),
         ]
     )
     assert status == 1  # alerts
@@ -148,3 +151,7 @@ def test_cli_replays_the_recording(sim: str, tmp_path: Path, capsys) -> None:  #
         "queued.removal",
     ]
     assert "## high: queued.removal" in markdown.read_text()
+    # The outbox is what check-move --alerts reads: one alert per line, with its age.
+    lines = [json.loads(line) for line in outbox.read_text().splitlines()]
+    assert [line["rule"] for line in lines] == [a["rule"] for a in output["alerts"]]
+    assert all(line["observed_at"].endswith("Z") and line["vault"] == VAULT for line in lines)
