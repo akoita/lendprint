@@ -1144,6 +1144,34 @@ def cmd_simulate_move(args: argparse.Namespace, settings: Settings) -> int:
     return status
 
 
+def cmd_backtest_guard(args: argparse.Namespace, settings: Settings) -> int:
+    """Ask the guard about a deposit into every backtest market; write the dated result."""
+    from riskdesk import guard_backtest
+
+    root = Path(args.directory)
+    try:
+        mandate = Mandate.model_validate_json(Path(args.mandate).read_text())
+        result = guard_backtest.run(root, mandate, _instant(args.generated_at))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot run the guard backtest: {exc}", file=sys.stderr)
+        return 3
+    (root / "guard.json").write_text(guard_backtest.dumps(result))
+    if args.page:
+        command = (
+            f"uv run riskdesk backtest-guard {args.directory} --mandate {args.mandate} "
+            f"--generated-at {result['generated_at']} --page {args.page}"
+        )
+        Path(args.page).write_text(guard_backtest.render(result, command))
+    r = result["result"]
+    print(
+        f"stopped {r['incidents_stopped']} of {r['incidents']} incidents; false alarms "
+        f"{r['healthy_stopped']} of {r['healthy_markets_read']}; stop rule: "
+        f"{r['stop_rule_verdict']}",
+        file=sys.stderr,
+    )
+    return 0
+
+
 VERDICT_ORDER = ("go", "ask", "stop")
 #: Exit status of check-move, by verdict.
 VERDICT_STATUS = {"go": 0, "ask": 1, "stop": 2}
@@ -1687,6 +1715,19 @@ def build_parser() -> argparse.ArgumentParser:
     simulate.add_argument("--sim", help="path to lendprint-sim (default: the repository build)")
     simulate.add_argument("--mandate", help="judge the result against this mandate")
     simulate.set_defaults(func=cmd_simulate_move)
+
+    guarded = sub.add_parser(
+        "backtest-guard",
+        help="ask check-move about a deposit into every backtest market; write the result",
+        description="Offline. Builds each backtest market's report from the stored documents "
+        "and asks the guard about a deposit of 100,000 loan tokens. Writes guard.json into "
+        "the directory and, with --page, the Markdown page.",
+    )
+    guarded.add_argument("directory", help="the backtest directory (tests/snapshots/backtest)")
+    guarded.add_argument("--mandate", required=True, help="the mandate file (JSON)")
+    guarded.add_argument("--page", help="write the Markdown page to this file")
+    guarded.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
+    guarded.set_defaults(func=cmd_backtest_guard)
     mcp.set_defaults(func=cmd_mcp)
 
     report_schema = sub.add_parser("report-schema", help="print the market report JSON Schema")

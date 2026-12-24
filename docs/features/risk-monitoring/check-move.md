@@ -97,6 +97,39 @@ On a recording, the agent's own reads (its balance, allowance and position) were
 recorded; they answer empty and `unrecorded_reads` counts them (25 here). That is true of
 an address that never held anything; a live node reads them.
 
+## Backtest
+
+On the five past incidents of the backtest, a week ahead, the guard said stop on 3 and
+asked a person on the other 2, and stopped 2 of 50 healthy markets. That misses the
+milestone's stop rule. Details, generated from stored documents:
+[guard backtest](guard-backtest.md).
+
+## What the guard does not catch
+
+Do not rely on the guard for these. It reads structure that is on chain at the block; it
+cannot see an event that has not happened yet.
+
+- **A stolen key or a forged message.** The guard can report that one key holds a mint
+  role, or that a price is the issuer's rate rather than a market price. It cannot know
+  when that key is stolen or a message is forged, and both are true of many tokens that
+  never fail. On the backtest, both misses are of this kind:
+  - **Resolv USR, March 2026:** a compromised key minted about 80 million unbacked USR.
+    A week ahead, the guard saw the cause (one address with no code holds a mint role on
+    five contracts, and nothing on chain caps a mint) and asked a person. It did not stop.
+  - **KelpDAO rsETH, April 2026:** a forged cross-chain message drained the bridge
+    escrow, which had a single verifier. The guard saw only that the oracle reports the
+    issuer's rate, and asked a person. It does not read bridge or messaging
+    configuration, so the single verifier, public on chain at the time, was not seen.
+- **Bridges and cross-chain messaging.** No check reads a bridge's verifier set or the
+  supply a token has on other chains.
+- **Off-chain backing.** What backs a token off chain, and an issuer's own process, are
+  not read.
+- **Anything after the move.** The verdict holds at the block it was read; it is not a
+  watch. A position the guard let through can fail the next day.
+
+These misses are reported as they are. The checks were not changed to fit the five
+incidents.
+
 ## Limits
 
 - The deposit loss limit without a simulation uses the report's sale quote.

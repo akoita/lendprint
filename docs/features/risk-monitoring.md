@@ -72,7 +72,8 @@ flowchart LR
   [exit rules](risk-monitoring/exit-rules.md).
 - **Backtest.** Runs every check on five past incidents, at blocks at least seven days
   before each, and on 50 markets with no known incident. The result, misses included, is
-  the generated [backtest scoreboard](risk-monitoring/backtest-scoreboard.md).
+  the generated [backtest scoreboard](risk-monitoring/backtest-scoreboard.md). The same
+  markets also judge the agent guard: [guard backtest](risk-monitoring/guard-backtest.md).
 - **Verification.** `riskdesk verify` makes every chain read cited in a document again, at
   the document's block, and compares the answers. It exits 1 on any difference and lists
   it. See the [evidence format](risk-monitoring/evidence-format.md).
@@ -128,7 +129,7 @@ market per chain, fork an archive node for the stress runner, and run only by ha
 
 | Surface | Where |
 | --- | --- |
-| CLI | `riskdesk market`, `vault`, `scan`, `check-oracle`, `feed-history`, `check-liveness`, `token-control`, `check-control`, `token-backing`, `check-backing`, `token-supply`, `check-supply`, `market-quote`, `check-exit`, `stress`, `backtest`, `verify`, `report`, `approve`, `explain`, `eval-analyst`, `site`, `mcp`, `check-move`, `simulate-move`, `schema`, `report-schema`, `health`, `feed`, `findings` |
+| CLI | `riskdesk market`, `vault`, `scan`, `check-oracle`, `feed-history`, `check-liveness`, `token-control`, `check-control`, `token-backing`, `check-backing`, `token-supply`, `check-supply`, `market-quote`, `check-exit`, `stress`, `backtest`, `verify`, `report`, `approve`, `explain`, `eval-analyst`, `site`, `mcp`, `check-move`, `simulate-move`, `backtest-guard`, `schema`, `report-schema`, `health`, `feed`, `findings` |
 | Schema | [`src/riskdesk/schema/market-config.schema.json`](../../src/riskdesk/schema/market-config.schema.json), [`market-report.schema.json`](../../src/riskdesk/schema/market-report.schema.json) |
 | Package | `src/riskdesk/` ([README](../../src/riskdesk/README.md)) |
 | Web app | none |
