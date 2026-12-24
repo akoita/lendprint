@@ -1,4 +1,4 @@
-# TEMPORARY, one run, then deleted (owner approved 2026-12-24): records a past queued
+# TEMPORARY, one recording, then deleted (owner approved 2026-12-24): records a past queued
 # vault change on Ethereum for #41 with the archive node in RISKDESK_ARCHIVE_RPC_URL_1.
 # It reads public chain state only. The recording holds requests and answers, never the
 # node's address; the job fails before upload if the address appears in any output file.

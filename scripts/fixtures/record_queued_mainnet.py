@@ -21,6 +21,7 @@ import io
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 from riskdesk.adapters.evm import EvmReader
@@ -31,6 +32,10 @@ from riskdesk.queued import SUBMIT_CAP
 CHAIN = 1
 #: About 120 days of 12-second blocks.
 LOOKBACK = 864_000
+#: Blocks per `eth_getLogs`, and the smallest span tried when the node refuses one.
+SPAN, MIN_SPAN = 10_000, 500
+#: Seconds the search may take before the best candidate so far is recorded.
+BUDGET = 15 * 60
 PACE = float(os.environ.get("RISKDESK_RPC_PACE", "0.25"))
 #: MetaMorpho vaults on Ethereum. One that does not answer as a vault is skipped.
 VAULTS = [
@@ -47,11 +52,36 @@ VAULTS = [
 ]
 
 
-def candidates(evm: EvmReader, vault: str) -> list[dict[str, object]]:
+def scan(
+    rpc: JsonRpc, vault: str, first: int, last: int, deadline: float
+) -> list[dict[str, object]]:
+    """`SubmitCap` logs of ``vault``, newest span first, one request each (the node's own
+    error shows, which a batch hides). A span the node refuses is halved down to MIN_SPAN."""
+    logs: list[dict[str, object]] = []
+    spans = [(max(first, end - SPAN + 1), end) for end in range(last, first - 1, -SPAN)]
+    while spans and time.monotonic() < deadline:
+        a, b = spans.pop(0)
+        query = {"address": vault, "topics": [SUBMIT_CAP], "fromBlock": hex(a), "toBlock": hex(b)}
+        try:
+            answer = rpc.call("eth_getLogs", [query])
+        except RpcError as exc:
+            if b - a + 1 <= MIN_SPAN:
+                print(f"{vault}: blocks {a}-{b} skipped: {exc}", file=sys.stderr)
+                continue
+            middle = (a + b) // 2
+            spans[:0] = [(middle + 1, b), (a, middle)]
+            continue
+        if isinstance(answer, list):
+            logs += answer
+    return logs
+
+
+def candidates(
+    evm: EvmReader, rpc: JsonRpc, vault: str, deadline: float
+) -> list[dict[str, object]]:
     """Every `SubmitCap` in the window whose cap was pending one block later."""
     found = []
-    logs = evm.logs_between(vault, [SUBMIT_CAP], evm.block - LOOKBACK, evm.block)
-    for log in logs:
+    for log in scan(rpc, vault, evm.block - LOOKBACK, evm.block, deadline):
         topics = log.get("topics")
         if not isinstance(topics, list) or len(topics) < 3:
             continue
@@ -83,15 +113,19 @@ def run(out: Path) -> int:
     rpc = JsonRpc(url, timeout=60, min_interval=PACE, backoff=(1, 3, 9, 20, 40, 60))
     head = int(str(rpc.call("eth_blockNumber", [])), 16)
     evm = EvmReader(rpc, CHAIN, head - 100)
+    scanner = JsonRpc(url, timeout=60, min_interval=PACE, backoff=(1, 3))
+    deadline = time.monotonic() + BUDGET
     found: list[dict[str, object]] = []
     for vault in VAULTS:
         try:
-            here = candidates(evm, vault)
+            here = candidates(evm, scanner, vault, deadline)
         except RpcError as exc:
             print(f"{vault}: skipped: {exc}", file=sys.stderr)
             continue
         print(f"{vault}: {len(here)} queued caps in the window", file=sys.stderr)
         found += here
+        if any(c["new_market"] for c in found) or time.monotonic() > deadline:
+            break
     if not found:
         print("error: no queued cap found on any vault in the window", file=sys.stderr)
         return 1
