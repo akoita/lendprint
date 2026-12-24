@@ -42,6 +42,7 @@ class ForkEngine(Protocol):
     def try_call(
         self, to: str, signature: str, outputs: Sequence[str], args: Sequence[object] = ()
     ) -> list[object] | None: ...
+    def call_data(self, to: str, data: bytes) -> bytes: ...
     def timestamp(self) -> int: ...
     def storage(self, address: str, slot: int) -> int: ...
     def send(self, sender: str, to: str, data: bytes, what: str) -> dict[str, object]: ...
@@ -135,6 +136,11 @@ class Fork:
         data = selector(signature) + encode_args(argument_types(signature), args)
         result = self.rpc.call("eth_call", [{"to": to, "data": "0x" + data.hex()}, "latest"])
         return decode(outputs, bytes.fromhex(str(result)[2:]))
+
+    def call_data(self, to: str, data: bytes) -> bytes:
+        """``eth_call`` with raw calldata at the fork's latest block; the raw answer."""
+        result = self.rpc.call("eth_call", [{"to": to, "data": "0x" + data.hex()}, "latest"])
+        return bytes.fromhex(str(result)[2:])
 
     def try_call(
         self, to: str, signature: str, outputs: Sequence[str], args: Sequence[object] = ()

@@ -47,7 +47,11 @@ from riskdesk.checks.liveness import check_liveness
 from riskdesk.checks.oracle import check_oracle
 from riskdesk.checks.report import SEVERITIES
 from riskdesk.checks.supply import check_supply
-from riskdesk.domain.health import health_factor, liquidation_price, price_drop_to_liquidation
+from riskdesk.domain.health import (
+    health_factor,
+    liquidation_price,
+    price_drop_to_liquidation,
+)
 from riskdesk.domain.models import Market, Position
 from riskdesk.domain.ports import Notifier
 from riskdesk.guard import Mandate, Move, load_alerts
@@ -170,7 +174,10 @@ def _chain_rpc(args: argparse.Namespace, settings: Settings) -> JsonRpc | None:
         return None
     if settings.rpc_pace > 0:  # a metered node: wait between requests, and after a refusal
         return JsonRpc(
-            url, timeout=60, min_interval=settings.rpc_pace, backoff=(1, 3, 9, 20, 40, 60)
+            url,
+            timeout=60,
+            min_interval=settings.rpc_pace,
+            backoff=(1, 3, 9, 20, 40, 60),
         )
     return JsonRpc(url, timeout=30)
 
@@ -269,7 +276,12 @@ def cmd_verify(args: argparse.Namespace, settings: Settings) -> int:
         if chain_id not in clients:
             url = args.rpc or settings.rpc_for(chain_id)
             clients[chain_id] = (
-                JsonRpc(url, timeout=60, min_interval=args.pace, backoff=(1, 3, 9, 20, 40, 60))
+                JsonRpc(
+                    url,
+                    timeout=60,
+                    min_interval=args.pace,
+                    backoff=(1, 3, 9, 20, 40, 60),
+                )
                 if url
                 else None
             )
@@ -303,7 +315,10 @@ def cmd_check_oracle(args: argparse.Namespace, settings: Settings) -> int:
         try:
             market = MarketConfig.model_validate_json(Path(path).read_text())
         except (OSError, ValueError) as exc:
-            print(f"error: {path} is not a market configuration document: {exc}", file=sys.stderr)
+            print(
+                f"error: {path} is not a market configuration document: {exc}",
+                file=sys.stderr,
+            )
             return 3
         report = check_oracle(market)
         sys.stdout.write(dumps(report))
@@ -322,11 +337,15 @@ def cmd_feed_history(args: argparse.Namespace, settings: Settings) -> int:
         try:
             market = MarketConfig.model_validate_json(Path(path).read_text())
         except (OSError, ValueError) as exc:
-            print(f"error: {path} is not a market configuration document: {exc}", file=sys.stderr)
+            print(
+                f"error: {path} is not a market configuration document: {exc}",
+                file=sys.stderr,
+            )
             return 3
         if market.chain_id != args.chain_id:
             print(
-                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}", file=sys.stderr
+                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}",
+                file=sys.stderr,
             )
             return 3
         feeds += [feed.address for feed in market.oracle.feeds]
@@ -386,7 +405,8 @@ def cmd_check_liveness(args: argparse.Namespace, settings: Settings) -> int:
                     histories[feed.address] = FeedHistory.model_validate_json(cached.read_text())
         except (OSError, ValueError) as exc:
             print(
-                f"error: {path} or one of its feed histories is unreadable: {exc}", file=sys.stderr
+                f"error: {path} or one of its feed histories is unreadable: {exc}",
+                file=sys.stderr,
             )
             return 3
         report = check_liveness(market, histories)
@@ -415,11 +435,15 @@ def _read_tokens(
         try:
             market = MarketConfig.model_validate_json(Path(path).read_text())
         except (OSError, ValueError) as exc:
-            print(f"error: {path} is not a market configuration document: {exc}", file=sys.stderr)
+            print(
+                f"error: {path} is not a market configuration document: {exc}",
+                file=sys.stderr,
+            )
             return 3
         if market.chain_id != args.chain_id:
             print(
-                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}", file=sys.stderr
+                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}",
+                file=sys.stderr,
             )
             return 3
         tokens.append(market.collateral_token.address)
@@ -479,7 +503,10 @@ def _check_tokens(
             cached = _token_path(root, market.chain_id, prefix, market.collateral_token.address)
             document = model.model_validate_json(cached.read_text()) if cached.exists() else None
         except (OSError, ValueError) as exc:
-            print(f"error: {path} or its {prefix} document is unreadable: {exc}", file=sys.stderr)
+            print(
+                f"error: {path} or its {prefix} document is unreadable: {exc}",
+                file=sys.stderr,
+            )
             return 3
         report = check(market, document)
         sys.stdout.write(dumps(report))
@@ -541,7 +568,8 @@ def cmd_check_supply(args: argparse.Namespace, settings: Settings) -> int:
                 )
         except (OSError, ValueError) as exc:
             print(
-                f"error: {path} or one of its token documents is unreadable: {exc}", file=sys.stderr
+                f"error: {path} or one of its token documents is unreadable: {exc}",
+                file=sys.stderr,
             )
             return 3
         report = check_supply(market, *loaded)
@@ -561,11 +589,15 @@ def cmd_market_quote(args: argparse.Namespace, settings: Settings) -> int:
         try:
             market = MarketConfig.model_validate_json(Path(path).read_text())
         except (OSError, ValueError) as exc:
-            print(f"error: {path} is not a market configuration document: {exc}", file=sys.stderr)
+            print(
+                f"error: {path} is not a market configuration document: {exc}",
+                file=sys.stderr,
+            )
             return 3
         if market.chain_id != args.chain_id:
             print(
-                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}", file=sys.stderr
+                f"error: {path} is on chain {market.chain_id}, not {args.chain_id}",
+                file=sys.stderr,
             )
             return 3
         markets.append(market.market_id)
@@ -617,12 +649,15 @@ def cmd_check_exit(args: argparse.Namespace, settings: Settings) -> int:
     failed = False
     try:
         vaults: list[Vault | VaultV2] = []
-        for path in sorted(Path(args.vaults).glob("*/vault-*.json")) if args.vaults else []:
+        for path in (sorted(Path(args.vaults).glob("*/vault-*.json")) if args.vaults else []):
             text = path.read_text()
             model = VaultV2 if json.loads(text).get("kind") == "morpho_vault_v2" else Vault
             vaults.append(model.model_validate_json(text))
     except (OSError, ValueError) as exc:
-        print(f"error: a vault document under {args.vaults} is unreadable: {exc}", file=sys.stderr)
+        print(
+            f"error: a vault document under {args.vaults} is unreadable: {exc}",
+            file=sys.stderr,
+        )
         return 3
     for path in args.documents:
         try:
@@ -819,10 +854,17 @@ def cmd_refresh(args: argparse.Namespace, settings: Settings) -> int:
         return clients[chain_id]
 
     done = refresh(
-        rpc_for, Path(args.reports), Path(args.documents), _instant(args.generated_at), args.block
+        rpc_for,
+        Path(args.reports),
+        Path(args.documents),
+        _instant(args.generated_at),
+        args.block,
     )
     for path in done.present:
-        print(f"kept    {path} (a report of this block is already stored)", file=sys.stderr)
+        print(
+            f"kept    {path} (a report of this block is already stored)",
+            file=sys.stderr,
+        )
     for path in done.drafts:
         print(f"draft   {path}", file=sys.stderr)
     for market, reason in done.failures.items():
@@ -847,7 +889,10 @@ def _last_approved(path: Path, report: MarketReport) -> MarketReport | None:
             candidate = MarketReport.model_validate_json(other.read_text())
         except (OSError, ValueError):
             continue
-        if (candidate.chain_id, candidate.market_id) != (report.chain_id, report.market_id):
+        if (candidate.chain_id, candidate.market_id) != (
+            report.chain_id,
+            report.market_id,
+        ):
             continue
         if why_not_publishable(candidate) is not None or candidate.block >= report.block:
             continue
@@ -926,7 +971,9 @@ def cmd_explain(args: argparse.Namespace, settings: Settings) -> int:
             report = MarketReport.model_validate_json(Path(path).read_text())
             bare = report.model_copy(update={"explanation": None})
             outcome = explain(
-                bare.model_dump(mode="json"), runtime, args.model or settings.analyst_model
+                bare.model_dump(mode="json"),
+                runtime,
+                args.model or settings.analyst_model,
             )
         except (OSError, ValueError, ModelError, ToolRefused, TripwireHit) as exc:
             print(f"error: cannot explain {path}: {exc}", file=sys.stderr)
@@ -936,10 +983,17 @@ def cmd_explain(args: argparse.Namespace, settings: Settings) -> int:
         if outcome.explanation is None:
             dropped += 1
             last = outcome.rejected[-1][:3] if outcome.rejected else []
-            print(f"{path}: no explanation kept ({used}): {'; '.join(last)}", file=sys.stderr)
+            print(
+                f"{path}: no explanation kept ({used}): {'; '.join(last)}",
+                file=sys.stderr,
+            )
             continue
         explained = bare.model_copy(
-            update={"explanation": outcome.explanation, "status": "draft", "approval": None}
+            update={
+                "explanation": outcome.explanation,
+                "status": "draft",
+                "approval": None,
+            }
         )
         Path(path).write_text(dumps(explained))
         was = " It was approved: it is a draft again." if report.status == "approved" else ""
@@ -992,7 +1046,12 @@ def cmd_verify_reports(args: argparse.Namespace, settings: Settings) -> int:
         if chain_id not in clients:
             url = args.rpc or settings.rpc_for(chain_id)
             clients[chain_id] = (
-                JsonRpc(url, timeout=60, min_interval=args.pace, backoff=(1, 3, 9, 20, 40, 60))
+                JsonRpc(
+                    url,
+                    timeout=60,
+                    min_interval=args.pace,
+                    backoff=(1, 3, 9, 20, 40, 60),
+                )
                 if url
                 else None
             )
@@ -1009,7 +1068,10 @@ def verify_stored_reports(args: argparse.Namespace, rpc_for: Callable[[int], Rpc
         return 2
     for record in records:
         where = f"{record['chain_id']}/{record['market_id']}/{record['block']}"
-        print(f"{record['result']:<12} {where}: {verification_sentence(record)}", file=sys.stderr)
+        print(
+            f"{record['result']:<12} {where}: {verification_sentence(record)}",
+            file=sys.stderr,
+        )
         for detail in record["details"]:
             print(f"    {detail}", file=sys.stderr)
     results = {record["result"] for record in records}
@@ -1133,7 +1195,10 @@ def cmd_simulate_move(args: argparse.Namespace, settings: Settings) -> int:
         status = VERDICT_STATUS[verdict]
         for check in checks:
             if check.verdict != "go":
-                print(f"{check.verdict:<5} {check.check}: {check.message}", file=sys.stderr)
+                print(
+                    f"{check.verdict:<5} {check.check}: {check.message}",
+                    file=sys.stderr,
+                )
         print(f"verdict: {verdict}", file=sys.stderr)
     print(json.dumps(output, indent=2))
     print(
@@ -1172,6 +1237,85 @@ def cmd_backtest_guard(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_queued(args: argparse.Namespace, settings: Settings) -> int:
+    """Find a vault's queued changes, run each on a fork, and alert with its effect."""
+    from riskdesk.queued import queued_changes, render
+    from riskdesk.stress.fork import Fork
+    from riskdesk.stress.relay import Relay
+    from riskdesk.stress.revm_fork import RevmFork
+
+    upstream: JsonRpc | RecordingRpc | ReplayRpc
+    if args.replay:
+        try:
+            upstream = ReplayRpc.load(Path(args.replay))
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"error: {args.replay} is not a recording: {exc}", file=sys.stderr)
+            return 3
+        if args.block is None:
+            print("error: --replay needs --block", file=sys.stderr)
+            return 3
+    else:
+        url = args.rpc or settings.rpc_for(args.chain_id)
+        if not url:
+            print(
+                f"error: set RISKDESK_RPC_URL_{args.chain_id} to an archive node, pass --rpc, "
+                "or pass --replay",
+                file=sys.stderr,
+            )
+            return 2
+        live = JsonRpc(url, timeout=60, backoff=(1, 3, 9, 20, 40, 60))
+        upstream = RecordingRpc(live) if args.record else live
+    block = args.block or int(str(upstream.call("eth_blockNumber", [])), 16)
+    catalogue, _ = Catalogue.load(Path(args.reports))
+
+    def market_report(market_id: str) -> dict[str, Any] | None:
+        blocks = catalogue.blocks(args.chain_id, market_id)
+        return catalogue.get(args.chain_id, market_id, None).data if blocks else None
+
+    try:
+        with Relay(upstream) as relay:
+
+            def open_fork() -> Any:
+                if args.engine == "revm":
+                    return RevmFork(relay.url, block, args.chain_id, args.sim)
+                return Fork(relay.url, block, args.anvil)
+
+            result = queued_changes(
+                upstream,
+                args.chain_id,
+                block,
+                args.vault,
+                open_fork,
+                args.engine,
+                market_report=market_report,
+                scan_blocks=args.scan_blocks,
+            )
+    except (RpcError, LookupError, ValueError) as exc:
+        print(
+            f"error: cannot read the queued changes of {args.vault}: {exc}",
+            file=sys.stderr,
+        )
+        return 3
+    finally:
+        if isinstance(upstream, RecordingRpc):
+            upstream.save(
+                Path(args.record),
+                chain_id=args.chain_id,
+                block=block,
+                kind="queued",
+                target=args.vault.lower(),
+            )
+    if args.markdown:
+        Path(args.markdown).write_text(render(result))
+    print(json.dumps(result.to_json(), indent=2))
+    print(
+        f"{len(result.queued)} queued changes, {len(result.alerts)} alerts, "
+        f"{len(result.not_simulated)} not simulated, at block {block}",
+        file=sys.stderr,
+    )
+    return 1 if result.alerts else 0
+
+
 VERDICT_ORDER = ("go", "ask", "stop")
 #: Exit status of check-move, by verdict.
 VERDICT_STATUS = {"go": 0, "ask": 1, "stop": 2}
@@ -1201,7 +1345,10 @@ def cmd_check_move(args: argparse.Namespace, settings: Settings) -> int:
     result, _ = guard_check_move(desk, move)
     print(json.dumps(result, indent=2))
     for reason in result["reasons"]:
-        print(f"{reason['verdict']:<5} {reason['check']}: {reason['message']}", file=sys.stderr)
+        print(
+            f"{reason['verdict']:<5} {reason['check']}: {reason['message']}",
+            file=sys.stderr,
+        )
     print(f"verdict: {result['verdict']}", file=sys.stderr)
     return VERDICT_STATUS[result["verdict"]]
 
@@ -1217,7 +1364,12 @@ def live_source(settings: Settings) -> LiveSource:
                 None
                 if not url
                 else (
-                    JsonRpc(url, timeout=60, min_interval=settings.rpc_pace, backoff=(1, 3, 9, 20))
+                    JsonRpc(
+                        url,
+                        timeout=60,
+                        min_interval=settings.rpc_pace,
+                        backoff=(1, 3, 9, 20),
+                    )
                     if settings.rpc_pace > 0
                     else JsonRpc(url, timeout=30)
                 )
@@ -1357,7 +1509,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     oracle.add_argument("documents", nargs="+", help="market documents from `riskdesk market`")
     oracle.add_argument(
-        "--fail-on", choices=SEVERITIES, default="medium", help="lowest severity that exits 1"
+        "--fail-on",
+        choices=SEVERITIES,
+        default="medium",
+        help="lowest severity that exits 1",
     )
     oracle.set_defaults(func=cmd_check_oracle)
 
@@ -1368,7 +1523,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     history.add_argument("feeds", nargs="*", help="feed addresses")
     history.add_argument(
-        "--market", action="append", help="a market document: read every feed of its oracle"
+        "--market",
+        action="append",
+        help="a market document: read every feed of its oracle",
     )
     history.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
     history.add_argument("--block", type=int, help="pin to this block (default: latest)")
@@ -1385,10 +1542,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     liveness.add_argument("documents", nargs="+", help="market documents from `riskdesk market`")
     liveness.add_argument(
-        "--histories", required=True, help="the cache directory `feed-history --out` wrote"
+        "--histories",
+        required=True,
+        help="the cache directory `feed-history --out` wrote",
     )
     liveness.add_argument(
-        "--fail-on", choices=SEVERITIES, default="medium", help="lowest severity that exits 1"
+        "--fail-on",
+        choices=SEVERITIES,
+        default="medium",
+        help="lowest severity that exits 1",
     )
     liveness.set_defaults(func=cmd_check_liveness)
 
@@ -1414,7 +1576,15 @@ def build_parser() -> argparse.ArgumentParser:
             cmd_check_backing,
         ),
     )
-    for read_name, check_name, prefix, flag, read_help, check_help, *funcs in token_commands:
+    for (
+        read_name,
+        check_name,
+        prefix,
+        flag,
+        read_help,
+        check_help,
+        *funcs,
+    ) in token_commands:
         reads = sub.add_parser(
             read_name,
             help=read_help,
@@ -1422,7 +1592,9 @@ def build_parser() -> argparse.ArgumentParser:
         )
         reads.add_argument("tokens", nargs="*", help="token addresses")
         reads.add_argument(
-            "--market", action="append", help="a market document: read its collateral token"
+            "--market",
+            action="append",
+            help="a market document: read its collateral token",
         )
         reads.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
         reads.add_argument("--block", type=int, help="pin to this block (default: latest)")
@@ -1453,7 +1625,10 @@ def build_parser() -> argparse.ArgumentParser:
             help=f"the cache directory `{read_name} --out` wrote",
         )
         checks.add_argument(
-            "--fail-on", choices=SEVERITIES, default="medium", help="lowest severity that exits 1"
+            "--fail-on",
+            choices=SEVERITIES,
+            default="medium",
+            help="lowest severity that exits 1",
         )
         checks.set_defaults(func=funcs[1])
 
@@ -1489,7 +1664,10 @@ def build_parser() -> argparse.ArgumentParser:
     supplied.add_argument("--controls", help="the cache directory `token-control --out` wrote")
     supplied.add_argument("--backings", help="the cache directory `token-backing --out` wrote")
     supplied.add_argument(
-        "--fail-on", choices=SEVERITIES, default="medium", help="lowest severity that exits 1"
+        "--fail-on",
+        choices=SEVERITIES,
+        default="medium",
+        help="lowest severity that exits 1",
     )
     supplied.set_defaults(func=cmd_check_supply)
 
@@ -1500,7 +1678,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     quote.add_argument("markets", nargs="*", help="market ids")
     quote.add_argument(
-        "--market", action="append", help="a market document: quote this market (repeatable)"
+        "--market",
+        action="append",
+        help="a market document: quote this market (repeatable)",
     )
     quote.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
     quote.add_argument("--block", type=int, help="pin to this block (default: latest)")
@@ -1516,11 +1696,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     leave.add_argument("documents", nargs="+", help="market documents from `riskdesk market`")
     leave.add_argument(
-        "--vaults", help="a `scan --out` directory: every <chain id>/vault-*.json in it is used"
+        "--vaults",
+        help="a `scan --out` directory: every <chain id>/vault-*.json in it is used",
     )
     leave.add_argument("--quotes", help="the cache directory `market-quote --out` wrote")
     leave.add_argument(
-        "--fail-on", choices=SEVERITIES, default="medium", help="lowest severity that exits 1"
+        "--fail-on",
+        choices=SEVERITIES,
+        default="medium",
+        help="lowest severity that exits 1",
     )
     leave.set_defaults(func=cmd_check_exit)
 
@@ -1560,7 +1744,8 @@ def build_parser() -> argparse.ArgumentParser:
     gather.add_argument("--rpc", help="JSON-RPC URL (default: RISKDESK_RPC_URL_<chain id>)")
     gather.add_argument("--block", type=int, help="block to read at (default: latest)")
     gather.add_argument(
-        "--report", help="also write the draft report here; {block} is replaced by the block read"
+        "--report",
+        help="also write the draft report here; {block} is replaced by the block read",
     )
     gather.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
     gather.set_defaults(func=cmd_collect)
@@ -1646,10 +1831,14 @@ def build_parser() -> argparse.ArgumentParser:
     checked.add_argument("reports", nargs="?", default="reports", help="the reports directory")
     checked.add_argument("--out", required=True, help="directory for the records")
     checked.add_argument(
-        "--rpc", help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)"
+        "--rpc",
+        help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)",
     )
     checked.add_argument(
-        "--pace", type=float, default=0.0, help="seconds to wait between requests (default 0)"
+        "--pace",
+        type=float,
+        default=0.0,
+        help="seconds to wait between requests (default 0)",
     )
     checked.add_argument("--at", help="ISO time to record (default: now, UTC)")
     checked.set_defaults(func=cmd_verify_reports)
@@ -1666,7 +1855,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     mcp.add_argument("reports", nargs="?", default="reports", help="the directory of report files")
     mcp.add_argument(
-        "--offline", action="store_true", help="read no chain, even when an RPC URL is set"
+        "--offline",
+        action="store_true",
+        help="read no chain, even when an RPC URL is set",
     )
     mcp.add_argument("--mandate", help="the agent's mandate (JSON) for check_move")
     mcp.add_argument("--alerts", help="the change watch's outbox (JSON lines) for check_move")
@@ -1728,6 +1919,34 @@ def build_parser() -> argparse.ArgumentParser:
     guarded.add_argument("--page", help="write the Markdown page to this file")
     guarded.add_argument("--generated-at", help="ISO time to record (default: now, UTC)")
     guarded.set_defaults(func=cmd_backtest_guard)
+
+    queued = sub.add_parser(
+        "queued",
+        help="find a vault's queued changes, run each on a fork, alert with its effect",
+        description="Reads a MetaMorpho vault's pending timelock, guardian and caps and its "
+        "queued market removals, runs each change on a fork of the block at the time it can "
+        "run, reads the vault again on the fork and reports what changes. Nothing is sent to "
+        "a real network.",
+        epilog="exit status: 0 nothing queued, 1 alerts, 2 no RPC URL, 3 the read failed",
+    )
+    queued.add_argument("vault", help="vault address")
+    queued.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
+    queued.add_argument("--block", type=int, help="block to read (default: latest)")
+    queued.add_argument("--rpc", help="archive JSON-RPC URL (default: RISKDESK_RPC_URL_<chain>)")
+    queued.add_argument("--record", help="save every answer of the node to this file")
+    queued.add_argument("--replay", help="answer from this recording: no network")
+    queued.add_argument("--engine", choices=["revm", "anvil"], default="revm")
+    queued.add_argument("--sim", help="path to lendprint-sim (default: the repository build)")
+    queued.add_argument("--anvil", help="path to anvil (default: PATH)")
+    queued.add_argument("--reports", default="reports", help="approved reports, for a new market")
+    queued.add_argument(
+        "--scan-blocks",
+        type=int,
+        default=216_000,
+        help="how far back to look for SubmitCap and SubmitMarketRemoval (default: 30 days)",
+    )
+    queued.add_argument("--markdown", help="also write the alerts as Markdown to this file")
+    queued.set_defaults(func=cmd_queued)
     mcp.set_defaults(func=cmd_mcp)
 
     report_schema = sub.add_parser("report-schema", help="print the market report JSON Schema")
@@ -1755,7 +1974,10 @@ def build_parser() -> argparse.ArgumentParser:
     stress.add_argument("--out", required=True, help="results directory")
     stress.add_argument("--rpc", help="archive RPC URL (default: RISKDESK_RPC_URL_<chain id>)")
     stress.add_argument(
-        "--pace", type=float, default=0.0, help="least seconds between two requests to the node"
+        "--pace",
+        type=float,
+        default=0.0,
+        help="least seconds between two requests to the node",
     )
     stress.add_argument("--record", help="save every answer of the node to this file")
     stress.add_argument("--replay", help="answer from this recording: no network")
@@ -1793,7 +2015,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     watched.add_argument("--at", help="ISO time to record (default: now, UTC)")
     watched.add_argument(
-        "--issues", help="write one Markdown file per alert sent here: a title line, then a body"
+        "--issues",
+        help="write one Markdown file per alert sent here: a title line, then a body",
     )
     watched.add_argument("--snapshots-url", help="where the snapshots are published, for links")
     watched.set_defaults(func=cmd_watch)
@@ -1804,10 +2027,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     verify.add_argument("documents", nargs="+", help="documents the readers wrote, as JSON files")
     verify.add_argument(
-        "--rpc", help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)"
+        "--rpc",
+        help="archive RPC URL for every chain (default: RISKDESK_RPC_URL_<chain id>)",
     )
     verify.add_argument(
-        "--pace", type=float, default=0.0, help="seconds to wait between requests (default 0)"
+        "--pace",
+        type=float,
+        default=0.0,
+        help="seconds to wait between requests (default 0)",
     )
     verify.add_argument(
         "--calls",
