@@ -50,8 +50,10 @@ from riskdesk.checks.supply import check_supply
 from riskdesk.domain.health import health_factor, liquidation_price, price_drop_to_liquidation
 from riskdesk.domain.models import Market, Position
 from riskdesk.domain.ports import Notifier
+from riskdesk.guard import Mandate, Move, load_alerts
 from riskdesk.live import LiveSource
 from riskdesk.mcp_server import Catalogue, Desk
+from riskdesk.mcp_server import check_move as guard_check_move
 from riskdesk.mcp_server import serve as serve_mcp
 from riskdesk.report import MarketReport
 from riskdesk.report import approve as approve_report
@@ -1048,6 +1050,14 @@ def cmd_mcp(args: argparse.Namespace, settings: Settings) -> int:
     for path, reason in skipped.items():
         print(f"not served: {path}: {reason}", file=sys.stderr)
     live = None if args.offline else live_source(settings)
+    try:
+        mandate = (
+            Mandate.model_validate_json(Path(args.mandate).read_text()) if args.mandate else None
+        )
+        alerts = load_alerts(Path(args.alerts).read_text().splitlines()) if args.alerts else []
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read the mandate or the alerts: {exc}", file=sys.stderr)
+        return 3
     chains = sorted({entry.report.chain_id for entry in catalogue.latest()} | {1, 8453})
     reachable = [c for c in chains if live is not None and live.available(c)]
     print(
@@ -1060,8 +1070,46 @@ def cmd_mcp(args: argparse.Namespace, settings: Settings) -> int:
         ),
         file=sys.stderr,
     )
-    serve_mcp(Desk(catalogue, live), sys.stdin, sys.stdout)
+    print(
+        f"check_move mandate: {args.mandate or 'the strict defaults'} "
+        f"(sha256 {(mandate or Mandate()).digest()}); {len(alerts)} alerts",
+        file=sys.stderr,
+    )
+    serve_mcp(Desk(catalogue, live, mandate=mandate, alerts=alerts), sys.stdin, sys.stdout)
     return 0
+
+
+#: Exit status of check-move, by verdict.
+VERDICT_STATUS = {"go": 0, "ask": 1, "stop": 2}
+
+
+def cmd_check_move(args: argparse.Namespace, settings: Settings) -> int:
+    """Check one deposit or borrow against a mandate; exit 0 go, 1 ask, 2 stop."""
+    try:
+        catalogue, _ = Catalogue.load(Path(args.reports))
+        mandate = Mandate.model_validate_json(Path(args.mandate).read_text())
+        alerts = load_alerts(Path(args.alerts).read_text().splitlines()) if args.alerts else []
+        move = Move(
+            chain_id=args.chain_id,
+            action=args.action,
+            market_id=args.market,
+            vault=args.vault,
+            amount=int(args.amount),
+            collateral=int(args.collateral),
+            debt=int(args.debt),
+        )
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot check the move: {exc}", file=sys.stderr)
+        return 3
+    live = None if args.offline else live_source(settings)
+    now = _instant(args.at)
+    desk = Desk(catalogue, live, now=lambda: now, mandate=mandate, alerts=alerts)
+    result, _ = guard_check_move(desk, move)
+    print(json.dumps(result, indent=2))
+    for reason in result["reasons"]:
+        print(f"{reason['verdict']:<5} {reason['check']}: {reason['message']}", file=sys.stderr)
+    print(f"verdict: {result['verdict']}", file=sys.stderr)
+    return VERDICT_STATUS[result["verdict"]]
 
 
 def live_source(settings: Settings) -> LiveSource:
@@ -1526,6 +1574,31 @@ def build_parser() -> argparse.ArgumentParser:
     mcp.add_argument(
         "--offline", action="store_true", help="read no chain, even when an RPC URL is set"
     )
+    mcp.add_argument("--mandate", help="the agent's mandate (JSON) for check_move")
+    mcp.add_argument("--alerts", help="the change watch's outbox (JSON lines) for check_move")
+
+    guard = sub.add_parser(
+        "check-move",
+        help="check a deposit or borrow against an agent's mandate and the market's findings",
+        description="Answers go, ask (a person decides) or stop, with every check and its "
+        "evidence. With an RPC URL for the chain it assesses the market now; otherwise it "
+        "uses the newest approved report under --reports. A vault needs an RPC URL.",
+        epilog="exit status: 0 go, 1 ask, 2 stop, 3 unreadable mandate, reports or move",
+    )
+    guard.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
+    aim = guard.add_mutually_exclusive_group(required=True)
+    aim.add_argument("--market", help="market id (bytes32)")
+    aim.add_argument("--vault", help="vault address")
+    guard.add_argument("--action", choices=["deposit", "borrow"], required=True)
+    guard.add_argument("--amount", required=True, help="base units of the token spent")
+    guard.add_argument("--collateral", default="0", help="for a borrow: collateral held")
+    guard.add_argument("--debt", default="0", help="for a borrow: debt already owed")
+    guard.add_argument("--mandate", required=True, help="the mandate file (JSON)")
+    guard.add_argument("--reports", default="reports", help="the approved reports directory")
+    guard.add_argument("--alerts", help="the change watch's outbox (JSON lines)")
+    guard.add_argument("--offline", action="store_true", help="read no chain")
+    guard.add_argument("--at", help="ISO time to judge report and alert age (default: now)")
+    guard.set_defaults(func=cmd_check_move)
     mcp.set_defaults(func=cmd_mcp)
 
     report_schema = sub.add_parser("report-schema", help="print the market report JSON Schema")

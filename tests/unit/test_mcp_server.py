@@ -124,8 +124,9 @@ def test_the_tools_are_read_only_and_their_schemas_are_valid(server):
         "read_market",
         "read_vault",
         "assess_market",
+        "check_move",
     ]
-    live = {"read_market", "read_vault", "assess_market"}
+    live = {"read_market", "read_vault", "assess_market", "check_move"}
     for tool in tools:
         jsonschema.Draft202012Validator.check_schema(tool["inputSchema"])
         assert tool["inputSchema"]["additionalProperties"] is False

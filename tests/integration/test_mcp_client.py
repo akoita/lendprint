@@ -41,7 +41,7 @@ def _with_client(reports: Path, body):
     return anyio.run(run)
 
 
-def test_the_official_client_connects_and_lists_seven_read_only_tools(reports):
+def test_the_official_client_connects_and_lists_eight_read_only_tools(reports):
     async def body(client):
         return client.protocol_version, client.server_info, await client.list_tools()
 
@@ -57,6 +57,7 @@ def test_the_official_client_connects_and_lists_seven_read_only_tools(reports):
         "read_market",
         "read_vault",
         "assess_market",
+        "check_move",
     ]
     assert all(tool.annotations.read_only_hint for tool in listed.tools)
 
