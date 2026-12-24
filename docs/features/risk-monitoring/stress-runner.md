@@ -29,11 +29,33 @@ across snapshots.
 - **Same results.** On the stored recording, `revm` makes all five stored Anvil results
   byte for byte, and a simulated deposit gives the same numbers on both. Both are tests
   in `tests/integration/test_revm_fork.py`.
-- **Speed, measured on this repository's 4-core container:** 200 generated scenarios on
-  the cbBTC/USDC recording ran at 333 a minute on `revm` (one engine, one core), against
-  18 a minute on Anvil. The target of thousands a minute needs one engine per core; that
-  is not built. Most of a scenario's time is the runner's Python driving about 1,800
-  engine calls.
+- **Speed, measured on this repository's 4-core container** with the cbBTC/USDC
+  recording and generated scenarios:
+
+  | Run | Scenarios | A minute |
+  |---|---|---|
+  | Anvil, one fork per scenario | 200 | 18 |
+  | `revm`, one engine | 400 | 205 to 214 (two runs) |
+  | `revm`, `--workers 0` (four engines) | 2,000 | 997 |
+
+- **Not at the target.** The target is thousands a minute on one machine. Four cores
+  give about a thousand; each core adds about 250, so the target needs about eight
+  cores. That is not measured. Most of a scenario's time is EVM work in the engine,
+  the Uniswap quotes above all: about 415 quotes of 0.3 ms each per scenario.
+
+### Several engines
+
+`--workers N` shares the scenarios over N `revm` engines, each in its own process, all
+reading through the one relay. `--workers 0` starts one per core. Every engine starts each
+scenario from the same snapshot of the fork block, so the results are the same as with
+one engine and come back in the order asked. A test runs the stored scenarios on three
+engines and compares each result with the stored one. Anvil runs one engine.
+
+```bash
+uv run riskdesk stress --engine revm --workers 0 \
+  --replay tests/snapshots/stress/1-26495642/recording.json \
+  --chain-id 1 --block 26495642 --market 0xbc99…84fe --out /tmp/stress
+```
 
 ## First results
 
