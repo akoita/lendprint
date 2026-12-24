@@ -69,6 +69,34 @@ def test_revm_gives_every_stored_anvil_result_byte_for_byte(sim):
         assert result == stored, name
 
 
+def test_several_engines_give_the_stored_results_in_the_order_asked(sim):
+    """Scenarios shared over three engines come back as one engine makes them."""
+    scenarios = list(SCENARIOS.values())
+    results, cost = stress_market(
+        ReplayRpc.load(RECORDING),
+        CHAIN,
+        BLOCK,
+        MARKET,
+        scenarios,
+        vaults=[VAULT],
+        engine="revm",
+        sim=sim,
+        workers=3,
+    )
+
+    assert cost["workers"] == 3
+    assert [result["scenario"]["name"] for result in results] == [s.name for s in scenarios]
+    for result in results:
+        name = result["scenario"]["name"]
+        stored = json.loads((STORED / f"stress-{MARKET}-{name}.json").read_text())
+        assert result == stored, name
+
+
+def test_anvil_runs_one_engine_and_says_so():
+    with pytest.raises(ValueError, match="only the revm engine"):
+        stress_market(ReplayRpc.load(RECORDING), CHAIN, BLOCK, MARKET, [], workers=2)
+
+
 def test_a_simulated_deposit_is_the_same_on_revm_and_on_anvil(sim, anvil):
     scenarios = [SCENARIOS["btc-december-2026"], SCENARIOS["price-down-20"]]
     on = {

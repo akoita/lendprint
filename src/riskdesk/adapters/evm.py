@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Protocol
 
 from Cryptodome.Hash import keccak
@@ -34,6 +35,7 @@ def keccak256(data: bytes) -> bytes:
     return digest
 
 
+@lru_cache(maxsize=1024)
 def selector(signature: str) -> bytes:
     """The 4-byte function selector of ``name(type,...)``."""
     return keccak256(signature.encode())[:4]

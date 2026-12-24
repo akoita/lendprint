@@ -726,6 +726,7 @@ def cmd_stress(args: argparse.Namespace, settings: Settings) -> int:
             anvil=args.anvil,
             engine=args.engine,
             sim=args.sim,
+            workers=args.workers,
         )
     except (RpcError, LookupError, ValueError) as exc:
         print(f"error: cannot stress market {args.market}: {exc}", file=sys.stderr)
@@ -1996,6 +1997,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="the fork: anvil (the reference) or revm (lendprint-sim, in process)",
     )
     stress.add_argument("--sim", help="path to lendprint-sim (default: the repository build)")
+    stress.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="revm engines running at once; 0 is one per core (default: 1)",
+    )
     stress.set_defaults(func=cmd_stress)
 
     watched = sub.add_parser(
