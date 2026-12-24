@@ -117,12 +117,16 @@ class RevmFork:
         self, to: str, signature: str, outputs: Sequence[str], args: Sequence[object] = ()
     ) -> list[object]:
         data = selector(signature) + encode_args(argument_types(signature), args)
+        return decode(outputs, self.call_data(to, data))
+
+    def call_data(self, to: str, data: bytes) -> bytes:
+        """A call with raw calldata on the engine's current state; the raw answer."""
         answer = self._ask({"op": "call", "to": to, "data": "0x" + data.hex()})
         if not answer.get("ok"):
             if "revert" in answer:
                 raise CallReverted(f"eth_call: {answer['error']}")
             raise RpcError(str(answer.get("error")))
-        return decode(outputs, bytes.fromhex(str(answer["result"])[2:]))
+        return bytes.fromhex(str(answer["result"])[2:])
 
     def try_call(
         self, to: str, signature: str, outputs: Sequence[str], args: Sequence[object] = ()

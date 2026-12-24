@@ -129,11 +129,11 @@ market per chain, fork an archive node for the stress runner, and run only by ha
 
 | Surface | Where |
 | --- | --- |
-| CLI | `riskdesk market`, `vault`, `scan`, `check-oracle`, `feed-history`, `check-liveness`, `token-control`, `check-control`, `token-backing`, `check-backing`, `token-supply`, `check-supply`, `market-quote`, `check-exit`, `stress`, `backtest`, `verify`, `report`, `approve`, `explain`, `eval-analyst`, `site`, `mcp`, `check-move`, `simulate-move`, `backtest-guard`, `schema`, `report-schema`, `health`, `feed`, `findings` |
+| CLI | `riskdesk market`, `vault`, `scan`, `check-oracle`, `feed-history`, `check-liveness`, `token-control`, `check-control`, `token-backing`, `check-backing`, `token-supply`, `check-supply`, `market-quote`, `check-exit`, `stress`, `backtest`, `verify`, `report`, `approve`, `explain`, `eval-analyst`, `site`, `mcp`, `check-move`, `simulate-move`, `queued`, `backtest-guard`, `schema`, `report-schema`, `health`, `feed`, `findings` |
 | Schema | [`src/riskdesk/schema/market-config.schema.json`](../../src/riskdesk/schema/market-config.schema.json), [`market-report.schema.json`](../../src/riskdesk/schema/market-report.schema.json) |
 | Package | `src/riskdesk/` ([README](../../src/riskdesk/README.md)) |
 | Web app | none |
-| Agent | [MCP server](risk-monitoring/mcp-server.md) (`riskdesk mcp`, read-only; live reads with an RPC URL); [`check-move`](risk-monitoring/check-move.md), a pre-action check against an agent's mandate; the CLI: `feed` and `check-oracle` exit 1 on a finding |
+| Agent | [MCP server](risk-monitoring/mcp-server.md) (`riskdesk mcp`, read-only; live reads with an RPC URL); [`check-move`](risk-monitoring/check-move.md), a pre-action check against an agent's mandate; [`queued`](risk-monitoring/queued-changes.md), a vault's queued changes run on a fork; the CLI: `feed` and `check-oracle` exit 1 on a finding |
 
 ## Limits
 

@@ -38,7 +38,8 @@ flowchart LR
 Milestone I builds on the MCP server of D and the change watch of E. It does not
 wait for F to H: its first issues read live state and check one proposed move, and
 the backtest (#50) runs on the incidents the backtest already holds. Queued change
-alerts (#41, in H) will feed it a second kind of alert when they exist.
+alerts (#41, in H) were built early for MetaMorpho vaults (`riskdesk queued`); the
+guard does not read them yet.
 
 ## After milestone H
 
