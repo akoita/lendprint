@@ -63,10 +63,44 @@ For a vault, the guard reads the vault now, applies the mandate to its asset, an
 the finding checks on each market the vault supplies, from that market's newest approved
 report. A supplied market without a report needs a person. A vault needs an RPC URL.
 
+## The deposit, simulated on a fork
+
+With `simulate_scenarios` in the mandate (built-in scenario names), a deposit is also
+made on a fork of the report's block before each scenario, and the stress runner applies
+the scenario with the agent counted as a supplier. It runs on the
+[`revm` engine](stress-runner.md#two-fork-engines) and needs an RPC URL. Each scenario
+adds three checks:
+
+| Check | Verdict | Measures |
+|---|---|---|
+| `simulation.loss` | stop above `max_loss_bps` | The deposit's share of bad debt, in bps of the deposit |
+| `simulation.stuck_debt` | stop above `max_stuck_debt_bps` (default 1000) | Debt of positions the liquidator could not clear at a profit, in bps of supply |
+| `simulation.exit` | ask below 10000 | What the deposit can withdraw right after, in bps of the deposit |
+
+The answer carries the simulation: claim after, exit now, free liquidity, stuck debt and
+the liquidator's sale slippage. `riskdesk simulate-move` runs it alone, from a node or a
+recording:
+
+```bash
+uv run riskdesk simulate-move --chain-id 1 --market 0xbc99…84fe --amount 100000000000 \
+  --block 26495642 --recording tests/snapshots/stress/1-26495642/recording.json \
+  --scenario btc-december-2026 --mandate config/mandate.example.json
+# stop  simulation.stuck_debt: btc-december-2026: 6279.47 bps of the market's supply is lent
+#       to 6 positions the liquidator could not clear at a profit, above the mandate's 1000
+```
+
+That is the recorded incident: 100,000 USDC into cbBTC/USDC the day before the December
+2026 fall. The deposit itself loses 17.73 bps and can still leave at once; the stop comes
+from the 62.8% of supply lent to positions nobody could liquidate at a profit.
+
+On a recording, the agent's own reads (its balance, allowance and position) were never
+recorded; they answer empty and `unrecorded_reads` counts them (25 here). That is true of
+an address that never held anything; a live node reads them.
+
 ## Limits
 
-- The loss check uses the report's sale quote, not a simulation of this move. The fork
-  simulation is [#48](https://github.com/akoita/lendprint/issues/48).
+- The deposit loss limit without a simulation uses the report's sale quote.
+- A borrow is not simulated.
 - A vault's markets are judged from stored reports, not read live.
 - Alerts are the change watch's outbox file; the guard does not run the watch.
 - Vault V2 allocations are not read: a Vault V2 deposit needs a person.

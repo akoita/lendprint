@@ -5,6 +5,36 @@ liquidator could and could not do. This page is for someone deciding how far to 
 those numbers. Status: `partial`. It is written for Ethereum and Base, sells on Uniswap v3 only, and has
 been run on one Ethereum market.
 
+## Two fork engines
+
+The runner drives a fork through one small interface. Two engines implement it:
+
+| Engine | What it is | Start | Use |
+|---|---|---|---|
+| `anvil` (default) | Foundry's Anvil, one process and port per scenario | about 1 s | The reference |
+| `revm` | [`lendprint-sim`](../../../sim/), a Rust binary on [revm](https://github.com/bluealloy/revm), the EVM inside Foundry; commands over its standard input | milliseconds | Many scenarios, the guard's fork simulation |
+
+```bash
+make sim                                              # builds sim/target/release/lendprint-sim
+uv run riskdesk stress --engine revm --replay tests/snapshots/stress/1-26495642/recording.json \
+  --chain-id 1 --block 26495642 --market 0xbc99…84fe --out /tmp/stress
+```
+
+Both read the chain only through the local relay, which forwards read methods only.
+`lendprint-sim` refuses any upstream other than `http://127.0.0.1:<port>`, and mines one
+block per transaction, twelve seconds apart, as the Anvil fork does. One `revm` engine
+serves every scenario of a run from a snapshot of the fork block, and keeps what it read
+across snapshots.
+
+- **Same results.** On the stored recording, `revm` makes all five stored Anvil results
+  byte for byte, and a simulated deposit gives the same numbers on both. Both are tests
+  in `tests/integration/test_revm_fork.py`.
+- **Speed, measured on this repository's 4-core container:** 200 generated scenarios on
+  the cbBTC/USDC recording ran at 333 a minute on `revm` (one engine, one core), against
+  18 a minute on Anvil. The target of thousands a minute needs one engine per core; that
+  is not built. Most of a scenario's time is the runner's Python driving about 1,800
+  engine calls.
+
 ## First results
 
 One market: cbBTC/USDC on Ethereum, LLTV 86%, market id `0xbc99de6a…84fe`, forked at

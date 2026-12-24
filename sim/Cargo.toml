@@ -1,0 +1,15 @@
+[package]
+name = "lendprint-sim"
+version = "0.1.0"
+edition = "2024"
+description = "An in-process EVM fork on revm for the Lendprint stress runner: reads chain state through the local read-only relay"
+license = "MIT"
+publish = false
+
+[dependencies]
+revm = { version = "43.0.3", default-features = false, features = ["std", "secp256k1", "portable", "dev"] }
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

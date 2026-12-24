@@ -688,6 +688,8 @@ def cmd_stress(args: argparse.Namespace, settings: Settings) -> int:
             scenarios,
             vaults=[vault.lower() for vault in args.vault or []],
             anvil=args.anvil,
+            engine=args.engine,
+            sim=args.sim,
         )
     except (RpcError, LookupError, ValueError) as exc:
         print(f"error: cannot stress market {args.market}: {exc}", file=sys.stderr)
@@ -1079,6 +1081,70 @@ def cmd_mcp(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+def cmd_simulate_move(args: argparse.Namespace, settings: Settings) -> int:
+    """Make a deposit on a fork, apply stress scenarios; with --mandate, judge the result."""
+    from riskdesk.guard import simulation_checks
+    from riskdesk.stress.move import Fresh, simulate_move
+
+    try:
+        scenarios = _scenarios(args.scenario)
+        mandate = (
+            Mandate.model_validate_json(Path(args.mandate).read_text()) if args.mandate else None
+        )
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    if args.recording:
+        if args.block is None:
+            print("error: --recording needs --block", file=sys.stderr)
+            return 3
+        upstream: Rpc = Fresh(ReplayRpc.load(Path(args.recording)))
+        block = args.block
+    else:
+        rpc = _chain_rpc(args, settings)
+        if rpc is None:
+            return 2
+        upstream = rpc
+        block = args.block or int(str(rpc.call("eth_blockNumber", [])), 16)
+    try:
+        simulation = simulate_move(
+            upstream,
+            args.chain_id,
+            block,
+            args.market,
+            int(args.amount),
+            scenarios,
+            engine=args.engine,
+            sim=args.sim,
+        )
+    except (RpcError, LookupError, ValueError) as exc:
+        print(f"error: the simulation did not run: {exc}", file=sys.stderr)
+        return 3
+    output: dict[str, object] = {"simulation": simulation}
+    status = 0
+    if mandate is not None:
+        checks = simulation_checks(simulation, mandate)
+        verdict = max((c.verdict for c in checks), key=VERDICT_ORDER.index, default="go")
+        output |= {
+            "verdict": verdict,
+            "mandate_sha256": mandate.digest(),
+            "checks": [c.to_json() for c in checks],
+        }
+        status = VERDICT_STATUS[verdict]
+        for check in checks:
+            if check.verdict != "go":
+                print(f"{check.verdict:<5} {check.check}: {check.message}", file=sys.stderr)
+        print(f"verdict: {verdict}", file=sys.stderr)
+    print(json.dumps(output, indent=2))
+    print(
+        f"{len(scenarios)} scenarios on {args.engine} at block {block} in "
+        f"{simulation['seconds']} s",
+        file=sys.stderr,
+    )
+    return status
+
+
+VERDICT_ORDER = ("go", "ask", "stop")
 #: Exit status of check-move, by verdict.
 VERDICT_STATUS = {"go": 0, "ask": 1, "stop": 2}
 
@@ -1599,6 +1665,28 @@ def build_parser() -> argparse.ArgumentParser:
     guard.add_argument("--offline", action="store_true", help="read no chain")
     guard.add_argument("--at", help="ISO time to judge report and alert age (default: now)")
     guard.set_defaults(func=cmd_check_move)
+
+    simulate = sub.add_parser(
+        "simulate-move",
+        help="make a deposit on a fork, apply stress scenarios, report the agent's exit",
+        description="On a fork of one block, an account with no key supplies the amount to "
+        "the market; the stress runner then applies each scenario. Reports the deposit's "
+        "loss, what can be withdrawn at once, the debt the liquidator could not clear and "
+        "the sale slippage. With --mandate, also the go, ask or stop verdict on them.",
+        epilog="exit status: 0 go (or no mandate), 1 ask, 2 stop or no RPC URL, 3 the "
+        "simulation did not run",
+    )
+    simulate.add_argument("--chain-id", type=int, required=True, help="1 Ethereum, 8453 Base")
+    simulate.add_argument("--market", required=True, help="market id (bytes32)")
+    simulate.add_argument("--amount", required=True, help="base units of the loan token")
+    simulate.add_argument("--scenario", action="append", help="scenario name or file (repeat)")
+    simulate.add_argument("--block", type=int, help="fork block (default: latest)")
+    simulate.add_argument("--rpc", help="archive JSON-RPC URL (default: RISKDESK_RPC_URL_<chain>)")
+    simulate.add_argument("--recording", help="answer from this recording instead of a node")
+    simulate.add_argument("--engine", choices=["revm", "anvil"], default="revm")
+    simulate.add_argument("--sim", help="path to lendprint-sim (default: the repository build)")
+    simulate.add_argument("--mandate", help="judge the result against this mandate")
+    simulate.set_defaults(func=cmd_simulate_move)
     mcp.set_defaults(func=cmd_mcp)
 
     report_schema = sub.add_parser("report-schema", help="print the market report JSON Schema")
@@ -1631,6 +1719,13 @@ def build_parser() -> argparse.ArgumentParser:
     stress.add_argument("--record", help="save every answer of the node to this file")
     stress.add_argument("--replay", help="answer from this recording: no network")
     stress.add_argument("--anvil", help="path of the anvil binary (default: on PATH)")
+    stress.add_argument(
+        "--engine",
+        choices=["anvil", "revm"],
+        default="anvil",
+        help="the fork: anvil (the reference) or revm (lendprint-sim, in process)",
+    )
+    stress.add_argument("--sim", help="path to lendprint-sim (default: the repository build)")
     stress.set_defaults(func=cmd_stress)
 
     watched = sub.add_parser(

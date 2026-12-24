@@ -1,0 +1,31 @@
+{
+  "amount": "100000000000",
+  "chain_id": 1,
+  "engine": "revm",
+  "fork_block": 26495642,
+  "market_id": "0xbc99de6a88904cd0e69042ad6f266e63182801f030c636507c3caf590ffd84fe",
+  "scenarios": [
+    {
+      "bad_debt_total_bps_of_supply": "17.73",
+      "claim_after": "100000022665",
+      "deposit": "100000000000",
+      "exit_now": "100000022665",
+      "exit_now_bps": "10000.00",
+      "liquidations": 2,
+      "liquidity_after": "1362581053053",
+      "liquidity_after_bps_of_supply": "3177.04",
+      "loss": "177374663",
+      "loss_bps": "17.73",
+      "positions_left_unhealthy": 6,
+      "sale_slippage_bps": "250.47",
+      "scenario": "btc-december-2026",
+      "scenario_sha256": "a7237c87daf72df070057f2b4a2b94a7e7032d7c8214e44682488aaa8e136f8c",
+      "stuck_debt": "2693157900264",
+      "stuck_debt_bps_of_supply": "6279.47",
+      "supply_shares": "97664440992786056"
+    }
+  ],
+  "seconds": 0,
+  "simulation_version": "1.0.0",
+  "unrecorded_reads": 25
+}

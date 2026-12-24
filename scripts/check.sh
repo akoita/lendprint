@@ -103,15 +103,18 @@ else
 fi
 
 riskdesk() { # same as the CI Risk Desk and Security Scan jobs
-  uv sync --locked -q &&
+  (cd sim && cargo fmt --check && cargo clippy --locked --release --all-targets -q -- -D warnings &&
+    cargo test --locked --release -q && cargo build --locked --release -q) &&
+    uv sync --locked -q &&
     uv run --locked --no-sync python -m pytest tests/unit tests/integration -q &&
     uv sync --locked -q --group security &&
     uv run --locked --no-sync mypy src/riskdesk/ &&
     uv run --locked --no-sync bandit -q -r src/riskdesk/ -ll
 }
-if touched '^(src|tests)/|^(pyproject\.toml|uv\.lock|pytest\.ini|mypy\.ini)$'; then
+if touched '^(src|tests|sim)/|^(pyproject\.toml|uv\.lock|pytest\.ini|mypy\.ini)$'; then
   if need uv 'https://docs.astral.sh/uv/getting-started/installation/ (version in .tool-versions)' \
-    "Risk Desk" && need anvil 'foundryup --install v1.5.1 (https://getfoundry.sh)' "Risk Desk"; then
+    "Risk Desk" && need anvil 'foundryup --install v1.5.1 (https://getfoundry.sh)' "Risk Desk" &&
+    need cargo 'rustup toolchain install (version in .tool-versions)' "Risk Desk"; then
     run "Risk Desk" riskdesk
   fi
 else
