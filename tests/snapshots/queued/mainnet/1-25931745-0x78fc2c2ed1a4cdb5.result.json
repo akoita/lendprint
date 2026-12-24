@@ -1,0 +1,66 @@
+{
+  "queued_version": "1.0.0",
+  "chain_id": 1,
+  "vault": "0x78fc2c2ed1a4cdb5402365934ae5648adad094d0",
+  "block": 25931745,
+  "block_timestamp": 1788859595,
+  "engine": "revm",
+  "queued": [
+    {
+      "kind": "cap",
+      "vault": "0x78fc2c2ed1a4cdb5402365934ae5648adad094d0",
+      "block": 25931745,
+      "valid_at": 1789118783,
+      "current": "0",
+      "proposed": "10000000000000000000000",
+      "market_id": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+      "evidence": [
+        "pendingCap(0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d) -> 10000000000000000000000, 1789118783",
+        "config(0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d) -> 0, False, 0"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "id": "57140935563761e93fdd81ef",
+      "rule": "queued.cap",
+      "severity": "medium",
+      "chain_id": 1,
+      "vault": "0x78fc2c2ed1a4cdb5402365934ae5648adad094d0",
+      "vault_name": "Re7 WETH",
+      "block": 25931745,
+      "kind": "cap",
+      "executable_at": "2026-09-11T09:26:23Z",
+      "message": "From 2026-09-11T09:26:23Z, anyone can accept a cap that opens a new market to 0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d: the allocator may then put up to 10000000000000000000000 base units of the vault's assets there (now 0). The market has no report: its checks were not run.",
+      "differences": [
+        {
+          "label": "withdraw queue",
+          "pointer": "/withdraw_queue/value",
+          "before": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284",
+          "after": "0x58e212060645d18eab6d9b2af3d56fbc906a92ff5667385f616f662c70372284,0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d"
+        },
+        {
+          "label": "cap of 0xd0e50cda",
+          "pointer": "/allocations/1/cap/value",
+          "before": "absent",
+          "after": "10000000000000000000000"
+        },
+        {
+          "label": "supply in 0xd0e50cda",
+          "pointer": "/allocations/1/supply_assets/value",
+          "before": "absent",
+          "after": "0"
+        }
+      ],
+      "market_id": "0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d",
+      "market_findings": [],
+      "evidence": [
+        "pendingCap(0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d) -> 10000000000000000000000, 1789118783",
+        "config(0xd0e50cdac92fe2172043f5e0c36532c6369d24947e40968f34a5e8819ca9ec5d) -> 0, False, 0"
+      ],
+      "observed_at": "2026-09-08T09:26:35Z",
+      "queued_version": "1.0.0"
+    }
+  ],
+  "not_simulated": []
+}

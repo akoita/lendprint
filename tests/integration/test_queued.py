@@ -3,8 +3,8 @@
 The recording is a local Anvil chain (chain id 1) where the released Morpho Blue and
 MetaMorpho V1.1 code was deployed and four changes were queued: a cap on a new market, a
 lower timelock, a new guardian, and the removal of a market that still holds 300 of the
-vault's 1000 tokens. It is not a past change on Ethereum: that case needs an archive node
-to record. The contracts and the calls are the real ones; the markets, tokens and amounts
+vault's 1000 tokens. It is not a past change on Ethereum: ``test_queued_mainnet.py`` holds
+one. The contracts and the calls are the real ones; the markets, tokens and amounts
 are made up. ``docs/features/risk-monitoring/queued-changes.md`` says how it was made.
 
 Needs the ``lendprint-sim`` binary (``make sim``): a missing binary fails the test.
