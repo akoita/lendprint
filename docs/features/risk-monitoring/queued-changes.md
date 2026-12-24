@@ -7,8 +7,7 @@ leave. `riskdesk queued` finds every change waiting on a vault, makes each one o
 at the time it can run, reads the vault again, and says what would change.
 
 Status: built and tested on a local deployment of the released Morpho Blue and MetaMorpho
-V1.1 code (below). Not yet tested on a past queued change on Ethereum: that needs an
-archive node to record, and none was reachable when it was built.
+V1.1 code, and on one past queued cap on Ethereum (both below).
 
 ```bash
 uv run riskdesk queued 0x<vault> --chain-id 1 --markdown queued.md
@@ -75,6 +74,24 @@ and the removal of a market holding 300. The markets, tokens and amounts are mad
 On it, the four alerts come out with the right diffs, and the removal shows 3000 bps of
 the money no longer reachable while the reported total assets stay at 1000
 (`tests/integration/test_queued.py`).
+
+### A past change on Ethereum
+
+`tests/snapshots/queued/mainnet/` records one real case: on 2026-09-08 the Re7 WETH vault
+(`0x78fc…94d0`) queued a cap of 10,000 WETH on a market it did not hold. At block
+25931745, the block after, `riskdesk queued` raises one `queued.cap` alert: executable
+from 2026-09-11, the market joins the withdraw queue, and the market has no report.
+`tests/integration/test_queued_mainnet.py` replays it and compares the whole result.
+
+```bash
+uv run riskdesk queued 0x78fc2c2ed1a4cdb5402365934ae5648adad094d0 --chain-id 1 \
+  --block 25931745 --scan-blocks 7200 \
+  --replay tests/snapshots/queued/mainnet/1-25931745-0x78fc2c2ed1a4cdb5.rpc.json
+```
+
+`scripts/fixtures/record_queued_mainnet.py` found and recorded the case; it needs an
+archive node in `RISKDESK_RPC_URL_1`. It is one cap on a market without a report. No
+past timelock, guardian or removal case is recorded.
 
 ## Limits
 
