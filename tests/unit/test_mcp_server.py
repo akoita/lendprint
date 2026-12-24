@@ -121,12 +121,18 @@ def test_the_tools_are_read_only_and_their_schemas_are_valid(server):
         "get_report",
         "list_findings",
         "get_evidence",
+        "read_market",
+        "read_vault",
+        "assess_market",
     ]
+    live = {"read_market", "read_vault", "assess_market"}
     for tool in tools:
         jsonschema.Draft202012Validator.check_schema(tool["inputSchema"])
         assert tool["inputSchema"]["additionalProperties"] is False
         assert tool["annotations"]["readOnlyHint"] is True
-        assert tool["annotations"]["openWorldHint"] is False
+        assert tool["annotations"]["destructiveHint"] is False
+        # Only the live tools reach past the stored reports, to a node.
+        assert tool["annotations"]["openWorldHint"] is (tool["name"] in live)
 
 
 def test_an_unknown_tool_is_a_protocol_error(server):
@@ -205,7 +211,9 @@ def test_list_markets_names_each_approved_market_once_at_its_newest_block(server
         "severity",
         "findings",
         "unevaluated",
+        "live",
     }
+    assert twice["live"] is False  # no RPC URL: the server reads no chain
 
 
 def test_a_draft_is_not_served_by_any_tool(server, reports, capsys):

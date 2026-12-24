@@ -1,13 +1,18 @@
-# MCP server: the approved reports, for an agent
+# MCP server: the approved reports and live reads, for an agent
 
 For someone who connects an agent to the risk desk, or reviews what that agent can reach.
 `riskdesk mcp` serves the approved [market reports](published-reports.md) over the
 [Model Context Protocol](https://modelcontextprotocol.io), so an agent can ask what is
-known about a market before it acts. Status: built and tested against the official MCP
-client; it serves the five approved reports stored under `reports/`.
+known about a market before it acts. With an RPC URL it also reads a market or vault at
+the latest block and runs every check on it. Status: built and tested against the
+official MCP client; it serves the five approved reports stored under `reports/`. The
+live tools are tested on a recorded collection of one market, replayed offline; they have
+not been run against a public node in CI.
 
 ```bash
 uv run riskdesk mcp reports      # serves on standard input and output until the client leaves
+RISKDESK_RPC_URL_1=<Ethereum RPC URL> uv run riskdesk mcp reports   # live reads on chain 1
+uv run riskdesk mcp reports --offline   # never reads a chain, even with a URL set
 ```
 
 Register it in an MCP client as a local (stdio) server:
@@ -31,10 +36,11 @@ not a report.
 
 | It does | It does not |
 |---|---|
-| Read the report files once, at start | Read a chain: it has no RPC URL |
+| Read the report files once, at start | Read a chain without an RPC URL, or with `--offline` |
 | Serve approved, unchanged reports only | Serve a draft, or a report edited after approval |
-| Answer four read-only tools | Sign or send anything: it holds no key |
-| Return recorded evidence and the request that repeats it | Repeat the read itself, or call a model |
+| Answer seven read-only tools; three read the chain when it has a URL | Sign or send anything: it holds no key |
+| Return recorded evidence and the request that repeats it | Call a model |
+| Label every live answer with its block and the command that reads that block again | Present a live answer as approved: a live assessment is a draft |
 
 The server is one module on the standard library, `src/riskdesk/mcp_server.py`. It has no
 tool that writes, and the same rule as the site decides what is approved.
@@ -57,9 +63,36 @@ Every tool takes a JSON object and refuses any argument its schema does not name
 | `get_report` | `chain_id`, `market_id`, optional `block`, optional `include_documents` | The report: findings, unevaluated rules, check outputs, stress results, approval, disclaimer. The embedded documents only with `include_documents` |
 | `list_findings` | optional `chain_id` with `market_id`, optional `question`, optional `min_severity` | Findings of the newest reports, highest severity first, each with its `index`; per market, how many rules could not be evaluated |
 | `get_evidence` | `chain_id`, `market_id`, optional `block`, one of `finding` or `pointer`, optional `limit` | The recorded reads behind the claim, each with the JSON-RPC request that repeats it |
+| `read_market` | `chain_id`, `market_id`, optional `block` | The market document read now (oracle, feeds, tokens, totals, parameters), or the newest approved report's market document when there is no RPC URL |
+| `read_vault` | `chain_id`, `vault`, optional `block` | The vault document read now (MetaMorpho or Vault V2). Refused without an RPC URL: there is no stored vault report |
+| `assess_market` | `chain_id`, `market_id`, optional `block` | Every check run on documents read now: severity, findings, unevaluated rules, as an unapproved draft. Without an RPC URL, the newest approved report's findings |
 
 - `question` is `price`, `control` or `exit`. `min_severity` is `info`, `low`, `medium` or `high`.
-- Reports cover markets. There is no vault report, so no tool takes a vault.
+- Reports cover markets. There is no vault report: only `read_vault` takes a vault, and it needs an RPC URL.
+- `list_markets` says per market whether its chain is read live (`live`).
+
+### Live reads
+
+Every live answer has `source: "live"`, the `block` it read, and `rerun`:
+
+```json
+{
+  "source": "live",
+  "block": 26675140,
+  "rerun": {
+    "command": "riskdesk market 0x64d6…fcc64 --chain-id 1 --block 26675140",
+    "verify": "save `market` to a file and run `riskdesk verify <file>` with an archive RPC URL",
+    "chain_reads": 52
+  }
+}
+```
+
+`rerun.command` reads the same block again and returns the same document; a test runs
+it on the recording and compares. Without an RPC URL the answer has
+`source: "stored_report"` with the report's block and `generated_at`, and a note that it
+is not the current state. A live read that fails is an error result, never a stored
+answer in its place. `assess_market` makes about 850 chain reads on a market with one
+feed (14 days of feed history, 24 hours of supply, a sale quote).
 - On the stored reports, `get_report` returns 8 to 16 KB, and 84 to 144 KB with documents.
 
 ### Checking a claim

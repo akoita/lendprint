@@ -286,8 +286,12 @@ the [analyst agent page](../../docs/features/risk-monitoring/analyst-agent.md).
 uv run riskdesk mcp reports     # an MCP server on standard input and output
 ```
 
-`mcp` is offline and read-only: it loads the approved reports once and answers four tools
-(`list_markets`, `get_report`, `list_findings`, `get_evidence`). It exits 0 when the
+`mcp` is read-only: it loads the approved reports once and answers four tools from them
+(`list_markets`, `get_report`, `list_findings`, `get_evidence`). With
+`RISKDESK_RPC_URL_<chain id>` set, three more read that chain now (`read_market`,
+`read_vault`, `assess_market`), each answer naming its block and the command that reads
+it again; without one, or with `--offline`, they answer from the stored reports and say
+so. It exits 0 when the
 client closes the connection and 3 when the directory holds a file that is not a report.
 Client configuration, tool arguments and the untrusted marking are on the
 [MCP server page](../../docs/features/risk-monitoring/mcp-server.md).
