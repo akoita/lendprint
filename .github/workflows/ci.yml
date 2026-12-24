@@ -31,6 +31,8 @@ env:
   FOUNDRY_VERSION: 'v1.5.1'
   # Must match `uv` in .tool-versions (check_toolchain_pins.py).
   UV_VERSION: '0.11.32'
+  # The fork simulator in sim/. Must match `rust` in .tool-versions (check_toolchain_pins.py).
+  RUST_VERSION: '1.97.0'
 
 jobs:
   # ============================================================================
@@ -71,6 +73,7 @@ jobs:
               - '.github/workflows/ci.yml'
             riskdesk:
               - 'src/riskdesk/**'
+              - 'sim/**'
               - 'tests/**'
               - 'pytest.ini'
               - 'mypy.ini'
@@ -283,7 +286,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.riskdesk == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -304,6 +307,21 @@ jobs:
       # anvil and forge for tests/integration (a missing binary fails the run).
       - name: Install Foundry
         run: "$GITHUB_WORKSPACE/scripts/ci/install_foundry.sh"
+
+      # lendprint-sim, the revm fork engine: tests/integration compare it with Anvil, and a
+      # missing binary fails them.
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+
+      - name: Fork simulator (fmt, clippy, tests, release build)
+        working-directory: sim
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --release --all-targets -- -D warnings
+          cargo test --locked --release
+          cargo build --locked --release
 
       # Default groups (dev, test) plus `security` for mypy and Bandit.
       - name: Install the package and its tools

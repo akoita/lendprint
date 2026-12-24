@@ -765,9 +765,42 @@ def check_move(desk: Desk, move: Move) -> tuple[dict[str, Any], frozenset[str]]:
         if source is None:
             result = unavailable(failure)
         else:
-            result = check_market_move(move, mandate, source, desk.alerts, now).to_json()
+            simulation, why = None, None
+            if mandate.simulate_scenarios and move.action == "deposit":
+                simulation, why = _simulate(desk, move, mandate, int(source.report["block"]))
+            result = check_market_move(
+                move, mandate, source, desk.alerts, now, simulation, why
+            ).to_json()
     result["mandate"] = "set by the operator" if desk.mandate else "the strict defaults"
     return result, strings
+
+
+def _simulate(
+    desk: Desk, move: Move, mandate: Mandate, block: int
+) -> tuple[dict[str, Any] | None, str | None]:
+    """The deposit simulated on a fork of ``block``, or why it could not run."""
+    if desk.live is None or not desk.reachable(move.chain_id):
+        return None, f"no RPC URL is configured for chain {move.chain_id}"
+    from riskdesk.stress.move import simulate_move  # the fork engines load on demand
+    from riskdesk.stress.scenario import built_in
+
+    known = {scenario.name: scenario for scenario in built_in()}
+    missing = [name for name in mandate.simulate_scenarios if name not in known]
+    if missing:
+        return None, f"unknown scenarios in the mandate: {', '.join(missing)}"
+    assert move.market_id is not None
+    try:
+        simulation = simulate_move(
+            desk.live.rpc(move.chain_id),
+            move.chain_id,
+            block,
+            move.market_id,
+            move.amount,
+            [known[name] for name in mandate.simulate_scenarios],
+        )
+    except (RpcError, LookupError, ValueError, OSError) as exc:
+        return None, str(exc)
+    return simulation, None
 
 
 def _check_move(desk: Desk, arguments: dict[str, Any]) -> tuple[Any, frozenset[str]]:

@@ -73,6 +73,12 @@ class Mandate(BaseModel):
     alert_window_hours: int = Field(default=168, gt=0)
     #: Questions whose unevaluated rules need a person (``price``, ``control``, ``exit``).
     ask_on_unevaluated: tuple[Literal["price", "control", "exit"], ...] = ()
+    #: Stress scenarios (built-in names) to run on a fork with the deposit made first.
+    #: Each needs an RPC URL; a scenario that cannot run needs a person.
+    simulate_scenarios: tuple[str, ...] = ()
+    #: After a simulated scenario: the share of the market's debt that the liquidator
+    #: could not clear, because selling the collateral did not pay. Above it, stop.
+    max_stuck_debt_bps: int = Field(default=1_000, ge=0, le=10_000)
 
     @field_validator("markets", "vaults", "assets")
     @classmethod
@@ -154,6 +160,8 @@ class Answer:
     mandate: Mandate
     checks: tuple[Check, ...]
     sources: tuple[dict[str, Any], ...]
+    #: The deposit simulated on a fork, when the mandate asked for it.
+    simulation: dict[str, Any] | None = None
 
     @property
     def verdict(self) -> Verdict:
@@ -162,7 +170,8 @@ class Answer:
 
     def to_json(self) -> dict[str, Any]:
         reasons = [c.to_json() for c in self.checks if c.verdict != "go"]
-        return {
+        simulation = {"simulation": self.simulation} if self.simulation is not None else {}
+        return simulation | {
             "verdict": self.verdict,
             "guard_version": GUARD_VERSION,
             "move": self.move.model_dump(mode="json", exclude_none=True),
@@ -508,12 +517,77 @@ def _health_check(move: Move, report: dict[str, Any], mandate: Mandate) -> Check
 # --------------------------------------------------------------------------- entry points
 
 
+def simulation_checks(simulation: dict[str, Any], mandate: Mandate) -> list[Check]:
+    """Checks on the deposit simulated on a fork (``riskdesk.stress.move``), per scenario."""
+    checks: list[Check] = []
+    for index, outcome in enumerate(simulation["scenarios"]):
+        at = f"simulation/scenarios/{index}"
+        name = outcome["scenario"]
+        loss = Fraction(outcome["loss_bps"])
+        stuck = Fraction(outcome["stuck_debt_bps_of_supply"])
+        exit_bps = Fraction(outcome["exit_now_bps"])
+        numbers = {
+            k: outcome[k]
+            for k in (
+                "deposit",
+                "claim_after",
+                "loss_bps",
+                "exit_now",
+                "exit_now_bps",
+                "stuck_debt_bps_of_supply",
+                "liquidity_after_bps_of_supply",
+                "sale_slippage_bps",
+            )
+        }
+        checks.append(
+            Check(
+                "simulation.loss",
+                "stop" if loss > mandate.max_loss_bps else "go",
+                f"{name}: the deposit loses {outcome['loss_bps']} bps on the fork"
+                + (
+                    f", above the mandate's {mandate.max_loss_bps}"
+                    if loss > mandate.max_loss_bps
+                    else ""
+                ),
+                (f"{at}/loss_bps",),
+                numbers,
+            )
+        )
+        checks.append(
+            Check(
+                "simulation.stuck_debt",
+                "stop" if stuck > mandate.max_stuck_debt_bps else "go",
+                f"{name}: {outcome['stuck_debt_bps_of_supply']} bps of the market's supply is "
+                f"lent to {outcome['positions_left_unhealthy']} positions the liquidator could "
+                "not clear at a profit"
+                + (
+                    f", above the mandate's {mandate.max_stuck_debt_bps}"
+                    if stuck > mandate.max_stuck_debt_bps
+                    else ""
+                ),
+                (f"{at}/stuck_debt_bps_of_supply",),
+            )
+        )
+        checks.append(
+            Check(
+                "simulation.exit",
+                "ask" if exit_bps < 10_000 else "go",
+                f"{name}: right after, the agent can withdraw {outcome['exit_now_bps']} bps of "
+                "its deposit",
+                (f"{at}/exit_now_bps",),
+            )
+        )
+    return checks
+
+
 def check_market_move(
     move: Move,
     mandate: Mandate,
     source: Source,
     alerts: list[dict[str, Any]],
     now: datetime,
+    simulation: dict[str, Any] | None = None,
+    simulation_error: str | None = None,
 ) -> Answer:
     """The verdict on a deposit into, or a borrow from, one market."""
     report = source.report
@@ -525,9 +599,21 @@ def check_market_move(
     checks.append(_liquidity_check(move, report, mandate))
     if move.action == "deposit":
         checks.append(_loss_check(report, mandate))
+        if simulation is not None:
+            checks += simulation_checks(simulation, mandate)
+        elif mandate.simulate_scenarios:
+            checks.append(
+                Check(
+                    "simulation.unavailable",
+                    "ask",
+                    "the mandate asks for a fork simulation of the deposit, and it did not "
+                    f"run: {simulation_error or 'no RPC URL for the chain'}",
+                    ("mandate/simulate_scenarios",),
+                )
+            )
     else:
         checks.append(_health_check(move, report, mandate))
-    return Answer(move, mandate, tuple(checks), (source_json(source),))
+    return Answer(move, mandate, tuple(checks), (source_json(source),), simulation)
 
 
 def check_vault_move(

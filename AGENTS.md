@@ -27,6 +27,7 @@ contracts know nothing off-chain; the risk desk reads the chain, never the rever
 |---|---|---|
 | `contracts/` | Solidity + **Foundry**, one project in `cross-chain/`: the lending market in `src/lending/`, a CCIP example in `src/examples/`. Canonical ABIs in `contracts/abi/` | nothing in this repo |
 | `src/riskdesk/` | Python risk desk, one package and CLI. Hexagonal: `domain/` pure stdlib + ports (a test enforces it), `adapters/` (JSON-RPC, SQLite, notifiers), `app/` wiring | contract ABIs and on-chain reads only |
+| `sim/` | `lendprint-sim`, the Rust fork engine on revm that the stress runner can drive instead of Anvil. Reads only through the local relay | nothing in this repo |
 | `reports/` | Market reports as JSON: drafts and the approved ones the site publishes | written by `riskdesk report`, approved by a person |
 | `tests/` | Risk desk tests (`unit/`, `integration/` on Anvil) and repo guards (`guards/`) ([testing strategy](docs/05_Processes/testing/README.md)) | everything, read-only |
 | `docs/`, `.agents/` | Knowledge, and agent skills (procedures) | — |
@@ -34,7 +35,7 @@ contracts know nothing off-chain; the risk desk reads the chain, never the rever
 Cloud infrastructure is **not** in this repo → `fusion-prime-iac` (hard rule 6).
 
 ## Commands and quality gates
-Toolchain: Python 3.13, uv and Foundry 1.5.1, pinned in
+Toolchain: Python 3.13, uv, Foundry 1.5.1 and Rust (for `sim/`), pinned in
 `.tool-versions`; solc 0.8.30 (`contracts/cross-chain/foundry.toml`).
 
 **`make check` is the gate.** Run it before every pull request. It runs what CI runs: lint,

@@ -1,7 +1,7 @@
 # Lendprint - Makefile
 # Convenience shortcuts for common development tasks
 
-.PHONY: help build deploy test clean check check-all lint site
+.PHONY: help build deploy test clean check check-all lint site sim
 
 # Colors for output
 BLUE := \033[0;34m
@@ -35,6 +35,9 @@ check: ## Run the full pre-PR quality gate (fast checks + suites for changed mod
 
 check-all: ## Run the quality gate with every suite, changed or not
 	@./scripts/check.sh --all
+
+sim: ## Build lendprint-sim, the revm fork engine (needs Rust, see .tool-versions)
+	@cd sim && cargo build --locked --release
 
 ## Published reports
 

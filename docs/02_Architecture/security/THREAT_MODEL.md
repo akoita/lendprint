@@ -101,7 +101,7 @@ with `riskdesk verify`.
 |---|---|---|
 | No signing key | Enforced | `check_guardrails.py`: no signing library imported or declared, no key-shaped variable read, no key-shaped name in a workflow, workflow secrets limited to an allowlist |
 | A network client cannot write | Enforced | `JsonRpc` refuses any method outside `READ_ONLY_METHODS` before sending; `tests/integration/test_read_only_rpc.py` proves it against an Anvil that would accept the transaction |
-| Writes only to a fork on this machine | Enforced | `JsonRpc(local_fork=True)` rejects a non-loopback URL; only `src/riskdesk/stress/fork.py` may pass it; the fork reads through a relay that forwards reads only |
+| Writes only to a fork on this machine | Enforced | `JsonRpc(local_fork=True)` rejects a non-loopback URL; only `src/riskdesk/stress/fork.py` may pass it; the fork reads through a relay that forwards reads only. The `revm` engine (`sim/`, `lendprint-sim`) keeps every write in its own memory, opens no port, and refuses any upstream but `http://127.0.0.1:<port>` (the relay) |
 | Only listed modules open a connection | Enforced | `check_guardrails.py`, list `NETWORK_MODULES` |
 | Pinned dependencies | Enforced | `check_guardrails.py`, `check_toolchain_pins.py` |
 | Secrets never committed | Enforced | gitleaks in pre-commit and CI |

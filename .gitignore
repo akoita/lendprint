@@ -154,3 +154,8 @@ slither-report.json
 vault_bytecode.txt
 bash_debug.txt
 collection_log.txt
+
+# =============================================================================
+# Rust: the fork simulator (sim/)
+# =============================================================================
+/sim/target/

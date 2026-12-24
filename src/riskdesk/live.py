@@ -83,6 +83,10 @@ class LiveSource:
     def available(self, chain_id: int) -> bool:
         return self._rpc_for(chain_id) is not None
 
+    def rpc(self, chain_id: int) -> Rpc:
+        """The client for ``chain_id``. Raises ``NoRpc`` when none is configured."""
+        return self._rpc(chain_id)
+
     def _rpc(self, chain_id: int) -> Rpc:
         rpc = self._rpc_for(chain_id)
         if rpc is None:

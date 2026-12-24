@@ -27,7 +27,7 @@ from riskdesk.adapters.jsonrpc import RpcError
 from riskdesk.adapters.market_quote import FEES, UNISWAP_V3
 from riskdesk.adapters.morpho import MORPHO_BLUE, VIRTUAL_ASSETS, VIRTUAL_SHARES, WAD, ZERO
 from riskdesk.checks.exit import liquidation_incentive_factor
-from riskdesk.stress.fork import Fork, TransactionReverted, calldata, constant_oracle
+from riskdesk.stress.fork import ForkEngine, TransactionReverted, calldata, constant_oracle
 from riskdesk.stress.scenario import Scenario
 
 RESULT_VERSION = "1.0.0"
@@ -99,7 +99,7 @@ class _State:
 class Runner:
     """One market on one fork. ``run`` applies a scenario; use a fresh fork per scenario."""
 
-    def __init__(self, fork: Fork, chain_id: int, market_id: str):
+    def __init__(self, fork: ForkEngine, chain_id: int, market_id: str):
         if chain_id not in MORPHO_BLUE or chain_id not in SWAP_ROUTER:
             raise ValueError(f"the stress runner does not know chain {chain_id}")
         self.fork = fork
