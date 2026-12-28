@@ -1,0 +1,15 @@
+{
+  "block": 26678090,
+  "chain_id": 1,
+  "checked_at": "2026-12-28T11:27:39+00:00",
+  "content_sha256": "8bc347c770907fb2630b3ad91c7c5454a03f2dbe127c33e6b41e754885a1d5b5",
+  "details": [],
+  "kind": "report_verification",
+  "market_id": "0x3a85e619751152991742810df6ec69ce473daef99e28a64ab2340d7b7ccfee49",
+  "reads": {
+    "different": 0,
+    "failed": 0,
+    "matched": 826
+  },
+  "result": "verified"
+}
