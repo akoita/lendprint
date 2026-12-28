@@ -184,8 +184,8 @@ fails gets no draft and is named on standard error. A report already stored for 
 block is never replaced. Exit status: 0 every market read, 1 some not read, 3 none read.
 
 `.github/workflows/refresh.yml` runs it on Mondays and opens a pull request with the
-drafts, then starts CI on that branch. Status: **run once by hand** (2026-12-21,
-five drafts); the Monday schedule has not started a run yet. The job starts
+drafts, then starts CI on that branch. Status: **running.** The first scheduled run,
+on 2026-12-28, opened a pull request with five drafts. The job starts
 only when the repository variable `REFRESH_REPORTS` is `true`, and it needs:
 
 1. The repository secret `RISKDESK_ARCHIVE_RPC_URL_1`: an archive node URL for Ethereum.
@@ -217,8 +217,9 @@ Exit status: 0 all verified, 1 a report differs, 2 unreadable input, 3 a report 
 not be verified. `api/v1/index.json` carries the record as `verification`.
 
 The second job of `.github/workflows/refresh.yml` runs it on Mondays and pushes the
-records to the branch `verification`, which the site workflow reads. Status: **written,
-not yet run.** It uses the same variable and secret as the refresh. Five reports cost
+records to the branch `verification`, which the site workflow reads. Status: **running.**
+The first scheduled run, on 2026-12-28, verified the ten approved reports: 6,256 reads
+matched, none differed, none failed. It uses the same variable and secret as the refresh. Five reports cost
 about 3,200 requests.
 
 Run by hand on 2026-12-21 against a metered archive node at pace 0.4: the cbBTC / USDC
