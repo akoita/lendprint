@@ -3,8 +3,7 @@
 For someone who runs the desk and wants to hear when a covered market changes. The watch
 keeps each report as a snapshot, compares it with the snapshot before it and sends one
 alert per kind of change. Status: `partial`. The comparison, the snapshot store and the
-alerts are built and tested. The daily job ran twice when started by hand; its schedule
-has not started a run yet.
+alerts are built and tested. The daily job runs on its schedule.
 
 ```bash
 uv run riskdesk watch reports/1/<market id>/<block>.json --snapshots .riskdesk/snapshots
@@ -105,9 +104,10 @@ new block instead of replacing the snapshot.
 
 ## Limits
 
-- **The schedule has not started a run yet.** Two runs started by hand, on 2026-12-21 and
-  2026-12-22, read the five markets and kept snapshots at blocks 26679204 and 26685063.
-  The second compared them and found no change, so no alert has been sent by the job yet.
+- **No alert has been sent by the job yet.** Six scheduled runs, 2026-12-22 to 2026-12-27,
+  read the five markets and found no change. The alert path is covered by tests only.
+- **The schedule starts late.** GitHub started those runs about seven hours after
+  06:23 UTC.
 - **The snapshots branch grows.** Five reports a day are about 2.5 MB before git's
   compression. Nothing prunes it.
 - **Only what a report holds.** A vault's caps and allocations, and a market added to a
